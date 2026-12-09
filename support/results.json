@@ -1,0 +1,2114 @@
+{
+  "schema_version": 1,
+  "framework_commit": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+  "upstream_commit": "a845aa7e12b3a117e24c2352b9e3e60bad2e3a17",
+  "published_pin_status": "unverified",
+  "candidate_catalog_id": "megatron-core-0.12.1-single-node-v2",
+  "candidate_summary": {
+    "cuda": {
+      "total": 19,
+      "fully_verified_candidate": 8,
+      "not_fully_verified": 11
+    },
+    "ascend": {
+      "total": 19,
+      "fully_verified_candidate": 8,
+      "not_fully_verified": 11
+    }
+  },
+  "results": [
+    {
+      "task_id": "U-ALL",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "child_modules_required": 109,
+      "child_modules_fully_verified": 0
+    },
+    {
+      "task_id": "U-ALL",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "child_modules_required": 109,
+      "child_modules_fully_verified": 0
+    },
+    {
+      "task_id": "T001",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T001",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T002",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T002",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T003",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T003",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T004",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T004",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T005",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T005",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T006",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T006",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T007",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T007",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T008",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T008",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T009",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T009",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T010",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "T010",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "task_id": "M001",
+      "backend": "cuda",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/cuda-M001-0.json",
+          "raw_sha256": "af9783ed20437b1307fc8496787486f2c044e342c83378412acc56a47ff4680a"
+        }
+      ],
+      "jittor_job": 251894,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native CUDA",
+      "trace_fields": 44,
+      "max_abs": 1.4901161193847656e-08,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M001",
+      "backend": "ascend",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/ascend-M001-0.json",
+          "raw_sha256": "bed5c42467084652ef7c08e667e0362e664474a39b0cf919b07432eda3b13875"
+        },
+        {
+          "path": "support/evidence/ascend-M001-1.json",
+          "raw_sha256": "f69b56059901f3123f50018ab57cb8d0d9cda0dfb377cdb85260f905f912fe5f"
+        }
+      ],
+      "jittor_job": 19017,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native CPU exact math",
+      "trace_fields": 44,
+      "max_abs": 1.1920928955078125e-07,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M002",
+      "backend": "cuda",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/cuda-M002-0.json",
+          "raw_sha256": "64e14f95e8f972a8db89faf46aac7b7ed47c6349524c2f60c4397a66540ba5e9"
+        }
+      ],
+      "jittor_job": 252184,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "CUDA fetch37",
+      "reference_backend": "native CUDA",
+      "trace_fields": 44,
+      "max_abs": 2.9802322387695312e-08,
+      "fallback_count": 0,
+      "source_manifest": {
+        "path": "support/candidates/bc45ceb88068adb6f345f4c56c957bb36c14eaaa5d7eeea1a3079491f590945a.json",
+        "raw_sha256": "bc45ceb88068adb6f345f4c56c957bb36c14eaaa5d7eeea1a3079491f590945a"
+      },
+      "publication_state": "uncommitted_candidate_not_public_pin"
+    },
+    {
+      "task_id": "M002",
+      "backend": "ascend",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/ascend-M002-0.json",
+          "raw_sha256": "969c07846381ed49eaa2121c938e50db13fb6e3ee72163a65a3e7335d7d93b63"
+        },
+        {
+          "path": "support/evidence/ascend-M002-1.json",
+          "raw_sha256": "f69b56059901f3123f50018ab57cb8d0d9cda0dfb377cdb85260f905f912fe5f"
+        }
+      ],
+      "jittor_job": 19017,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native NPU explicit tanh",
+      "trace_fields": 44,
+      "max_abs": 2.9802322387695312e-08,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M003",
+      "backend": "cuda",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/cuda-M003-0.json",
+          "raw_sha256": "73dbbe0633e754d069ae813089235115aa55c6c5c8cac2e589cc03804fed7c73"
+        }
+      ],
+      "jittor_job": 251891,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native CUDA",
+      "trace_fields": 240,
+      "max_abs": 1.8440186977386475e-06,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "strict_comparison_note": "原额外严格阈值 4 字段失败保留，默认 PyTorch FP32 240 字段全部通过",
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M003",
+      "backend": "ascend",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/ascend-M003-0.json",
+          "raw_sha256": "338ae190a36ca76dc8a1cc2d20de57e6b4fea1c7eb4718c19bc21796153fdf5a"
+        }
+      ],
+      "jittor_job": 19017,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native CUDA",
+      "trace_fields": 240,
+      "max_abs": 1.541338860988617e-06,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "strict_comparison_note": "原额外严格阈值 4 字段失败保留，默认 PyTorch FP32 240 字段全部通过",
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M004",
+      "backend": "cuda",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/cuda-M004-0.json",
+          "raw_sha256": "f322ce8a6c5945acc7f25329f2b7f64f738cf9d5662925bef40183da789b93a7"
+        }
+      ],
+      "jittor_job": 251927,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 2.942979335784912e-07,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M004",
+      "backend": "ascend",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/ascend-M004-0.json",
+          "raw_sha256": "0288f245578cba2f55a2c6e269ddc5893a5bdf0640bf5e76e2a318b76ad69641"
+        }
+      ],
+      "jittor_job": 19067,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "Ascend fetch37",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 5.308538675308228e-07,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "source_manifest": {
+        "path": "support/candidates/0c4429f747364c21b2f7c08551550836efc5ee012cd8e81063392de494f867bf.json",
+        "raw_sha256": "0c4429f747364c21b2f7c08551550836efc5ee012cd8e81063392de494f867bf"
+      }
+    },
+    {
+      "task_id": "M005",
+      "backend": "cuda",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/cuda-M005-0.json",
+          "raw_sha256": "6ac8b3ab9a6defa4aedcf8dd7cd61c57c821b6aa166ad816deb9ff16795fd47f"
+        }
+      ],
+      "jittor_job": 251933,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 5.252659320831299e-07,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "evidence_selector": {
+        "mode": "full_uniform"
+      },
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M005",
+      "backend": "ascend",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/ascend-M005-0.json",
+          "raw_sha256": "bb5bf0fd4e518f4673e83611852f2fa9e82f881dd48dcb3f3d00269cf2187ef1"
+        },
+        {
+          "path": "support/evidence/ascend-M005-1.json",
+          "raw_sha256": "a9259cee71f1390d284b72c84d4c5d0a633dad2daf06e42816fa08ba1d787272"
+        }
+      ],
+      "jittor_job": 19104,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "Ascend recompute39",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 5.308538675308228e-07,
+      "fallback_count": 0,
+      "source_manifest": {
+        "path": "support/candidates/8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6.json",
+        "raw_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6"
+      },
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "extra_strict_failed_fields": 0,
+      "checkpoint_restore_max_abs": 0.0
+    },
+    {
+      "task_id": "M006",
+      "backend": "cuda",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/cuda-M006-0.json",
+          "raw_sha256": "6ac8b3ab9a6defa4aedcf8dd7cd61c57c821b6aa166ad816deb9ff16795fd47f"
+        }
+      ],
+      "jittor_job": 251933,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 4.470348358154297e-07,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "evidence_selector": {
+        "mode": "full_block"
+      },
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M006",
+      "backend": "ascend",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/ascend-M006-0.json",
+          "raw_sha256": "911cbc3a0236f5d546931b9955e26186ac942907131ef058cfdafba918b316aa"
+        },
+        {
+          "path": "support/evidence/ascend-M006-1.json",
+          "raw_sha256": "a9259cee71f1390d284b72c84d4c5d0a633dad2daf06e42816fa08ba1d787272"
+        }
+      ],
+      "jittor_job": 19104,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "Ascend recompute39",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 5.308538675308228e-07,
+      "fallback_count": 0,
+      "source_manifest": {
+        "path": "support/candidates/8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6.json",
+        "raw_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6"
+      },
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "extra_strict_failed_fields": 0,
+      "checkpoint_restore_max_abs": 0.0
+    },
+    {
+      "task_id": "M007",
+      "backend": "cuda",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/cuda-M007-0.json",
+          "raw_sha256": "6ac8b3ab9a6defa4aedcf8dd7cd61c57c821b6aa166ad816deb9ff16795fd47f"
+        }
+      ],
+      "jittor_job": 251933,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "baseline32",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 3.296881914138794e-07,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "evidence_selector": {
+        "mode": "selective"
+      },
+      "source_manifest": {
+        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
+        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
+      }
+    },
+    {
+      "task_id": "M007",
+      "backend": "ascend",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/ascend-M007-0.json",
+          "raw_sha256": "3d9b7fc853cf41af6daf45b6bd21816382c9c2eb008f1a903fdc1a2e525d3bb6"
+        },
+        {
+          "path": "support/evidence/ascend-M007-1.json",
+          "raw_sha256": "a9259cee71f1390d284b72c84d4c5d0a633dad2daf06e42816fa08ba1d787272"
+        }
+      ],
+      "jittor_job": 19104,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "Ascend recompute39",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 5.308538675308228e-07,
+      "fallback_count": 0,
+      "source_manifest": {
+        "path": "support/candidates/8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6.json",
+        "raw_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6"
+      },
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "extra_strict_failed_fields": 0,
+      "checkpoint_restore_max_abs": 0.0
+    },
+    {
+      "task_id": "M008",
+      "backend": "cuda",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/cuda-M008-0.json",
+          "raw_sha256": "6471d89f8c74539b1fc1494b148625c5a5e4c979a2fbbad35e990c1e79c8bb08"
+        }
+      ],
+      "jittor_job": 252020,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "CUDA fetch37",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 4.842877388000488e-07,
+      "fallback_count": 0,
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "source_manifest": {
+        "path": "support/candidates/bc45ceb88068adb6f345f4c56c957bb36c14eaaa5d7eeea1a3079491f590945a.json",
+        "raw_sha256": "bc45ceb88068adb6f345f4c56c957bb36c14eaaa5d7eeea1a3079491f590945a"
+      }
+    },
+    {
+      "task_id": "M008",
+      "backend": "ascend",
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/ascend-M008-0.json",
+          "raw_sha256": "d7756a38265a1c074e88f36cdaabde1b1570b2568da6fd69876faa9652c5a071"
+        },
+        {
+          "path": "support/evidence/ascend-M008-1.json",
+          "raw_sha256": "a9259cee71f1390d284b72c84d4c5d0a633dad2daf06e42816fa08ba1d787272"
+        }
+      ],
+      "jittor_job": 19104,
+      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+      "source_scope": "Ascend recompute39",
+      "reference_backend": "native CUDA",
+      "trace_fields": 480,
+      "max_abs": 5.308538675308228e-07,
+      "fallback_count": 0,
+      "source_manifest": {
+        "path": "support/candidates/8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6.json",
+        "raw_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6"
+      },
+      "publication_state": "uncommitted_candidate_not_public_pin",
+      "extra_strict_failed_fields": 0,
+      "checkpoint_restore_max_abs": 0.0
+    }
+  ],
+  "unit_subtask_results": [
+    {
+      "task_id": "U001",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U001",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U002",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U002",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U003",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U003",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U004",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U004",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U005",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U005",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U006",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U006",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U007",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U007",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U008",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U008",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U009",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U009",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U010",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U010",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U011",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U011",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U012",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U012",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U013",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U013",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U014",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U014",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U015",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U015",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U016",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U016",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U017",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U017",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U018",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U018",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U019",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U019",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U020",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U020",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U021",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U021",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U022",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U022",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U023",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U023",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U024",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U024",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U025",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U025",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U026",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U026",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U027",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U027",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U028",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U028",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U029",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U029",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U030",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U030",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U031",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U031",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U032",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U032",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U033",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U033",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U034",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U034",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U035",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U035",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U036",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U036",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U037",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U037",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U038",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U038",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U039",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U039",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U040",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U040",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U041",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U041",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U042",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U042",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U043",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U043",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U044",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U044",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U045",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U045",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U046",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U046",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U047",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U047",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U048",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U048",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U049",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U049",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U050",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U050",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U051",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U051",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U052",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U052",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U053",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U053",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U054",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U054",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U055",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U055",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U056",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U056",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U057",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U057",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U058",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U058",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U059",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U059",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U060",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U060",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U061",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U061",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U062",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U062",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U063",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U063",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U064",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U064",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U065",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U065",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U066",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U066",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U067",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U067",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U068",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U068",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U069",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U069",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U070",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U070",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U071",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U071",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U072",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U072",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U073",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U073",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U074",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U074",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U075",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U075",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U076",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U076",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U077",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U077",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U078",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U078",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U079",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U079",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U080",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U080",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U081",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U081",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U082",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U082",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U083",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U083",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U084",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U084",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U085",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U085",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U086",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U086",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U087",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U087",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U088",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U088",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U089",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U089",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U090",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U090",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U091",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U091",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U092",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U092",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U093",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U093",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U094",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U094",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U095",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U095",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U096",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U096",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U097",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U097",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U098",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U098",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U099",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U099",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U100",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U100",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U101",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U101",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U102",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U102",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U103",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U103",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U104",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U104",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U105",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U105",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U106",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U106",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U107",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U107",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U108",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U108",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U109",
+      "backend": "cuda",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    },
+    {
+      "task_id": "U109",
+      "backend": "ascend",
+      "status": "unverified",
+      "evidence": [],
+      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+    }
+  ],
+  "unit_subtask_summary": {
+    "cuda": {
+      "total": 109,
+      "fully_verified_candidate": 0,
+      "not_fully_verified": 109
+    },
+    "ascend": {
+      "total": 109,
+      "fully_verified_candidate": 0,
+      "not_fully_verified": 109
+    }
+  },
+  "notes": {
+    "candidate_only": "Runs used explicitly hashed uncommitted framework candidates. No released-pin device acceptance is inferred.",
+    "adapter_scope": "Historical model runs used the direct Jittor frontend before this integration package was initialized.",
+    "reference": "Preserve each reference_backend, including CPU/native CUDA references for Ascend. These are not all same-accelerator comparisons.",
+    "M003": "Native float32 default tolerance passed. Older additional atol=rtol=1e-6 failures are preserved in the evidence summaries."
+  }
+}

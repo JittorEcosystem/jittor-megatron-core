@@ -1,0 +1,8 @@
+{
+  "task_id": "M001",
+  "device": "cuda",
+  "published_pin_status": "unverified",
+  "candidate_source_manifest": null,
+  "evidence": [],
+  "fallback_count": null
+}

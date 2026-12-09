@@ -1,0 +1,2 @@
+# Original upstream audit snapshots retain their exact bytes.
+upstream/** -whitespace

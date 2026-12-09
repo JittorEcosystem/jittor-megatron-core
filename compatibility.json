@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "package": "jittor-megatron-core",
+  "module": "jittor_megatron_core",
+  "version": "2.0.0.dev1",
+  "framework_source": {
+    "repository": "https://github.com/Jittor/jittor",
+    "commit": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+    "version": "2.0.2",
+    "compat_commit": "b5e88da1d1f664c714e2feb7924cae15ad402ddb"
+  },
+  "upstream": {
+    "package": "megatron-core",
+    "default_version": "0.12.1",
+    "admitted_versions": [
+      "0.12.1"
+    ],
+    "source_commit": "a845aa7e12b3a117e24c2352b9e3e60bad2e3a17"
+  },
+  "entry_point": "jittor_megatron_core",
+  "validation": {
+    "host": "controlled-fixture contracts; see checks",
+    "cpu_numerics": "unverified",
+    "cuda": "unverified",
+    "rocm": "unverified",
+    "ascend": "unverified"
+  },
+  "candidate_validation": {
+    "cuda": "8/19",
+    "ascend": "8/19",
+    "published_pin_accepted": false
+  }
+}

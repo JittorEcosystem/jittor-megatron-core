@@ -1,0 +1,32 @@
+{
+  "raw_artifact_sha256": "969c07846381ed49eaa2121c938e50db13fb6e3ee72163a65a3e7335d7d93b63",
+  "summary": {
+    "runtime": "jittor",
+    "device": "npu",
+    "status": "passed",
+    "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+    "upstream": "a845aa7e12b3a117e24c2352b9e3e60bad2e3a17",
+    "scenario": "official local MLP TP1, explicit tanh GELU, three momentum SGD steps, save/restore continuation; no auxiliary Gloo groups",
+    "precision": {
+      "matmul": false,
+      "cudnn": false,
+      "cudnn_benchmark": false,
+      "matmul_precision": "highest"
+    },
+    "npu_precision_before": {
+      "acl_allow_hf32": false
+    },
+    "npu_precision_after": {
+      "acl_allow_hf32": false
+    },
+    "losses": [
+      0.12379971146583557,
+      0.11089838296175003,
+      0.1197143942117691
+    ],
+    "restore_max_abs": 0.0,
+    "trace_fields": 44,
+    "parameter_tensors": 4,
+    "fallback_count": 0
+  }
+}

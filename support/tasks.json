@@ -1,0 +1,116 @@
+{
+  "unit-tests": {
+    "catalog_id": "U-ALL",
+    "zh": "官方单测套件",
+    "en": "Official unit-test suite",
+    "kind": "upstream_unit_suite"
+  },
+  "T001": {
+    "catalog_id": "T001",
+    "zh": "BERT 官方预训练入口",
+    "en": "BERT pretraining",
+    "kind": "official_training_entry"
+  },
+  "T002": {
+    "catalog_id": "T002",
+    "zh": "GPT 官方预训练入口",
+    "en": "GPT pretraining",
+    "kind": "official_training_entry"
+  },
+  "T003": {
+    "catalog_id": "T003",
+    "zh": "ICT 检索双编码器官方训练入口",
+    "en": "ICT retrieval pretraining",
+    "kind": "official_training_entry"
+  },
+  "T004": {
+    "catalog_id": "T004",
+    "zh": "Mamba 官方预训练入口",
+    "en": "Mamba pretraining",
+    "kind": "official_training_entry"
+  },
+  "T005": {
+    "catalog_id": "T005",
+    "zh": "RETRO 检索增强官方训练入口",
+    "en": "RETRO pretraining",
+    "kind": "official_training_entry"
+  },
+  "T006": {
+    "catalog_id": "T006",
+    "zh": "T5 官方预训练入口",
+    "en": "T5 pretraining",
+    "kind": "official_training_entry"
+  },
+  "T007": {
+    "catalog_id": "T007",
+    "zh": "视觉分类官方训练入口",
+    "en": "Vision classification pretraining",
+    "kind": "official_training_entry"
+  },
+  "T008": {
+    "catalog_id": "T008",
+    "zh": "DINO 官方训练入口",
+    "en": "DINO pretraining",
+    "kind": "official_training_entry"
+  },
+  "T009": {
+    "catalog_id": "T009",
+    "zh": "视觉修复官方训练入口",
+    "en": "Vision inpainting pretraining",
+    "kind": "official_training_entry"
+  },
+  "T010": {
+    "catalog_id": "T010",
+    "zh": "视觉语言官方预训练入口",
+    "en": "Vision-language pretraining",
+    "kind": "official_training_entry"
+  },
+  "M001": {
+    "catalog_id": "M001",
+    "zh": "MLP 精确 GELU：单卡 FP32 训练与恢复",
+    "en": "MLP exact GELU, FP32",
+    "kind": "core_model_contract"
+  },
+  "M002": {
+    "catalog_id": "M002",
+    "zh": "MLP tanh GELU：单卡 FP32 训练与恢复",
+    "en": "MLP tanh GELU, FP32",
+    "kind": "core_model_contract"
+  },
+  "M003": {
+    "catalog_id": "M003",
+    "zh": "GPT LayerNorm：单卡 FP32 训练与恢复",
+    "en": "GPT LayerNorm, single device",
+    "kind": "core_model_contract"
+  },
+  "M004": {
+    "catalog_id": "M004",
+    "zh": "GPT LayerNorm：双卡 TP=2 训练与恢复",
+    "en": "GPT LayerNorm, TP2",
+    "kind": "core_model_contract"
+  },
+  "M005": {
+    "catalog_id": "M005",
+    "zh": "GPT 双卡：full/uniform 激活重计算",
+    "en": "GPT TP2 full/uniform recomputation",
+    "kind": "core_model_contract"
+  },
+  "M006": {
+    "catalog_id": "M006",
+    "zh": "GPT 双卡：full/block 激活重计算",
+    "en": "GPT TP2 full/block recomputation",
+    "kind": "core_model_contract"
+  },
+  "M007": {
+    "catalog_id": "M007",
+    "zh": "GPT 双卡：selective/core_attn 重计算",
+    "en": "GPT TP2 selective/core-attention recomputation",
+    "kind": "core_model_contract"
+  },
+  "M008": {
+    "catalog_id": "M008",
+    "zh": "GPT 双卡：保存激活分片并重计算",
+    "en": "GPT TP2 sharded saved activations",
+    "kind": "core_model_contract"
+  }
+}

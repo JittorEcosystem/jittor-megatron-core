@@ -1,0 +1,5 @@
+Integration code is maintained by JittorEcosystem contributors.
+Original NVIDIA Megatron-LM/Core files are retained byte-for-byte under upstream/.
+Their licenses and third-party notices are in upstream/LICENSE.
+Upstream commit: a845aa7e12b3a117e24c2352b9e3e60bad2e3a17 (Megatron Core 0.12.1).
+Jittor is an external dependency; general framework repairs are not vendored here.

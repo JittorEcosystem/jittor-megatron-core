@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jittor-megatron-core"
+version = "2.0.0.dev1"
+description = "Version-pinned Megatron Core integration and validation for Jittor"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE.txt"}
+dependencies = [
+ "jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+ "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/b5e88da1d1f664c714e2feb7924cae15ad402ddb#subdirectory=compat",
+ "megatron-core==0.12.1",
+ "packaging>=20.9",
+]
+[project.urls]
+Repository = "https://github.com/JittorEcosystem/jittor-megatron-core"
+Issues = "https://github.com/JittorEcosystem/jittor-megatron-core/issues"
+[project.entry-points."jittor.module_patches"]
+jittor_megatron_core = "jittor_megatron_core:register"
+[tool.setuptools]
+include-package-data = false
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["jittor_megatron_core*"]
+namespaces = false

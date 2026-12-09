@@ -1,0 +1,7 @@
+{
+  "original_catalog_sha256": "de6ec577992cfa122a9a8bc15fb66029517f0a9b5faf8df823eae0460dec0a03",
+  "catalog_id": "megatron-core-0.12.1-single-node-v2",
+  "per_backend_tasks": 19,
+  "official_unit_modules": 109,
+  "redaction": "External workspace locators removed; task IDs, protocol and source hashes preserved."
+}
