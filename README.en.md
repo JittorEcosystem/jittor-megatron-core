@@ -12,9 +12,9 @@ Pinned Megatron Core integration through Jittor and jittor-compat, retaining ups
 | Jittor / jittor-compat |2.0.2 (`b5e88da1d1f664c714e2feb7924cae15ad402ddb`)|
 | Integration |2.0.0.dev1|
 
-Candidate CUDA8/19 and Ascend8/19 are retained with full source hashes. General framework fixes are uncommitted; the released framework pin has not earned these states.
+Official tasks only: 11 per backend (one unit suite and ten training entries). Candidate complete official modules: CUDA 31/109; Ascend 17/109. Parent acceptance is unfinished; unmerged candidate results do not grant released-pin support.
 
-The fixed catalog has19 tasks per backend:1 unit suite,10 official training entries,8 separate Core model contracts. Candidate model contracts are8/8 on each measured backend; official training entries and complete unit suite remain unfinished.
+The official suite is one parent with 109 module children; it passes only after every required module passes. Custom tiny-model recipes and records are removed from the active catalog and retained in a server archive.
 
 [Support](docs/support.en.md) · [Validation](docs/validation.en.md)
 

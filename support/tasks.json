@@ -64,53 +64,5 @@
     "zh": "视觉语言官方预训练入口",
     "en": "Vision-language pretraining",
     "kind": "official_training_entry"
-  },
-  "M001": {
-    "catalog_id": "M001",
-    "zh": "MLP 精确 GELU：单卡 FP32 训练与恢复",
-    "en": "MLP exact GELU, FP32",
-    "kind": "core_model_contract"
-  },
-  "M002": {
-    "catalog_id": "M002",
-    "zh": "MLP tanh GELU：单卡 FP32 训练与恢复",
-    "en": "MLP tanh GELU, FP32",
-    "kind": "core_model_contract"
-  },
-  "M003": {
-    "catalog_id": "M003",
-    "zh": "GPT LayerNorm：单卡 FP32 训练与恢复",
-    "en": "GPT LayerNorm, single device",
-    "kind": "core_model_contract"
-  },
-  "M004": {
-    "catalog_id": "M004",
-    "zh": "GPT LayerNorm：双卡 TP=2 训练与恢复",
-    "en": "GPT LayerNorm, TP2",
-    "kind": "core_model_contract"
-  },
-  "M005": {
-    "catalog_id": "M005",
-    "zh": "GPT 双卡：full/uniform 激活重计算",
-    "en": "GPT TP2 full/uniform recomputation",
-    "kind": "core_model_contract"
-  },
-  "M006": {
-    "catalog_id": "M006",
-    "zh": "GPT 双卡：full/block 激活重计算",
-    "en": "GPT TP2 full/block recomputation",
-    "kind": "core_model_contract"
-  },
-  "M007": {
-    "catalog_id": "M007",
-    "zh": "GPT 双卡：selective/core_attn 重计算",
-    "en": "GPT TP2 selective/core-attention recomputation",
-    "kind": "core_model_contract"
-  },
-  "M008": {
-    "catalog_id": "M008",
-    "zh": "GPT 双卡：保存激活分片并重计算",
-    "en": "GPT TP2 sharded saved activations",
-    "kind": "core_model_contract"
   }
 }

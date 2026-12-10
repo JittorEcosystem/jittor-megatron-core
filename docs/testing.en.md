@@ -1,6 +1,6 @@
 # Tests and acceptance
 
-Candidate CUDA8/19 and Ascend8/19 are retained with full source hashes. General framework fixes are uncommitted; the released framework pin has not earned these states.
+Official tasks only: 11 per backend (one unit suite and ten training entries). Candidate complete official modules: CUDA 31/109; Ascend 17/109. Parent acceptance is unfinished; unmerged candidate results do not grant released-pin support.
 
 ```bash
 python tools/upstream_inventory.py
@@ -10,6 +10,6 @@ python -m build --outdir "$STATE/artifacts"
 python tools/check_package.py "$STATE/artifacts"
 ```
 
-U-ALL requires all109 official modules. T tasks require50 steps, evaluation, a real checkpoint and5 continuation steps in a new process. M tasks require all declared forward/gradient/update/restore fields and zero fallback; they are separate tiny Core API contracts.
+U-ALL requires all 109 official modules. T tasks require 50 steps, evaluation, a real checkpoint and five continuation steps in a new process. Imports, --help and selected test functions do not complete acceptance.
 
 [Support](support.en.md) · [Validation](validation.en.md)

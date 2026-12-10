@@ -1,7 +1,8 @@
 {
-  "original_catalog_sha256": "de6ec577992cfa122a9a8bc15fb66029517f0a9b5faf8df823eae0460dec0a03",
-  "catalog_id": "megatron-core-0.12.1-single-node-v2",
-  "per_backend_tasks": 19,
+  "catalog_id": "megatron-core-0.12.1-official-only-v3",
+  "catalog_sha256": "623720fb29b4d204c5cf687aacb09daf82fb13eb00c8721648d34c6c19b5c460",
+  "previous_catalog_raw_sha256": "de6ec577992cfa122a9a8bc15fb66029517f0a9b5faf8df823eae0460dec0a03",
+  "per_backend_tasks": 11,
   "official_unit_modules": 109,
-  "redaction": "External workspace locators removed; task IDs, protocol and source hashes preserved."
+  "change": "Official-only scope; eight custom recipes removed by user request. Original official sources and task IDs unchanged."
 }

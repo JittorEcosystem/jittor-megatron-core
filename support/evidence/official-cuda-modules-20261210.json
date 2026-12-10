@@ -1,0 +1,1037 @@
+{
+  "reviewed_at": "2026-12-10",
+  "catalog_scope": "official-only-v3",
+  "primary_tasks": {
+    "cuda": "0/11",
+    "ascend": "0/11"
+  },
+  "unit_modules_total": 109,
+  "unit_modules_reviewed": 31,
+  "test_cases": 102,
+  "accepted_modules": [
+    {
+      "id": "U002",
+      "source": "tests/unit_tests/data/test_builder.py",
+      "source_sha256": "58e2bb9b9183b11cb648448f316aa10d6efcb45b45b2a06806bd491214a2aca0",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U002",
+      "native_run_log_sha256": "b7b6de4b3b39d8e41f78a932ecbd843aab0c3c77b5641c2fb79aabe3041ee10e",
+      "native_junit_xml_sha256": "bb9ac4318e96669c29a2aec82e6f7ea693e077d4fabca615058b2e11167be2d6",
+      "native_execution_json_sha256": "d0e2b24f264af0b84df680c7fa81353677e1b45cccf04759912e7ff4b8ab2e97",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U002",
+      "jittor_run_log_sha256": "376b982741518934a2969acfab82dd423415480a365946303e6fd117b3eaaff6",
+      "jittor_junit_xml_sha256": "aba0579755bba2a997534be5af4604332f352f49f2e510ed318e2b703bebaf4d",
+      "jittor_execution_json_sha256": "9f50aa070cf57c234af3c717922cd37f52e8ef4bca56e410695ea785b63b5255"
+    },
+    {
+      "id": "U003",
+      "source": "tests/unit_tests/data/test_gpt_dataset.py",
+      "source_sha256": "c3b0655d6d5c814ff57f3f0f60e15fcd0e509b62edda3b3516606399590fa223",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U003",
+      "native_run_log_sha256": "da84e7c650ca9b547512f819bbdcd04bb3a8fdaa94da4172dc28d64ec73477a9",
+      "native_junit_xml_sha256": "2bab51db9831322ae3b3bc878bab0b4f4cf2e2e8ce622953b2b425100f1b31ef",
+      "native_execution_json_sha256": "7f57d347a25c4d884576705c18a61c8628572ca0641a82ff3919bb5263371d9a",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U003",
+      "jittor_run_log_sha256": "681d0614fac8a2857bc8af57b0654b38629f9cc1d89c744c75abcdfe4f0f8998",
+      "jittor_junit_xml_sha256": "35472352d136541e843fc59830afdb3ca3e75de22d158c88ad7432043a78f18d",
+      "jittor_execution_json_sha256": "096a569baf2fb24a90bd498b824f5495f62a43f91200257c062848ebe82c4211"
+    },
+    {
+      "id": "U004",
+      "source": "tests/unit_tests/data/test_multimodal_dataset.py",
+      "source_sha256": "4d49b5d20e83d61ada3246af86af0d408a34c3334fb85812763b717ac4096a58",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U004",
+      "native_run_log_sha256": "4acd3b361fadc36b7077612edbf4ee208035cfa06716c05b888a2d8b10d95253",
+      "native_junit_xml_sha256": "e22228b7b9e22eb9dc616e39878ec6a11eab47d9a57eff8f3ed7c3caad5f1776",
+      "native_execution_json_sha256": "0db4da203c80e4383c0a138753574dd1bfe491e19476cc9a58fee6783a9db084",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U004",
+      "jittor_run_log_sha256": "8082de0bb3671de0edf8688344193a95996bbea2a8f2d926b0fba2659af5e9fa",
+      "jittor_junit_xml_sha256": "e525d63b1fca4166a7d920803dcc49a8c5ad807407de5ad575a0435e79fc916b",
+      "jittor_execution_json_sha256": "d869f8d9a25bc9877370aadcb7bce2aeccfe8f06ca209a0a8403ae291f7cc716"
+    },
+    {
+      "id": "U034",
+      "source": "tests/unit_tests/export/trtllm/test_trtllm_layers.py",
+      "source_sha256": "7b98dacb6dbda465d8e70f2ed734ba22050d9c15275cdf79fc2544ca2290c8c0",
+      "collected_cases": 4,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U034",
+      "native_run_log_sha256": "96d4282766254471ddaeac42ad84775abde36b186c74230083bcc7e5ba3068e1",
+      "native_junit_xml_sha256": "e58c48efa1d1145e08716487ff309ed122526f8983dc92930ba2f1748d4a9fbd",
+      "native_execution_json_sha256": "1b94f2a21e9ee2219f95a947d5b20a66690a15149b0f8e880173ccfde64f40d8",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U034",
+      "jittor_run_log_sha256": "09dbc0acb1c947017423c2326a65c9380c0aa2bd5769b7fd6a39dbdf8394ce68",
+      "jittor_junit_xml_sha256": "23682e5e6953d4788151eb12df8dd68ec1832e4f7f72a650f5bb941c8ee5ebf3",
+      "jittor_execution_json_sha256": "08e7508560a65156ff3c27adb831759ecac0c51e9f5dd6a70979d7d96a75edc5"
+    },
+    {
+      "id": "U036",
+      "source": "tests/unit_tests/fusions/test_swiglu_fusion.py",
+      "source_sha256": "20cd01bfffa16a88b8a86fe954bc657629c4a3304b532b9450f9fcfe1962ef4e",
+      "collected_cases": 2,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U036",
+      "native_run_log_sha256": "5af7a18f181b665c0f25c4650b668ddb7df8143c888be165160c13897ca41d16",
+      "native_junit_xml_sha256": "d7eb58a9266a7304bb218fadb7e37a69218bd611356e5527224d44e66ecf0870",
+      "native_execution_json_sha256": "d02e9fa244b8f9ccd3bb353b6e852aeb7ca2e596e691c1749a8b106786032027",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U036",
+      "jittor_run_log_sha256": "eb90ed62d3584e8dc476f16d310e83b07906c89fde4139c7b3ce7728dd154ae5",
+      "jittor_junit_xml_sha256": "191a10da48f0fed5ff7cc43d84a39326b0f6a5613828d19189c892ce9cc794f8",
+      "jittor_execution_json_sha256": "b5b7233b0a1261ec0fcfe07d3752cb0a41d41c0bc25fa8a48fa25ef84a05b8ff"
+    },
+    {
+      "id": "U037",
+      "source": "tests/unit_tests/fusions/test_torch_softmax.py",
+      "source_sha256": "4c483d730e2778decd557f164a88c3cb186cdb54e686c2ded0afd6173ebecc2b",
+      "collected_cases": 3,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U037",
+      "native_run_log_sha256": "dc83f7ab167a44c897eb1092b1023585cf8c56a7bf9053eb6d1942713d529f9f",
+      "native_junit_xml_sha256": "d338e00607657d5c93a973403a5a63fcf2998cf71b04bb554b7bd9321586f603",
+      "native_execution_json_sha256": "094b53746346c8c09d194041c5752e054bf9e4d3fef5ed1d566b8647ca598da8",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U037",
+      "jittor_run_log_sha256": "bb252a2e6b6793e001ad39d92a97271077f2f48ccf59fb130101dbdafc480a83",
+      "jittor_junit_xml_sha256": "6f9e264977bc5e49ba92da987c064d8fed6b1c56ee69d49d33b9308d68f2cfb0",
+      "jittor_execution_json_sha256": "ca0c675036db7c1173a2ad8cb69830aa0e1703eaf70052963def49b01fb9e2ba"
+    },
+    {
+      "id": "U042",
+      "source": "tests/unit_tests/inference/model_inference_wrappers/test_model_inference_wrapper_config.py",
+      "source_sha256": "c577df6318433386e61256bcbb62b2567128a4ee0f1c40890288f530ff6a8e4c",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U042",
+      "native_run_log_sha256": "a50b6516f80a2c4513b489dc750a62d00f38e1467ee3e3deb686f0ab9da1e9ab",
+      "native_junit_xml_sha256": "19aefeb2ca7a4fbfae397e06b4b1b033deb7a33de429100035d472674996da88",
+      "native_execution_json_sha256": "2d42166a4f16a1dc80c94f747f68e8c90b179e5a6ec7a2072b776b9f2501e09e",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U042",
+      "jittor_run_log_sha256": "81302b32d18fffd21fade6c335c76b59a089bb069e93b4e9d716910d59e2700e",
+      "jittor_junit_xml_sha256": "25acb0e68d15e417692eee2512bc3d4e339be86402370c0de5aef222858a9ac7",
+      "jittor_execution_json_sha256": "f44a8858d8cff9fe0addb6c495c8b60f7f048fb9194db0b4e72f8cb45959d80e"
+    },
+    {
+      "id": "U043",
+      "source": "tests/unit_tests/inference/test_common_inference_params.py",
+      "source_sha256": "c8b729efeb39496e089113299f1f32626301d549ce1f0614c56c31f20d2e1297",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U043",
+      "native_run_log_sha256": "17074281632aefccc9bc9bc1b658fa8262cfa58d6646ab30d811f5248001bbdc",
+      "native_junit_xml_sha256": "d81f61a46643e75d73e82e21d82e9862b8e61ba81e4b31fa00e2220a05d2ba1d",
+      "native_execution_json_sha256": "c1d9c21ee85a8381a6fc9ca375651cc0534569207dbcb0b2b2d6779aa1bffe21",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U043",
+      "jittor_run_log_sha256": "64c6694867ca6e4dd44cfcb4b3df7c57f7685809c281a96ba2f23c82887db814",
+      "jittor_junit_xml_sha256": "2669459b22f6d7fbc87eb157736ced25bcc69a781e99565f9c8ed2fe3e024906",
+      "jittor_execution_json_sha256": "947edd47220fa186792850c36786432d99ab711c102b8ddf561a6f8bcad56ce3"
+    },
+    {
+      "id": "U044",
+      "source": "tests/unit_tests/inference/test_flash_decode.py",
+      "source_sha256": "1780a237a1a07a20c90212e7657d7081ec3485bdad23b6daee80cac1431d5b06",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U044",
+      "native_run_log_sha256": "46a2d86859ed8f27b971d79ba823de9e8b8e446b14179d3d8449151a5eca9bb6",
+      "native_junit_xml_sha256": "4ad7353e9bf82947501aa0132bdeaedfa9d78bba74fd30a6d7f3cb7b7e3bb00d",
+      "native_execution_json_sha256": "f52d213ad8cf69c2ce48ded634befaa95392a694bb8adc95d00d05e9e229ebda",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U044",
+      "jittor_run_log_sha256": "0e16ec112a4e19e85948652991129e087a59a72ec39a9a54e37fd5bdb86203af",
+      "jittor_junit_xml_sha256": "e9b3d6e04697f5d6dc38536802ed5cf38988d1b2d769caf69e91a8f8200af093",
+      "jittor_execution_json_sha256": "e8c568a2f477dfc0af46566f8f7f109acda4c1f39fa0afe963ab46e415b166b2"
+    },
+    {
+      "id": "U045",
+      "source": "tests/unit_tests/inference/test_inference_utils.py",
+      "source_sha256": "2af6a256cd69adc9126c73a5496dab53caed9569d83c7e87698f7abf83439612",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U045",
+      "native_run_log_sha256": "163d74ffd240ed605f923e262be102eac9aa24e1ea1c6c28716b18154708fecc",
+      "native_junit_xml_sha256": "f29247c74083fb1e96d1eac358a4ae22183659d2cfa3859cb51122e3a7e805f4",
+      "native_execution_json_sha256": "3ac08f2dfd96272e192a8657226a706a53bf05ef0b208a420889b82990cf9efa",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U045",
+      "jittor_run_log_sha256": "e36f3dd40c6681af3cfa4bd5407b137814760abbfeb030c2e3718eb791b8a73c",
+      "jittor_junit_xml_sha256": "959d033fdbcdc5c584e3492b2b81d65fcfa42040ce968331a97863731ec65320",
+      "jittor_execution_json_sha256": "d2cd0f4833d1e88aa405d4edeb08dfa090e864ffc9293ade9a96f7c6d8ceb25c"
+    },
+    {
+      "id": "U046",
+      "source": "tests/unit_tests/inference/test_scheduler.py",
+      "source_sha256": "eeec4223356a1ef4a6b6a3f7fedbfaf848f2c4590c131948a1f73dd689e2198a",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U046",
+      "native_run_log_sha256": "c179b062ff671e87ced7d7ea69f98e7fb83111bed45b5c4d0201205c1336b7a9",
+      "native_junit_xml_sha256": "25a3412cb3f1e1a0b748c35f96c4c9205996ef3ed8d739d5de3916d960e296a0",
+      "native_execution_json_sha256": "b268e9b30f49a4a2d0680b48881fd749cc89a24979a51e23713dac39ac0758a9",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U046",
+      "jittor_run_log_sha256": "e3cb0c282c2c58eb6bb9a293273d559f404e3db7929347b527651cb6ef8dff7f",
+      "jittor_junit_xml_sha256": "1264a72cf7fd082e99d427b9029a270cd49cd2336201e23f5437ab0762f1b6d4",
+      "jittor_execution_json_sha256": "eee6761ec73fd8aa96fa0775cfe08122ee48374b159e8ad7a7dc4ec5d14aa70c"
+    },
+    {
+      "id": "U050",
+      "source": "tests/unit_tests/models/test_base_embedding.py",
+      "source_sha256": "d849e4258caafdf83a33c325f2c0fdf7d78cb8b1e36663685ab6e8dc4f96845e",
+      "collected_cases": 4,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U050",
+      "native_run_log_sha256": "815bd063144bee75e87993281e325f5c28cdd28c7790fbd100c0f008b12a48ae",
+      "native_junit_xml_sha256": "48046ef9f42cacd8c319fe6714a2e3df2a2690a5f70a602a40d7332780a9162c",
+      "native_execution_json_sha256": "adb93b2fe00ce258823293bd73911f4cd7b0b6079409b333f8e635e67527f16a",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U050",
+      "jittor_run_log_sha256": "edb1f7a9a51ec17db69854ec5b5defd3a9e169c25232a8a240c488909a835995",
+      "jittor_junit_xml_sha256": "cf9546d0d8f2504799eebe037ad3e6f736c923ec8f3ce7ddb3700565a76573f9",
+      "jittor_execution_json_sha256": "5f93b514d261c1d271e9512e964e3f997ffcc702500dc96604bc8886cf63ed91"
+    },
+    {
+      "id": "U060",
+      "source": "tests/unit_tests/pipeline_parallel/test_helpers.py",
+      "source_sha256": "a1d2d155452cd66247c4008b5646765ad05b202e250b3d0165f99d03140def09",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U060",
+      "native_run_log_sha256": "b70536a9e1bc6fa8f832ad308d07bedaa07d1f8a2804549d7ed9f0a02184cd67",
+      "native_junit_xml_sha256": "b0ee1c94d250872664de79968214d9c98ee4a7692062d885331af0138c618ec2",
+      "native_execution_json_sha256": "b1baab5cf1dbe0cbfd41f0d52144a46f23d55ec8eec035a031fa120d781e26d8",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U060",
+      "jittor_run_log_sha256": "f173ad2cdeedeffd084397a2e29f70b4329b66dda9813974f8f3392a208ff58d",
+      "jittor_junit_xml_sha256": "68361058abd019b26cc6debbf7d45a030e9209402879a917c603c82b23afefaf",
+      "jittor_execution_json_sha256": "124d43ee10b71e16877acb38645ad9c7686e4cdef57b5342be99f61450f7fbdb"
+    },
+    {
+      "id": "U074",
+      "source": "tests/unit_tests/test_basic.py",
+      "source_sha256": "9dc8d0236a6606ea894521188b58f7e91554aaadfd2e5625d00b7dfeb002678c",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U074",
+      "native_run_log_sha256": "44d9e3f37716704abf20d244ea104d26eb79753dacd650ca0129a75db1d9f022",
+      "native_junit_xml_sha256": "e84636fca42281f25f33e0d0827f368b4fea1d2ca2bbbe2fa8f6a72fbd4ad4f4",
+      "native_execution_json_sha256": "4cb08d17b959fe6a3dfe727f3c388f025a9130ef49c03ae7e12882c9f5e7c017",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U074",
+      "jittor_run_log_sha256": "758265187e8c2bda83b0d1a2c39daa6b28e05fe2cf437bcea46ea031ff463535",
+      "jittor_junit_xml_sha256": "ff4fd47d43108433239e648791d7722116f052f10ec760fe5da0ce40659cd04f",
+      "jittor_execution_json_sha256": "cb55603d828a1ba98c2ffb5431a15fd4f1ef53ba7c4e0cd09bcd94939bcf7331"
+    },
+    {
+      "id": "U076",
+      "source": "tests/unit_tests/test_imports.py",
+      "source_sha256": "88663e06b7ca76fffa79c10e9eb438db43e2a3d7d56f7b23d1b0ab9954a71ff6",
+      "collected_cases": 1,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252414/torch/U076",
+      "native_run_log_sha256": "640210c42166bf61890d4f8735d78a0b4339ef43a4ceba906fb5d29096e11ec8",
+      "native_junit_xml_sha256": "2910082a55d1936538b0504a5d014312492410c6e19cf7f47011d2fe3b8db332",
+      "native_execution_json_sha256": "5c5b45ebe183fa7c0f0195c899c2c81d075ad457ef6074312e27a6fae5bcdc77",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252414/jittor/U076",
+      "jittor_run_log_sha256": "b8ce4c30de71ee7ec2af888c6b736f17302b283d0476acb6da33b0d000e55126",
+      "jittor_junit_xml_sha256": "02ed90c5d3c3db49a9a13c6fa4dc34d33e7221a1e85642e21b312fb893d8a390",
+      "jittor_execution_json_sha256": "985b1f3a699c68197e6c69c92a2e56279db6a6ee0d3e3f2e1526841d5f91ec67"
+    },
+    {
+      "id": "U080",
+      "source": "tests/unit_tests/test_num_microbatches_calculator.py",
+      "source_sha256": "febdea1b4887f6cc2dc1df95632f215d039518a6e762bdf81ebae859930025e5",
+      "collected_cases": 14,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U080",
+      "native_run_log_sha256": "0be5ac5f7c92ad72ab30d9b22dd077d911ecc8747349e6eaad70a5400fcab4fa",
+      "native_junit_xml_sha256": "f62bcd68d33b2542900ce3277ff34b17a2f9a6d7c1b3aa71d4a6b571f4f2df5f",
+      "native_execution_json_sha256": "4b0c075f9b4f112bddc225acbbc5f06b9031499f0134c56695f72e5bffea35ad",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U080",
+      "jittor_run_log_sha256": "9a21010daf8c44e1ab94afc0d759d5cbf9dd93fa1e01a5c2091b26f5af7b16f3",
+      "jittor_junit_xml_sha256": "804ce29687fe368362443361035cf7250a0ae56ccfde43b0cf5c2ea73b907483",
+      "jittor_execution_json_sha256": "9777c54033838dbe7242d96bbdf27e7c26ceac1182c084eb3d21e2f9b2605684"
+    },
+    {
+      "id": "U083",
+      "source": "tests/unit_tests/test_optimizer_param_scheduler.py",
+      "source_sha256": "04ebae40cde0b4407e1ddac4dcc5447ddb605ee4f78ec695aaa43e4bd8b09364",
+      "collected_cases": 9,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U083",
+      "native_run_log_sha256": "132be519a84b4a6dfbe00034b1bb67d33bfe5b5b71353578565fb6a19b5f762e",
+      "native_junit_xml_sha256": "607195dca05f48c2959b476464b5a05abe6f1cb4483775fcea496aa3cd7a1ca4",
+      "native_execution_json_sha256": "937b12e5b2f644c62888fd8bc9085f4e7c2f109ddec7da829cbaa0235f20a3a2",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U083",
+      "jittor_run_log_sha256": "da35adb1d83611c184166d60c09491e12345324f6284861596a2464413371972",
+      "jittor_junit_xml_sha256": "8a5612b151e6b0f7bca54e2fa8b601fdb95bdf0943949a27c50c98b36ea0fe95",
+      "jittor_execution_json_sha256": "6d177d87f2e48dd07229abd5595c1cba38109d1056b2ad78755ce8502a037377"
+    },
+    {
+      "id": "U085",
+      "source": "tests/unit_tests/test_process_groups_config.py",
+      "source_sha256": "323d09912118bebd25a7e689e85cd213d95e31c159b1c987ae0b5ec6fb1dec3e",
+      "collected_cases": 3,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252414/torch/U085",
+      "native_run_log_sha256": "d14117f2d9db5512ced109380819f836bf78f5882d2bbb36ef2aa86ede14f2e9",
+      "native_junit_xml_sha256": "6dd25c976787858f1d1395be9c0740f4a56e5c925bdb83b25de5fa97ca9f7e15",
+      "native_execution_json_sha256": "a5a5467d8ef8f1a35c562f5a1733c7f8c8caf1a80414e17e5903819424ab09a9",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252414/jittor/U085",
+      "jittor_run_log_sha256": "f2551827061df9d2fb3065a72c4ff4927422d4822b6fd1ccbd86fad3670a1011",
+      "jittor_junit_xml_sha256": "58597167340ffd3d1bd428b403e5dd059cf3f448e12ed06a4a18e7b322d35a61",
+      "jittor_execution_json_sha256": "25b0bb757a82dfa977367f3cd9e3ab726145a5ec777611cf4a1e2d46b3b58cc7"
+    },
+    {
+      "id": "U087",
+      "source": "tests/unit_tests/test_training.py",
+      "source_sha256": "4dcdaabc36fb223310cb9d86363679bbd59552357ba4649a1eb3969682617f58",
+      "collected_cases": 2,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U087",
+      "native_run_log_sha256": "ef0bdfe8b1b89c32a502bcf5e06f57a5f2c6cdd8faa431e95a3391171067c4b6",
+      "native_junit_xml_sha256": "ffb161135e12bea63da369e917b947ab6ca072d38b2d12bbeceda1b401b4ab49",
+      "native_execution_json_sha256": "5c514bd27286078c7c0fc0ac2b9f79fcfe8cc764a7bc40d8e625724d120a6f03",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U087",
+      "jittor_run_log_sha256": "158782538fa00c5a004cd852a89d7cc737446788fe5f28ab21f4fad23f85621b",
+      "jittor_junit_xml_sha256": "2a0469dc448c07ecb692c9d61c34cbff865f7bbf06d4734b082efcf67baad6c5",
+      "jittor_execution_json_sha256": "e783d990a1c1b381b6b94cf3e9146460fbc5f9d7b1332718fe344f69d7909502"
+    },
+    {
+      "id": "U096",
+      "source": "tests/unit_tests/transformer/moe/test_shared_experts.py",
+      "source_sha256": "f96f84507ec585387e5ffeed05a1d9d31064e5524c5909c3103968e44943a9d0",
+      "collected_cases": 2,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U096",
+      "native_run_log_sha256": "e44efaf64c02678dab8fd916e498a43ede10c052abcc922fe5d69e9876c4e707",
+      "native_junit_xml_sha256": "c9a5b17eeaebf15fadc264e17fb8b7ec728cad2bf24a270aaf3bc7d427fa1595",
+      "native_execution_json_sha256": "5752d3631fe18f5e87f1fb43b48dae718437b753f3f3b50ec2dd32addb00f279",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U096",
+      "jittor_run_log_sha256": "f3424866d5163fd4090f190cca2b8b5a17ee2b8f1847d89b6ebcc84b0e2b0b27",
+      "jittor_junit_xml_sha256": "0ec86fd681b88a1d70b4874111c4dbb666216a45444bb73fe43d8c61e3766dee",
+      "jittor_execution_json_sha256": "2e453e77cc6697c71010b8044523513ba3ce29dbde6298964807474bce2496be"
+    },
+    {
+      "id": "U100",
+      "source": "tests/unit_tests/transformer/test_mlp.py",
+      "source_sha256": "58936d34124cd9523fc7a8cc1bee9c83e3b9951d1e47bfe85bbbbd58ab4bccc7",
+      "collected_cases": 2,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U100",
+      "native_run_log_sha256": "bbf54228c19032e46a784a807605dd34af175ad088063052450f37ccac6c11ac",
+      "native_junit_xml_sha256": "a52075b80a5ff93c0be8cc12db1e854269c8aa9375d7d67c10a6d8118876fc4f",
+      "native_execution_json_sha256": "e30c1bd5ff04a578670823821d9caceac0b54868634eb6591af2a483451edb73",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U100",
+      "jittor_run_log_sha256": "4d145602c2b0582058dfdb08c8f384568d2a9b454c627ea6faa74bd2725bc2fb",
+      "jittor_junit_xml_sha256": "39347c6834109dafacb1e445bece6beb00087597d81deb129003256502595e1d",
+      "jittor_execution_json_sha256": "a9de3a3eee13c4975efef905fb4a508d114d607ffa33be2fc9d76b9ea160e204"
+    },
+    {
+      "id": "U101",
+      "source": "tests/unit_tests/transformer/test_module.py",
+      "source_sha256": "74129b0f82432d302037b616e2c5cdf7be98f976dee56cbba882594ea3dc3c2e",
+      "collected_cases": 3,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U101",
+      "native_run_log_sha256": "afad1c8be82600d72429bb0d927b3c2ea926e022209b796eac4f7ce4060327e5",
+      "native_junit_xml_sha256": "153ed2756e2a8966286ac5dc391aa771e523b1e1c4c2eaf7640feffd916b251f",
+      "native_execution_json_sha256": "0d2f2b46ba11704760856e9f8e989bdbdb5f4aeeab3cfc4eada1af2543d711ce",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U101",
+      "jittor_run_log_sha256": "3c0784c089e79b774b0b44d1cb11fadd6ef92cf46efd8d81da13aec3e66f81fb",
+      "jittor_junit_xml_sha256": "5fdbeafc4053ce59f4dcdbbf3c48ed6c884c89ce68601ef44df7d07d9dc771ce",
+      "jittor_execution_json_sha256": "56fd40eb2e633c388f24c91a0279e9beb97dc15645cfb95745e51f3a004e0ba4"
+    },
+    {
+      "id": "U104",
+      "source": "tests/unit_tests/transformer/test_relative_attention.py",
+      "source_sha256": "44e70b4527a556bf8fc9dba4ef5c5e07de09b595b884287a46cc0aab06307f4d",
+      "collected_cases": 2,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U104",
+      "native_run_log_sha256": "c2f56ad671fdfc9ace264c51af3cfd0474458917751f85dd39593aa4854a14d1",
+      "native_junit_xml_sha256": "941f05a174365f23c8b3f6b1c1159dd21d06a70059d8e5c982df9d0f2a42a4d7",
+      "native_execution_json_sha256": "112c85fe0c78d9e91d8012cbb9d573e044129ff3f332ae150f29cada3fe8053c",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U104",
+      "jittor_run_log_sha256": "cde34b2ab54d37e1f4bcee36b541dbc4d2402dc7031e2ad9d032638b62601b9f",
+      "jittor_junit_xml_sha256": "e8d1cd7537a3dc2899586a7568a94d6d529a331305a21816ab8b90dd84c64682",
+      "jittor_execution_json_sha256": "2e61e8baf991789f2fe73eff8eddf70ab566f758768d0877e2e9f7251e70de49"
+    },
+    {
+      "id": "U106",
+      "source": "tests/unit_tests/transformer/test_rope.py",
+      "source_sha256": "1b1f069d470ce14d54ea5e4e5de8c18bf3440bc1db3dd8befdd723860225583c",
+      "collected_cases": 5,
+      "fallback_count": 0,
+      "scope": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252395/torch/U106",
+      "native_run_log_sha256": "c1971ec1aa907a6d0aa6aacba29028374c1820e56fcf8bed2a970207da54538a",
+      "native_junit_xml_sha256": "896dd4cb386fe69bc0dac826be0444746f2936255d718bfac677309cd85d1270",
+      "native_execution_json_sha256": "6a94e2934b5f41898b7eae451be16ef4947f9234385317f9503e2997b9f1d3a1",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-252405/jittor/U106",
+      "jittor_run_log_sha256": "0454f901058100cf60de542a163c827b91eefb34be2d0dec62f72ae14635b614",
+      "jittor_junit_xml_sha256": "8b62b94cf82d11d66644680b35d6b4690b3c99ca77e7e4405f69802832463bf8",
+      "jittor_execution_json_sha256": "def6e95581ec3612abf787e7ec82e1ceb34cc80762a9b52e1e97a5b45c7c1a83"
+    },
+    {
+      "id": "U026",
+      "source": "tests/unit_tests/distributed/test_grad_reduce_for_replicated_embedder.py",
+      "source_sha256": "ef95f0b6d2ee988b83b3a257ae196d1fc9102fb8736373f4867b936e47232588",
+      "world_size": 8,
+      "fallback_count": 0,
+      "scope": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "evidence": {
+        "torch": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/torch/U026",
+          "run_log_sha256": "4f2a75ec0d4402d72a803be2bcc651c44bb6e32b77a2c450a193fcbe28b3d125",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "07cce7f49e425bde4f99f7af3103e1f1390c2d639ae512c299491ad4058dc0d9",
+              "junit_sha256": "efdb0e2610a0c7f366c70e5f766e3a880ee39929a37e3b8333ace4f9b7467107"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "64bd9f8cd9da811e74dfcafcbedc54814285110b25a84521f230a7d68db58007",
+              "junit_sha256": "2cf952bce8405398c5ad63a41141816d7203548a71a10986f9f739b6698ead2f"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "c921655998104d72a9e3c30a531ba74f5b22b9eaca8a9943d89fde0d41a75d7f",
+              "junit_sha256": "fa3a188731cb7406042c1eac289281e8b4394baa3f1e8c80b9fdd64463c25baf"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "2b01368a0c74559b257c0436c4221b240122c6520291499062f3ea8a8556187a",
+              "junit_sha256": "09a620b305c516fbb778835df240159669d2086e0fc7a9b0446f4309335f695c"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "3b3db55a434d29927605237509646fa77cc0ab214f642b92064d60b5e7e65f71",
+              "junit_sha256": "e79360f2f125bffedf5e0496819d6d74753cf654ecc263897f5c0d2241c09922"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "0f1ce2bf0a2b5e22f02cc1dd051437b669b7bcdaef5e46be0777a6590a0de480",
+              "junit_sha256": "d635fba6cd97e8612854628dc213ff5a51df3a28d693c6818571e3f72024bc1c"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "9a85edd1370f54ea4a57221ae261447bc8276405fe06fa87e3ebf0b00f6597a6",
+              "junit_sha256": "bbbd6fcbd2bf8cbc095ee476c7c2b0d47958999d4041ead510ed2df2a34a80c2"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "21275d997495367353fc06a201ce46bc3d4e2f9d580fab5da8e0675472aee8a5",
+              "junit_sha256": "6f8c8b865036e1625c76e5d6e4de8daea399ca4e98d05c9f41d84da0cd51804e"
+            }
+          ]
+        },
+        "jittor": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/jittor/U026",
+          "run_log_sha256": "7b7a52213684fbb0edfe838086194148758b485892f917b1a5304d57e7c88b42",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "18bab5226425f109f2ca0fa4a0f2d15f1bda36dc08f3a4d0916a747344881cca",
+              "junit_sha256": "88404f39c20d6ad47c119a86cd9c6f35e783887689855328aa4201b6a06fa3f9"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "815d0aaf2db1c490f765ef9dc58262cdeec2fd24eae2854ba1ffa7af9c5b5098",
+              "junit_sha256": "2b88201be56ecf0da045b9960202f1eb9082ee4e95a3a6f96fd0bb1ad7bcc843"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "9fa3510391f29785da32327e7c250aa97d57f5e0dac45ba1ef716bc80c200892",
+              "junit_sha256": "9e8db6cad8a86592d2ff6fed999d90f8d916a5054753b0bf27c3fd59a3c2d3dd"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "3e6f5ab04f16708ec14d212a99e9a147d13b9edc19aed058b62bbe14914ebd7a",
+              "junit_sha256": "4587aee86652921a95ff64d961b325f0092a0f3b91af436851c1a78f610cb02c"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "ae637cd9efd2b7234654725a0579235e30283e7671b7439d54b571aeab78531b",
+              "junit_sha256": "c59829b3492e00dcb2b7f6423d8b4bff618d540ffd2b18ff5882f9feb0fad70e"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "df74efa453bdb3b4e09d5631dcaa3336fbdac399de94dfaac8325d3d91396c0a",
+              "junit_sha256": "d0da530112d19c14f3bb033f11c496fc4282d4306388e0b6bd6ed88e45372fd1"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "e96ce4487d543321b09919df8d036a0475d71d038d2fa3394ca6d1bf5e4c0e1b",
+              "junit_sha256": "618aaf994c43de4d27046b5e856b33e24fef2357d8c1bd9e90b13a1eb2b843a8"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "2742be54b51d6d9cd645862e62b9d15df9aa88a282c927df667a33c2380dc3d8",
+              "junit_sha256": "e1dc9c5da41172a74992b75634b3c15411578d54421624fe2af6328884b30fdb"
+            }
+          ]
+        }
+      },
+      "collected_cases": 1
+    },
+    {
+      "id": "U068",
+      "source": "tests/unit_tests/tensor_parallel/test_data.py",
+      "source_sha256": "727864d79e94312cd54263920fa5d14b307db834134e883c1c2c7f753bf4675f",
+      "world_size": 8,
+      "fallback_count": 0,
+      "scope": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "evidence": {
+        "torch": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/torch/U068",
+          "run_log_sha256": "7252055dc0d9c9d7e6bdaec0556047caa91bb4330e80fe48ba6d989b2c807d71",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "818bebb32e5044d1bc9bdcc2703affad092de1416854c9cc3ea0d756846db3d6",
+              "junit_sha256": "ecb1fae6fc7e6a851b121207180b17c443fec320892d2c73fa06520735d91330"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "7fc4b2eb3e8baab93f65d0edf4a6598b8812c12a00f2c41d90bbef3813fb8310",
+              "junit_sha256": "c4ca8fc564797e6e167ee8a56953d628715e42daa0191a4362563eed1b43a2a4"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "16e817c230a294f36db316addc649e437b83719e6991b64a09227c7d44fa832e",
+              "junit_sha256": "46108eedd580298b1b02eac7a57eb05efcbeba2b9147f93aa81b882cccf8ddf0"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "e41ca21ed089f157b218e098bd0b9d9936764cd269b0d53cf0c3ed8477c30c3c",
+              "junit_sha256": "dab8f3749d20b6cfade56b176b9baf0bab8de1ee18342200be80bbe60ae0547a"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "ee12f35cf459a29235f8fdb39a54cdbf2230d35cf7b49884f3cdd63969f6c440",
+              "junit_sha256": "487c4cfb27313f58038d0c022d827bd2f83320d24f6e0c50d278005520f3b0b2"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "d6e4adf2936a75e43ba9b5c9b36d575d37267e5cb78153da43d5412c994a5f3c",
+              "junit_sha256": "10a604f4a878fd1cd024e9350fca06766e36fb452570585a4cebe25053e65888"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "a5f5d9cc21d13e468a7611aaf889b94a536ea7bfad6b5ed529b708febb37deb4",
+              "junit_sha256": "fe7288fb20554f3b9ab7a0e0cb8b5a6a09b5a6e2135378216dd2936b1d373c4c"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "c5d16e52dcee400e5652cf559e31e2e5d8cc300d5fd33808139fb988128cd0a6",
+              "junit_sha256": "3a4923252d4f4a528d05f5c2ac1ae000fd0268cced827b78e83a668298aaa974"
+            }
+          ]
+        },
+        "jittor": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/jittor/U068",
+          "run_log_sha256": "29e3e9f0a3d7f053a535190fd0b65a9f52e1bc5164cf1fbd8a8d42671ebe5aa1",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "c7854d804eda506360b9e88d6ca29013f23f93741968e44f9954df643924038d",
+              "junit_sha256": "f33118cfa55067f7b2c1132ea09b9ff2544abff92383d25400f175b48393505c"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "8a5e49be4b80ccd5f360385528d82d3786ba6f7a72c74bb9f7bf85589a8091ad",
+              "junit_sha256": "6edb841dc7298feaab0c67a534b6f596ebce379dbceb4f7d9846b236e17d1a58"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "4036c50b254daeff0fe4dc0f1d7771218dd1acdd2c083a69fa13f57d7b34324b",
+              "junit_sha256": "0381b29085117e5bc42bd3836ff04c5f49e4f32519ea338453e8f8e9d44e59e5"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "5c4797134e3c33b57ec41d3c04ff7f5f7ea173dfe920f9b89f6921abf46c0eea",
+              "junit_sha256": "b9b25aac199c3fdf873d1e667379cef7b00dbd67f097736ae83c8289fc7c5d14"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "789e83d2d34264da797c7beea9d126b2f5b71da83393b89af43ba6d7cbe8e10d",
+              "junit_sha256": "91e5544bbdccc5ca33391a1b5cb287ac02625ba7b83a4193aa3d21ed4d169b2e"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "85f25dfd3fd6516dd8f8ab41f4a4388a275e3e598a6ede510c9c9f7c9a4ad292",
+              "junit_sha256": "e19778cc4e3311f30856da83635aef7b1a45310f7a95ac7b7117d30ff6178ad5"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "798dcca6cdd5a851ca6195ddf4cecb2b80467e766bb98f901afbde1c9b90bd54",
+              "junit_sha256": "d1e7fe88c0cb9ed5be4317b7e9e8c1afbd3a97fe1c24d0ee267210ea4cf857a0"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "3a4d36bd124d516b03d3b69707da91ce50be776fa935204e230d269a5aa635a5",
+              "junit_sha256": "986ea40a1e80667f5ea4fda494002441a969dcd0b3fdd968e3204f1aa6e058ce"
+            }
+          ]
+        }
+      },
+      "collected_cases": 1
+    },
+    {
+      "id": "U070",
+      "source": "tests/unit_tests/tensor_parallel/test_layers.py",
+      "source_sha256": "b383df153b0bc803162a8c75f07ccc5407d065f03b6775c95303a575a712ccad",
+      "world_size": 8,
+      "fallback_count": 0,
+      "scope": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "evidence": {
+        "torch": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/torch/U070",
+          "run_log_sha256": "b7931a37b0f993ef8ef3ae44c0ccbcd7dce003aae959f61f87d87534fa4b742d",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "51b81cf1ef4992b9e0c907dfca8cce111b61a19f6d6e1a14c5aee804ed432e27",
+              "junit_sha256": "e03b1b0da616988e66897e671a9e581319916b0543ad6c59dc0f1d3d73a0ecd2"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "30f6b30f72f8267a08b8cb8c05202805f976bfc60f7ce10226cc01a101c84504",
+              "junit_sha256": "498fbd5909e459cc73b3d36830d431d00d2a7a16994bf555484167e555d36a81"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "af0417b268f8ff08617944cb28a750d0c186c2f55e3d5d3ab97ee803ac78a231",
+              "junit_sha256": "c4e30f30e4572774f3191ab9a44563a849f19aca2c984254466f965289c5b145"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "ac32aac124495ae2292bedbeeade42ecae00c35a4be66abf0d7ad12f1016bb3e",
+              "junit_sha256": "38c8c963643242d4109fd63b295386b29ca09bac65166d043285416d61230b16"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "773964e4274786db402b331e43ef0736430c08ce6ac4376b78dd2cd157b7ea63",
+              "junit_sha256": "364cb8698253beecb531102d376df20da167cc66159273d0400345df72ae94cb"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "dbe893fba9654a078bd778f880bf875e1a4c04848653953aa68cb635670758e8",
+              "junit_sha256": "482cb831f4cc42cab40ef3ac484e97b546ede8ffaf1e08a9c3215aefd7b8cf42"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "1cc14b33e054499ff81249959f4bbd3c95d19d35eb6c1b84ee65ece319904e3d",
+              "junit_sha256": "d88ea241142dc8b43019c800e716340b41c76c78ff4b3639502658d81b580b2b"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "a96a78295c08b875689e0e4d8a6aa153e65b8df0f2a65b1d5f95932013b62be7",
+              "junit_sha256": "fe4fb04f841c00cf2405125c3591c77e77e267a960b87c77f61dfa64d787b882"
+            }
+          ]
+        },
+        "jittor": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/jittor/U070",
+          "run_log_sha256": "e2d2062278b9ac8bb60012b4f6543a0b8795be95e6683a21869763338c1f6db3",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "144cf11dc03fda3eb82ec2445374086690825eaa339dfc5baae23bd18914dcfa",
+              "junit_sha256": "e6055e89389a064458cfe83b0c8ebc4ebe5790ad470d8f1333b608d81bf7156d"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "0710792fc353e8fe5e47ca1b8f0156c3f5df0b2aa30f401729e0d3eae1d7fcf7",
+              "junit_sha256": "0640b95ae83891e2453c6dd222777f527f7688552d8a6fecc9a7e352f8d58eff"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "24607e6d9637ad442a5a17c943b8b66bb172d28efd4d999f4cc53ccd191f3527",
+              "junit_sha256": "fcf0ab4fa7f72cd97a3336c0f499c81f27a7d4a5e8cc82e910c43044efd9c484"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "f14a2cf7053a329e1463c191c36ac1177206f66d3249f6ac3d891a12f1944c3a",
+              "junit_sha256": "11ad53dad9bf18fbb6de1d9c5179237dcb6c2d8e57b98bcda2602e7c68f969c5"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "2dbf5c1f74816987d0132d3d4749e90918d0b00b75d8eba2a07a5cba767248a0",
+              "junit_sha256": "b76f9df61b4f6311c14b621a5c8cc75e48794bece41e33c2122947ac1b934675"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "265ee8274d0fe0e416a5e2051d7f85e091a772e4821c8ab77fdbee7724b364c5",
+              "junit_sha256": "71dd44eae48ed3665729cf6db31964d7d180793aa687fe45bbd39124a855c602"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "b32731f69ee2bb5b4895a01c52b61a55930a820766fe47399a67b0164f1fe1d9",
+              "junit_sha256": "97f18f00a6e772bc321b930e1438f8bed97e225598b03a19db59f9c6123b10a4"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "e942b40aef4acc47af546233b73b977b9dd1f7edfeed5ce2f7e8ae905b42b9e9",
+              "junit_sha256": "fad4499ec68168d21f7b4e89c0c193c6ab2919904f473908ec27c0bb23d733c6"
+            }
+          ]
+        }
+      },
+      "collected_cases": 2
+    },
+    {
+      "id": "U071",
+      "source": "tests/unit_tests/tensor_parallel/test_mappings.py",
+      "source_sha256": "7dde4c89b37ba8e455b71dd61612d11ad914d52a8db953ed2a2a1f98ae686d09",
+      "world_size": 8,
+      "fallback_count": 0,
+      "scope": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "evidence": {
+        "torch": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/torch/U071",
+          "run_log_sha256": "4b453d8ca9db64649ec511084aef9883b5c6b2037719e5d15f0f7613687fe49a",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "01d4bcda5d1a32ea84a43da10cd9354d3d086cbd630df7e50ad6849849a3cdf8",
+              "junit_sha256": "c79ba4ed6c0c65d600443a54e6a7af154fb583000f0693f6aeebc113fdc13652"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "20efab42e7fcc9ebfd2f26c4ce7808143b8ac971bfbbff47b9131fd02b631221",
+              "junit_sha256": "57fa1a7fc12cb965a942f4e8d66e1d11e6609863033ac24f277f48820de237e2"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "036f9d9dec4132de686155544caf64f3d49aa79292558e0444a5e296f6fe8b43",
+              "junit_sha256": "20434c4b8943232f2b4bcf0ba68ae07bfdbb6f4c982c516f5748a7cfb86424b8"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "16b4d28aa4868cf80ed59933f956320368af4b245ad817c8b6b0a361ec118b5c",
+              "junit_sha256": "f8da354ae825072072e7135e5b9047c1b245b91a15a39336eab66d08e995fee0"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "fb73bb167804af3000d2290b4f4f248310b55c2e72a9b1d704885241f98228bf",
+              "junit_sha256": "ff0030e9dd81ba858337598d1b9b8198f68343372fabc9ea72a18db248de51b6"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "a32197c23d5de586f0d655b0d479bb050d3c5248db91ca583574ce80bd1b806a",
+              "junit_sha256": "a4b6cbb1407a70de6e2d2485ca4dedbbc701546f042f08cf3201e7ba9f497555"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "efdad8547ef305c25b5b82dd40d47c5b5045e1694644e9e2041ebcb07c948f91",
+              "junit_sha256": "4a80de405b9bb72d62a03708b399b6c07bbde3a3ef7b36c45e801e79bba27639"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "c535eb3d1fbfcf58d14e1b7a7de7b06d5803303b7bdbc5f3da63fe72f88d85aa",
+              "junit_sha256": "7a44af136b02a593774008e36c6e97236fa42d9e5ffc4c7d2914e99b7544bf8a"
+            }
+          ]
+        },
+        "jittor": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/jittor/U071",
+          "run_log_sha256": "e6ba82e442c1aa8ff22269a1625532f9a36707b449473de1fe9b5c80ed035415",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "3988062a8fc96595fc52bf61c90f4243b374fd7c6dc1dcbabd885c1301ef35bf",
+              "junit_sha256": "12227d94a84b9d75fa38af4ae9e83e52219495a64ac5e232d283dd5af8d906b3"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "44af470b183c30c6bf7be23207db999a4d7d39b4eeb25c011a375d20c7afac78",
+              "junit_sha256": "7bf14b111b9d83387656015ef173788d042e9bf93ddba42baae706892167c881"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "88eb1b7c70123b71af941241cb38037de59aec5f7e58f33ada9b56b572c7cde1",
+              "junit_sha256": "f70e8c022e9da69534a7e04d0e2509fb75e0640aa1caaf57266f1775f456f0e0"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "76936c516aa208ee33994ab31153bbe13b93d9d867d275d5c3803fe7ebaa4832",
+              "junit_sha256": "ff7ad1a095dbe5ca80eb8e28f91604db204957e3f88d7bdd0929eadb637c1f66"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "b1c7da7812f1c223eb33d1494e741f67394aa45cac38c93b6f5e247508c54a1b",
+              "junit_sha256": "27b6013a7fbd27b21c10db41ee12fbcd4da09ad1b64984e8cd4a5b87db359dcf"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "666d081994f9cd844c55269e2d2552347b9928f80e24e64a857e9c290b078faa",
+              "junit_sha256": "93ae5a1ca3e35d9b33d52bfa0da5274e18ed0f66fc67e0214fa43d72f75f5054"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "48969e297b3aafb564385bf1c198b0d7f951c4250466b51855da9d45bf9b0bdf",
+              "junit_sha256": "6551ab69df7f61dc5de08b41e22ba304b79081e5b873ac891dac5472e8eadb98"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "cae8528b041bb0720de40fdb5f50bc516147cf588f763ca5140a7075eb6a5d91",
+              "junit_sha256": "47f50734db8c42b76d7c44cd57f9e92d4a3046b5f74a7723ce20acd5cf6350cc"
+            }
+          ]
+        }
+      },
+      "collected_cases": 7
+    },
+    {
+      "id": "U073",
+      "source": "tests/unit_tests/tensor_parallel/test_tensor_parallel_utils.py",
+      "source_sha256": "8bab0159004c1c5150eed97fccf6fa6b2e3a0ba326f6b36dfd90e2e3cda782b9",
+      "world_size": 8,
+      "fallback_count": 0,
+      "scope": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "evidence": {
+        "torch": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/torch/U073",
+          "run_log_sha256": "f0a2f8ac736d618fffa65d70db032b41223675944738ebdc51e66830039a90d7",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "ebc9b4abcc66b151a445e49fdaec5bd12b33fb4e7080145a1bb6d0eb2b7881b4",
+              "junit_sha256": "8308d7e656178b5a564f7a0d5ffe15cdf79b7335aa53c8581e10abc3bda5a183"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "dbd08ca40738d8d6a90f625d296263f067606817dcfed04bb40924389a3cdcd9",
+              "junit_sha256": "1de8a712563add49ac951a50279032bc1ea92c0a8b546362de09ea991498a2e3"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "89bf999a8cd915f723abc7b78b23061c2b2e37d0f0037a6e05915a5e2a9bf1bf",
+              "junit_sha256": "e8ced93905dc9304e7bd97855a3cb8dafa514c67d318da26506b1a5d16132f0a"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "4615072907bebd5527662dcc4eafcbd2494618510f92fff427393dfde649526e",
+              "junit_sha256": "04875715bf4a33724175946d8e4ca75dd0e6f669efbb866ece83798dd701d672"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "b15830f1caf9e1a73f83c3d7740641bf8a8a87e4a4da5da5cf78f8d92d26b2b9",
+              "junit_sha256": "50efa680ae0a9f01138938841da43a6df1efd1cadf553624996910ddcd779bc3"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "5b8a7d9093b38dc7c884930d6c922d3b1faf4dfc6168835d8ba9c5e0dac9d202",
+              "junit_sha256": "720bd9544c5397f0f673ec3cfdb829d84c839231f08b6382982c5fbb04f8996d"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "edf2b4440ed7510bccb54d893a6a229a5347d8385bbe41f8accba0fc363b9a76",
+              "junit_sha256": "754032aa8d985a0ab90f9ccfecd3603f068a4d753e8283942615ffa91a1ccc4e"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "24e274c9ad1ac6e07d620f8c264e2905e57f927e86d874ee16f54a9ad6414fc3",
+              "junit_sha256": "103249b69a9aeb652e5bcd68e77daeea06e510c54719e5167c41b51a7e2b670e"
+            }
+          ]
+        },
+        "jittor": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/jittor/U073",
+          "run_log_sha256": "a67f7dc6f0d7010a51430d8b493af6fa97cc1774fffaf3ec10f562bee892c789",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "697938b1278f194f0dc1d4ac71a8572237ea407f991480ab61405da19e7d58e7",
+              "junit_sha256": "41fec3a5cde02e822b5a8fa600ef210d72e0c8aa029070ab034f89ce9d16749c"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "32e6af30094bfa9b95b8174bda1b8a9dd5b0dcfa7a7dfe029cc2287e2d1fa905",
+              "junit_sha256": "ca7b16dd4eb0babd6ae0e68d8a6c2353f76ecf046a0521462ac9401de70c7569"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "1e6359241d3f233b39736832b8c890fa73eededaddcccfbadbb04991dd785166",
+              "junit_sha256": "0b16532bc5dcabf448b35cb1799c18f5e38f9315676f96a5b3a98ae3720959e8"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "5c9fb20aba395ac309c31fec1ca83b89adfd9c90fed70bcb6d789761672d0607",
+              "junit_sha256": "64e0e71aabe811ec1baaf2d8a5f5169c200f679bb4adcfc67cd2d84b8a57112d"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "206d186c5d9fb83ac1f347d88cef30c08efb9c0e67cdd56edbddd125fc0d97fe",
+              "junit_sha256": "0089bc93cd9aa9fbf04d4be8a4375f356ebe5a05307d56cb25b552f98ee7e526"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "2ed6cf51296d879c68092daee3035c2c6deac1b6b686d5507beb3c0ec0369688",
+              "junit_sha256": "08906e00e32f018beb8ae370e713bbe9270cceb724d1f547c21f178eb1e9eca0"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "05529b77d1d5476e36452af65e94d8304070f3da68dce4aee361e00bbd5f8d7c",
+              "junit_sha256": "260ed01ecd6c7bccaab3bce0c2803bab0f7e884cac8ca85c4107ee9868b39f66"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "621f807011e4d1b016a0b814f27e85a361a94ca81e8a75d9b5c38e4525c78a57",
+              "junit_sha256": "89016c5549b06bbe8c89bd0d59c532ed951942c95b3cde967e54fa8ed3b12abd"
+            }
+          ]
+        }
+      },
+      "collected_cases": 4
+    },
+    {
+      "id": "U090",
+      "source": "tests/unit_tests/transformer/moe/test_aux_loss.py",
+      "source_sha256": "cd5b76d473f701a3fa11aa666818acdae1637c22fe1b7e72bf363be5aa81c8f3",
+      "world_size": 8,
+      "fallback_count": 0,
+      "scope": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "evidence": {
+        "torch": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/torch/U090",
+          "run_log_sha256": "85f5f3c6111e8ddad530baaf1cb5b99c74c83f184d6ce3bb012ebd70f0067ada",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "77328a3a9363b4386b754a0dc7df04989bb71d1dd9d5e8f944b33c11d50198a4",
+              "junit_sha256": "b6b1bb645ac79234aef0048417b20073301c8b1cfcb91ffe4a9b0abedf1a2299"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "ed0215b3da9f8880e8e36a53a8dfcf834b780f000b720d88280e99874e356a0d",
+              "junit_sha256": "c4e32f37789315168f0b86517477dab02dfeff0e26808a9cf69150118687319a"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "08fc0dfdc20c703ae68f8e333febcd9f7459b15f26f9237d4852658658e4c8ae",
+              "junit_sha256": "e6106e863abcea6f7e52eb3384dca780122c47f6b708e863ac5094f6febe00fd"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "dfff3e3906a64d5613ea77e79c95b3e260c064638d48a0a20ece0c13a0688ec6",
+              "junit_sha256": "627377304b68350d3d6537410124967000434499d6d61b201d304042e098ddcc"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "3c2588069919596ca6c973a8cf87283a8fd15e7913c5f479d6d1c3fde5083ed2",
+              "junit_sha256": "921d0c08056406bbe5ff8895fb0507e39e44b2347d2eefc27b8c4546d10532e0"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "626f1998777146ecf5d7005ca7bb6a621d61cf36c1c1f2d85e12a600a9d756d6",
+              "junit_sha256": "02665cbdd97c9e932068c4bc81f4566af5b44c244871a7eb985365f92ae8f1c0"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "4af5aead8c823aa348c13c266b54e599af1329418b0010a89766360572ae45cd",
+              "junit_sha256": "fab26e9c4167cf60063a7e8f7bbf0e3ed6685c3be2ff217b85964a6c57b93601"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "f1d98b4f04b3fdab9d833f3c4bdbf68ebb86afd584017513dd9cc331cc876f88",
+              "junit_sha256": "eae404d7ffd6f8aa98afb562429c176ccef90c83720422b96918ba8a88ba9b2d"
+            }
+          ]
+        },
+        "jittor": {
+          "directory": "${CUDA_STATE}/official-sweep-v2-20261209/job-252446/jittor/U090",
+          "run_log_sha256": "ba57008a5276220613a24ad7f495bbe2dd0d817610b90b31f8947485d254c54d",
+          "ranks": [
+            {
+              "rank": 0,
+              "execution_sha256": "be9bb50024cde390caf997cbb6e80b7cb30cbe201ca24157d5dc3038070cd8c2",
+              "junit_sha256": "3a96bbeaa2265f8b2719171558d45165b24e7d40e08dc10153edcf06b4ed8c34"
+            },
+            {
+              "rank": 1,
+              "execution_sha256": "91c6127a0257aa1374949f589ff1391a73450729da7d7c05b761ffbc135719e7",
+              "junit_sha256": "416454a52e6446f66343a96c2852283bd45c7d38c5e7266b2e5125f41c872163"
+            },
+            {
+              "rank": 2,
+              "execution_sha256": "6107a5e7fe04502b915b058b96c05e89ea55737ff78e2bce6a449b5384ce4f11",
+              "junit_sha256": "9d4837762fbd19be74faed3eb56910c84b2aadef8edd2f318ce7e73eb91c00de"
+            },
+            {
+              "rank": 3,
+              "execution_sha256": "7bcf601f8104dcaf463d46bf5a47a5dbe17b9d5f1885ac58d833d7232da2bc30",
+              "junit_sha256": "23343088ae879f2fc1e0c2c13aabfe9cb635efb9e9f528e94a85c2b41e5615fd"
+            },
+            {
+              "rank": 4,
+              "execution_sha256": "422f725c62a8337929e6644ef42ef723036448d839c3803995a1eec0e13a6892",
+              "junit_sha256": "b2ea4e5fe1890b675fb7a38f0ac95beb0c2508084a8cb751ceeb878156b7e62d"
+            },
+            {
+              "rank": 5,
+              "execution_sha256": "4a68c4ccaa9200eb300ac6bf400abac59fe7f8b988b51a27a382acaf220e5b78",
+              "junit_sha256": "a53426f7d8540ec59b440d3c94977cabde345db38b5e3e3eeb8dd034b79e0b4e"
+            },
+            {
+              "rank": 6,
+              "execution_sha256": "3929ad9ffe1f5ef276901015ca6563e56d423a60338ae066dae6a8d0b5d67377",
+              "junit_sha256": "60065b5298a33955999ebbca3b323a6e3623315d128a0e831fcd0118d7c629e0"
+            },
+            {
+              "rank": 7,
+              "execution_sha256": "0c2ca542a4bf537ec68b82a1cf7269d24c14319d2e7e5b584b31539b51ff71b4",
+              "junit_sha256": "651dec5f2970a124426572167d80bb2d93e747a6a09b65298dd25f0e8ca1d66e"
+            }
+          ]
+        }
+      },
+      "collected_cases": 15
+    },
+    {
+      "id": "U039",
+      "source": "tests/unit_tests/inference/engines/test_static_engine.py",
+      "source_sha256": "7f55b83ebf7fb52dffd9a24f5f754969aba45149de78a1b8590eecec1e65ca28",
+      "world_size": 1,
+      "fallback_count": 0,
+      "scope": "unchanged complete official module, world1; genuine pytest-asyncio plugin; optional-TE availability guard; no skips or failures",
+      "native_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-253718/torch/U039",
+      "native_run_log_sha256": "184fdadc4caa671f5dd7de677fc5991badb67d738d18ba585778e645b5b466fe",
+      "native_junit_xml_sha256": "9c79fdfc7f0ec17e510a836e9398ff8f95239b1f37f50b59c55ddb856707cccb",
+      "native_execution_json_sha256": "1e914ded56fdb770ce548f11335dc24cc7f55c9d22f2c764546126617f58ae4b",
+      "jittor_evidence": "${CUDA_STATE}/official-sweep-v2-20261209/job-253718/jittor/U039",
+      "jittor_run_log_sha256": "e93d32187607a8f2dd3cbd5b727754383a6645a9330974355671b5d593d05d45",
+      "jittor_junit_xml_sha256": "9e902763edec5f78a314765744ba372384e4d173d193e5bc8dd8108b2e11ec95",
+      "jittor_execution_json_sha256": "54500ca4bfbd026ed667a7b9bfccbcc037b25689df9c99aa744a896edc820698",
+      "collected_cases": 6
+    }
+  ],
+  "candidate_source_manifest_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16",
+  "library_guard_sha256": "d97ea2ab8d10306fd6d94a921fc8da43b38fd7afbbde8c04b77f9bfa4cce4894",
+  "released_framework_pin_acceptance": "unverified",
+  "note": "24 complete world1 modules plus six complete world8 modules; each original assertion used in both frontends, no skips. Host-only source tests retain host-only scope. Distinct test cases count once, not per rank or runtime. One additional full async inference module accepted after installing pytest-asyncio 0.21.2.",
+  "raw_artifact_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+}
