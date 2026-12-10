@@ -1,6 +1,6 @@
 # 固定版本官方入口
 
-候选版本CUDA8/19、Ascend8/19的完整验收记录已保留。通用框架修复尚未提交合入，固定框架版本没有自动继承这些状态。
+仅统计官方任务：每端 11 项（1 个官方单测套件、10 个训练入口）。候选 CUDA 单测已完整通过 31/109 个模块，Ascend 17/109 个模块。主任务均待完成，未合入框架候选结果不授予固定发布版本支持。
 
 [NVIDIA Megatron-LM a845aa7e12b3a117e24c2352b9e3e60bad2e3a17](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17)
 
@@ -8,4 +8,4 @@
 
 [Support](support.md) · [Validation](validation.md)
 
-Core 模型复现脚本还使用固定 Jittor 完整源码中的 `compat/tests/torch/_ecosystem_runner.py`，因此 `--framework-root` 必须指向完整源码树。先安装本仓 wheel，再执行 `tools/run_upstream_tests.py`；输出目录必须位于仓库外。
+先安装本仓 wheel，再以完整固定源码树执行 `tools/run_upstream_tests.py`。保持官方脚本原样，按官方配置准备数据和启动器；输出、缓存及日志目录位于仓库外。

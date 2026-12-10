@@ -1,8 +1,8 @@
 # Feature and hardware support
 
-The released-pin matrix and candidate model evidence are separate. See the linked records.
+Official-only catalog: 11 tasks per backend, one unit suite and ten training entries.
 
-## Official tasks
+Parent acceptance: CUDA 0/11, Ascend 0/11. The pinned framework remains unverified.
 
 | Task | CUDA | ROCm | Ascend |
 | --- | --- | --- | --- |
@@ -18,17 +18,8 @@ The released-pin matrix and candidate model evidence are separate. See the linke
 | Vision inpainting pretraining | [Unverified](validation.en.md#task-T009) | [Unverified](validation.en.md#task-T009) | [Unverified](validation.en.md#task-T009) |
 | Vision-language pretraining | [Unverified](validation.en.md#task-T010) | [Unverified](validation.en.md#task-T010) | [Unverified](validation.en.md#task-T010) |
 
-## Core API model contracts — local acceptance recipes
+## Official unit-module child progress
 
-Candidate runs: CUDA8/19, Ascend8/19. These model recipes do not replace official training-entry acceptance.
+Candidate complete modules: CUDA 31/109; Ascend 17/109. These children do not add parent tasks or complete U-ALL. Candidate source hashes and full-module evidence are linked below.
 
-| Task | CUDA | ROCm | Ascend |
-| --- | --- | --- | --- |
-| MLP exact GELU, FP32 | [Candidate complete](validation.en.md#task-M001) | [Unverified](validation.en.md#task-M001) | [Candidate complete](validation.en.md#task-M001) |
-| MLP tanh GELU, FP32 | [Candidate complete](validation.en.md#task-M002) | [Unverified](validation.en.md#task-M002) | [Candidate complete](validation.en.md#task-M002) |
-| GPT LayerNorm, single device | [Candidate complete](validation.en.md#task-M003) | [Unverified](validation.en.md#task-M003) | [Candidate complete](validation.en.md#task-M003) |
-| GPT LayerNorm, TP2 | [Candidate complete](validation.en.md#task-M004) | [Unverified](validation.en.md#task-M004) | [Candidate complete](validation.en.md#task-M004) |
-| GPT TP2 full/uniform recomputation | [Candidate complete](validation.en.md#task-M005) | [Unverified](validation.en.md#task-M005) | [Candidate complete](validation.en.md#task-M005) |
-| GPT TP2 full/block recomputation | [Candidate complete](validation.en.md#task-M006) | [Unverified](validation.en.md#task-M006) | [Candidate complete](validation.en.md#task-M006) |
-| GPT TP2 selective/core-attention recomputation | [Candidate complete](validation.en.md#task-M007) | [Unverified](validation.en.md#task-M007) | [Candidate complete](validation.en.md#task-M007) |
-| GPT TP2 sharded saved activations | [Candidate complete](validation.en.md#task-M008) | [Unverified](validation.en.md#task-M008) | [Candidate complete](validation.en.md#task-M008) |
+[Module evidence](validation.en.md#official-unit-modules)

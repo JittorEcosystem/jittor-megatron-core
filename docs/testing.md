@@ -1,6 +1,6 @@
 # 测试与验收
 
-候选版本CUDA8/19、Ascend8/19的完整验收记录已保留。通用框架修复尚未提交合入，固定框架版本没有自动继承这些状态。
+仅统计官方任务：每端 11 项（1 个官方单测套件、10 个训练入口）。候选 CUDA 单测已完整通过 31/109 个模块，Ascend 17/109 个模块。主任务均待完成，未合入框架候选结果不授予固定发布版本支持。
 
 ```bash
 python tools/upstream_inventory.py
@@ -10,6 +10,6 @@ python -m build --outdir "$STATE/artifacts"
 python tools/check_package.py "$STATE/artifacts"
 ```
 
-U-ALL要求全部109个官方模块完成；T任务要求50步、评估、真实检查点及新进程续训5步；M任务是独立小模型Core API契约，要求声明的前向、梯度、更新和恢复字段全部完成且回退0。
+U-ALL 要求全部 109 个官方模块完成；T 任务要求 50 步、评估、真实检查点及新进程续训 5 步。仅 import、--help 或任选几个函数通过不构成完整验收。
 
 [Support](support.md) · [Validation](validation.md)

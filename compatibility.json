@@ -26,8 +26,12 @@
     "ascend": "unverified"
   },
   "candidate_validation": {
-    "cuda": "8/19",
-    "ascend": "8/19",
+    "cuda": "0/11",
+    "ascend": "0/11",
+    "official_unit_modules": {
+      "cuda": "31/109",
+      "ascend": "17/109"
+    },
     "published_pin_accepted": false
   }
 }

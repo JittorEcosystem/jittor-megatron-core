@@ -1,4 +1,4 @@
-"""Execute original entries or declared model recipes; emit unreviewed evidence."""
+"""Execute unchanged official training entries or the official unit suite; emit unreviewed evidence."""
 import argparse,hashlib,json,os,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -22,16 +22,8 @@ def main():
     if a.runtime=="jittor":
         env["JITTOR_TORCH_SHIM"]="1";env["JITTOR_SOURCE_ROOT"]=str(a.framework_root.resolve());env["PYTHONPATH"]=str(a.framework_root/"python")+os.pathsep+env.get("PYTHONPATH","");env["JT_BACKEND_FALLBACK"]="error"
     else:env.pop("JITTOR_TORCH_SHIM",None)
-    if task["kind"]=="core_model_contract":
-        wanted=2 if tid in {"M004","M005","M006","M007","M008"} else 1
-        assert int(env.get("WORLD_SIZE","1"))==wanted,"launch the declared number of ranks"
-        probe="mlp.py" if tid=="M001" else "mlp_tanh.py" if tid=="M002" else "gpt_recompute.py" if tid in {"M005","M006","M007","M008"} else "gpt.py"
-        modes={"M005":"full_uniform","M006":"full_block","M007":"selective","M008":"saved_shard"}
-        if tid in modes:env["MEGATRON_RECOMPUTE"]=modes[tid]
-        cmd=[sys.executable,str(ROOT/"tools/execute_entry.py"),a.runtime,str(ROOT/"tools/probes"/probe),"--runtime",a.runtime,"--device",a.device,"--repo",str(a.framework_root),"--upstream",str(a.upstream_root),"--output",str(out)]
-    else:
-        entry=a.upstream_root/("tests/unit_tests" if tid=="U-ALL" else task["source"][0]["path"])
-        cmd=[sys.executable,str(ROOT/"tools/execute_entry.py"),a.runtime,str(entry),*([x for x in extra if x!="--"])]
+    entry=a.upstream_root/("tests/unit_tests" if tid=="U-ALL" else task["source"][0]["path"])
+    cmd=[sys.executable,str(ROOT/"tools/execute_entry.py"),a.runtime,str(entry),*([x for x in extra if x!="--"])]
     with (out/"run.log").open("w") as stream:code=subprocess.run(cmd,env=env,stdout=stream,stderr=subprocess.STDOUT).returncode
     report={"case":tid,"runtime":a.runtime,"device":a.device,"process_exit":code,"status":"execution_completed_not_reviewed" if code==0 else "failed","note":"Review complete task protocol and numeric/device evidence before support import; exit0 alone is not acceptance."}
     (out/"execution.json").write_text(json.dumps(report,indent=2)+"\n");raise SystemExit(code)
