@@ -2,6 +2,9 @@
 import argparse
 import hashlib
 import json
+import math
+import re
+from functools import lru_cache
 import sys
 from pathlib import Path
 
@@ -17,6 +20,54 @@ BACKENDS = ("cuda", "ascend")
 
 def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def digest(value):
+    return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
+
+
+def history(data, catalog_hash, children, frozen):
+    ref = data["candidate_history"]
+    assert hashlib.sha256((ROOT / ref["path"]).read_bytes()).hexdigest() == ref["sha256"]
+    snapshot = read(ref["path"])
+    assert snapshot["catalog_sha256"] == catalog_hash
+    assert snapshot["upstream_commit"] == data["upstream_commit"]
+    assert digest(snapshot["snapshot_sha256"])
+    assert set(snapshot["devices"]) == set(BACKENDS)
+    for backend, status in snapshot["devices"].items():
+        verified = {row["task_id"] for row in data["unit_subtask_results"]
+                    if row["backend"] == backend and row["status"] == "fully_verified_candidate"}
+        pending = status["pending_evidence"]
+        assert digest(status["ledger_sha256"]) and verified.isdisjoint(pending)
+        assert status["reported_ids"] == sorted(verified | pending.keys())
+        for tid, record in pending.items():
+            assert record["source_sha256"] == children[tid]["source"][0]["sha256"]
+            assert record["level"] in {"snapshot", "ledger", "manifest_pending"}
+            if record["level"] == "ledger":
+                assert digest(record["receipt_sha256"])
+            if record["level"] == "manifest_pending":
+                assert digest(record["manifest_sha256"]) and digest(record["raw_artifact_sha256"])
+    followup = snapshot["cuda_followup"]
+    cuda = snapshot["devices"]["cuda"]
+    assert digest(followup["audit_sha256"])
+    assert set(followup["completed"]) <= set(cuda["reported_ids"]) - cuda["pending_evidence"].keys()
+    assert set(followup["timeouts"]) <= children.keys() - set(cuda["reported_ids"])
+    short = snapshot["short_training"]
+    assert short["full_protocol"] is False and short["numerical_parity"] is False
+    assert (short["training_steps"], short["continuation_steps"]) == (2, 1)
+    assert short["ascend"]["status"] == "snapshot_only"
+    assert all(digest(short[b]["summary_sha256"]) for b in BACKENDS)
+    assert sorted(short["cuda"]["tasks"]) == short["ascend"]["task_ids"] == sorted(frozen.keys() - {"U-ALL"})
+    master = short["cuda"]["tasks"]["T004"]["fp32_master_updates"]
+    assert master["torch"] == master["jittor"] == master["total_per_runtime"] == 12
+    for tid, trial in short["cuda"]["tasks"].items():
+        assert trial["source_sha256"] == frozen[tid]["source"][0]["sha256"]
+        assert digest(trial["receipt_sha256"])
+        for runtime in ("torch", "jittor"):
+            losses = trial[runtime]["loss"]
+            assert len(losses) == 3 and all(math.isfinite(loss) for loss in losses)
+            assert trial[runtime]["updated_parameters"] > 0
+    return snapshot
 
 
 def load():
@@ -61,6 +112,9 @@ def load():
         assert metadata["official_unit_modules"][backend] == str(data["unit_subtask_summary"][backend]["fully_verified_candidate"]) + "/109"
     assert data["published_pin_status"] == "unverified"
     assert all(v == "unverified" for t in scope["tasks"] for v in t["published_pin"].values())
+    snapshot = history(data, provenance["catalog_sha256"], children, frozen)
+    # Cache only within this check. Each artifact contains multiple module receipts.
+    artifact = lru_cache(maxsize=None)(read)
     for backend in BACKENDS:
         passed = [r for r in data["results"] if r["backend"] == backend and r["status"] == "fully_verified_candidate"]
         unit_passed = [r for r in data["unit_subtask_results"] if r["backend"] == backend and r["status"] == "fully_verified_candidate"]
@@ -71,14 +125,40 @@ def load():
         assert suite["status"] != "fully_verified_candidate" or len(unit_passed) == 109
         for row in passed + unit_passed:
             assert row["fallback_count"] == 0 and row["source_manifest"] and row["evidence"]
-            manifest = read(row["source_manifest"]["path"])
+            source = row["source_manifest"]
+            manifest = artifact(source["path"])
+            if "manifests" in manifest:
+                assert source["raw_sha256"] in manifest["manifests"]
+                manifest = manifest["manifests"][source["raw_sha256"]]
+                assert len(manifest["files"]) == manifest["file_count"] > 0
+                assert all(digest(h) for h in manifest["files"].values())
+                assert re.fullmatch("[0-9a-f]{40}", manifest["framework_commit"])
             assert manifest["raw_manifest_sha256"] == row["source_manifest"]["raw_sha256"]
             for evidence in row["evidence"]:
-                review = read(evidence["path"])
+                review = artifact(evidence["path"])
+                if "reviews" in review:
+                    assert review["catalog_sha256"] == provenance["catalog_sha256"]
+                    assert review["upstream_commit"] == data["upstream_commit"]
+                    assert review["published_pin_accepted"] is False
+                    tid = row["task_id"]
+                    assert tid in review["reviews"][backend]
+                    review = review["reviews"][backend][tid]
+                    assert review["id"] == tid and review["backend"] == backend
+                    assert review["source"] == children[tid]["source"][0]["path"]
+                    assert review["reference"] == ("torch_cuda" if backend == "ascend" else "torch")
+                    if "rank_count" in review:
+                        assert review["rank_count"] == 2 * row["world_size"]
+                        assert digest(review["case_ids_sha256"]) and digest(review["rank_artifacts_sha256"])
+                    if backend == "cuda" and tid in snapshot["cuda_followup"]["completed"]:
+                        assert row["world_size"] == 8 and review["rank_count"] == 16
+                        assert review["raw_artifact_sha256"] == snapshot["cuda_followup"]["audit_sha256"]
+                        assert review["job_id"] == snapshot["cuda_followup"]["job_id"]
+                    assert digest(review["raw_artifact_sha256"])
                 assert review["raw_artifact_sha256"] == evidence["raw_sha256"]
                 assert review["candidate_source_manifest_sha256"] == manifest["raw_manifest_sha256"]
                 if row in unit_passed:
-                    matches = [r for r in review["accepted_modules"] if r["id"] == row["task_id"]]
+                    records = review.get("accepted_modules", [review])
+                    matches = [r for r in records if r["id"] == row["task_id"]]
                     assert len(matches) == 1
                     accepted = matches[0]
                     assert accepted["source_sha256"] == row["source_sha256"] == children[row["task_id"]]["source"][0]["sha256"]
@@ -90,7 +170,9 @@ def load():
 
 def pages():
     _, scope, data = load()
-    return render(read("support/tasks.json"), scope, data, inspect_sources(ROOT))
+    index = inspect_sources(ROOT)
+    index["history"] = read(data["candidate_history"]["path"])
+    return render(read("support/tasks.json"), scope, data, index)
 
 
 def main():

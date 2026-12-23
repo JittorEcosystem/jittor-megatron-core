@@ -12,7 +12,7 @@
 | Jittor / jittor-compat | 2.0.2 ([b5e88da1](https://github.com/Jittor/jittor/tree/b5e88da1d1f664c714e2feb7924cae15ad402ddb)) |
 | jittor-megatron-core | 2.0.0.dev1 |
 
-固定版本的设备验收尚未完成。[支持页](docs/support.md)列出官方入口，[来源索引](docs/sources.md)可查单测文件、功能测试配置和示例。候选源码的结果见[逐文件记录](docs/validation.md#official-unit-modules)。
+固定版本的设备验收尚未完成。[支持页](docs/support.md)列出官方入口，[来源索引](docs/sources.md)可查单测文件、功能测试配置和示例。查看[候选源码验证进度](docs/support.md#candidate-progress)、[逐文件单测结果](docs/validation.md#official-unit-modules)和[短程训练记录](docs/validation.md#short-training)。
 
 ## 开始使用
 

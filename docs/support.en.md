@@ -6,11 +6,19 @@
 
 [Megatron Core 0.12.1](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17). Select a task for the original NVIDIA source or a device status for the validation scope.
 
-Device status refers to the pinned framework. Candidate unit results are listed separately.
+Device links show acceptance for the pinned framework. Notes below each link describe candidate builds.
 
 [109 unit test files](sources.en.md) define 402 test functions and methods, including 8 empty placeholders. Public recipes name 144 of the [193 functional test configurations](sources.en.md#functional-configs).
 
 [How parameterized cases are counted](sources.en.md#expanded-items)
+
+<a id="candidate-progress"></a>
+## Candidate validation progress
+
+- **CUDA** · As of 2026-12-22, the ledger lists 84/109 unit files. [Reviewed files](validation.en.md#official-unit-modules) total 84, with 0 awaiting evidence.
+- **Ascend** · As of 2026-12-21, the ledger lists 81/109 unit files. [Reviewed files](validation.en.md#official-unit-modules) total 23, with 58 awaiting evidence.
+
+Both devices have [short training records](validation.en.md#short-training) for ten pretraining scripts. These small runs trained for two steps and resumed for one. The tables below use the full pinned acceptance protocol.
 
 ## Unit tests and pretraining entry points
 
@@ -18,19 +26,17 @@ The original 11 acceptance tasks cover one unit suite and 10 pretraining entry p
 
 | Task | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|
-| [Unit tests](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests) | [Unverified](validation.en.md#task-U-ALL) | [Unverified](validation.en.md#task-U-ALL) | [Unverified](validation.en.md#task-U-ALL) |
-| [GPT pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py) | [Unverified](validation.en.md#task-T002) | [Unverified](validation.en.md#task-T002) | [Unverified](validation.en.md#task-T002) |
-| [BERT pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_bert.py) | [Unverified](validation.en.md#task-T001) | [Unverified](validation.en.md#task-T001) | [Unverified](validation.en.md#task-T001) |
-| [T5 pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_t5.py) | [Unverified](validation.en.md#task-T006) | [Unverified](validation.en.md#task-T006) | [Unverified](validation.en.md#task-T006) |
-| [Mamba pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_mamba.py) | [Unverified](validation.en.md#task-T004) | [Unverified](validation.en.md#task-T004) | [Unverified](validation.en.md#task-T004) |
-| [RETRO pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_retro.py) | [Unverified](validation.en.md#task-T005) | [Unverified](validation.en.md#task-T005) | [Unverified](validation.en.md#task-T005) |
-| [ICT retrieval pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_ict.py) | [Unverified](validation.en.md#task-T003) | [Unverified](validation.en.md#task-T003) | [Unverified](validation.en.md#task-T003) |
-| [Vision-language pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vlm.py) | [Unverified](validation.en.md#task-T010) | [Unverified](validation.en.md#task-T010) | [Unverified](validation.en.md#task-T010) |
-| [Vision classification pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_classify.py) | [Unverified](validation.en.md#task-T007) | [Unverified](validation.en.md#task-T007) | [Unverified](validation.en.md#task-T007) |
-| [DINO pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_dino.py) | [Unverified](validation.en.md#task-T008) | [Unverified](validation.en.md#task-T008) | [Unverified](validation.en.md#task-T008) |
-| [Vision inpainting pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_inpaint.py) | [Unverified](validation.en.md#task-T009) | [Unverified](validation.en.md#task-T009) | [Unverified](validation.en.md#task-T009) |
-
-[Candidate records in this branch](validation.en.md#official-unit-modules) cover CUDA 31/109 · Ascend 17/109, counted by complete test file.
+| [Unit tests](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests) | [Unverified](validation.en.md#task-U-ALL)<br>Candidate reviewed 84/109 | [Unverified](validation.en.md#task-U-ALL) | [Unverified](validation.en.md#task-U-ALL)<br>Candidate reviewed 23/109 |
+| [GPT pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py) | [Unverified](validation.en.md#task-T002)<br>Short run recorded | [Unverified](validation.en.md#task-T002) | [Unverified](validation.en.md#task-T002)<br>Short run pending review |
+| [BERT pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_bert.py) | [Unverified](validation.en.md#task-T001)<br>Short run recorded | [Unverified](validation.en.md#task-T001) | [Unverified](validation.en.md#task-T001)<br>Short run pending review |
+| [T5 pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_t5.py) | [Unverified](validation.en.md#task-T006)<br>Short run recorded | [Unverified](validation.en.md#task-T006) | [Unverified](validation.en.md#task-T006)<br>Short run pending review |
+| [Mamba pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_mamba.py) | [Unverified](validation.en.md#task-T004)<br>Short run recorded | [Unverified](validation.en.md#task-T004) | [Unverified](validation.en.md#task-T004)<br>Short run pending review |
+| [RETRO pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_retro.py) | [Unverified](validation.en.md#task-T005)<br>Short run recorded | [Unverified](validation.en.md#task-T005) | [Unverified](validation.en.md#task-T005)<br>Short run pending review |
+| [ICT retrieval pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_ict.py) | [Unverified](validation.en.md#task-T003)<br>Short run recorded | [Unverified](validation.en.md#task-T003) | [Unverified](validation.en.md#task-T003)<br>Short run pending review |
+| [Vision-language pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vlm.py) | [Unverified](validation.en.md#task-T010)<br>Short run recorded | [Unverified](validation.en.md#task-T010) | [Unverified](validation.en.md#task-T010)<br>Short run pending review |
+| [Vision classification pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_classify.py) | [Unverified](validation.en.md#task-T007)<br>Short run recorded | [Unverified](validation.en.md#task-T007) | [Unverified](validation.en.md#task-T007)<br>Short run pending review |
+| [DINO pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_dino.py) | [Unverified](validation.en.md#task-T008)<br>Short run recorded | [Unverified](validation.en.md#task-T008) | [Unverified](validation.en.md#task-T008)<br>Short run pending review |
+| [Vision inpainting pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_inpaint.py) | [Unverified](validation.en.md#task-T009)<br>Short run recorded | [Unverified](validation.en.md#task-T009) | [Unverified](validation.en.md#task-T009)<br>Short run pending review |
 
 ## Training, inference and deployment examples
 

@@ -23,7 +23,7 @@
       "status": "unverified",
       "evidence": [],
       "child_modules_required": 109,
-      "child_modules_fully_verified": 17
+      "child_modules_fully_verified": 23
     },
     {
       "task_id": "U-ALL",
@@ -31,7 +31,7 @@
       "status": "unverified",
       "evidence": [],
       "child_modules_required": 109,
-      "child_modules_fully_verified": 31
+      "child_modules_fully_verified": 84
     },
     {
       "task_id": "T001",
@@ -158,16 +158,29 @@
     {
       "task_id": "U001",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "df996e9492b331d64c7ab40a1be99790bbd3a124b6d0b729f9bc896f6b6554ae"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      },
+      "source_sha256": "b4bb295959754455ff98460c61cbb21a2c351eb884109065d1304cac2f6a59ac",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U001",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U002",
@@ -292,86 +305,151 @@
     {
       "task_id": "U005",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "046c917ee05fe6e41e0f0bbd0080b9c41b2d94e41ec85b17ade8c34f2a195355"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      },
+      "source_sha256": "b1f403b06e7c72eeda5090001eab09c88e8cba143605b8cf4977052a91791f67",
+      "collected_cases": 2,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U005",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "已核回执，待复核候选源码清单。"
     },
     {
       "task_id": "U006",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "df996e9492b331d64c7ab40a1be99790bbd3a124b6d0b729f9bc896f6b6554ae"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      },
+      "source_sha256": "cfd4055ada28f84ce53d2f706172b656159d58dac3c4d89e605bc1d231e79c8a",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U006",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "已核回执，待复核候选源码清单。"
     },
     {
       "task_id": "U007",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "ab818c0f336bb98a5919ec9707e9e73c8ded62996c44f1071b0061cbe7819f21"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "5fcb9dc1afd2c9ff2afaca8e1fb9d423035baef3c1f7e5eac5a45b331dcb1f25",
+      "collected_cases": 17,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U007",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U008",
       "backend": "cuda",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "八卡作业中该文件超时，未计入完整验证。"
     },
     {
       "task_id": "U008",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U009",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "f394230f1158afed3809f73e5c4bc97d80c66d91fc1c552527ea5f127027c340"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "c3d92cd4b2624ce8bd466e2bcafcb335bdf11493c46c8bcdf45eba99988e6316",
+      "collected_cases": 11,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U009",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U010",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "26c4f47907b5876c0aebcd7230445f1815fc10b7a0ad5250bad5b763d9f4d659"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "7cc46cffa2b5508df0caac978583ade7f77011144f651deec3c12161c9414266",
+      "collected_cases": 4,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U010",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U011",
@@ -390,44 +468,83 @@
     {
       "task_id": "U012",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "2d26ab60c7e5dd3d7bbaecb6e4b771722c4592f78ab37ab0f2348584345f09cb"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "20eb071c49d28da3104bd9cde198e804351392d756178826fd24587576ca04a5",
+      "collected_cases": 11,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U012",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U013",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "950184d3c5bfec821da1284e1dc1ccab7936dae4ded4050d982e77d2174a5597"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0e6fbd4f537c4a47156942bb3008f033dca89e8fb8e695feb0a6cacf5298456e"
+      },
+      "source_sha256": "22bad49dd6478164335664c2cb8c3da50277538cf5efa67ccd0ebcf08c1911dd",
+      "collected_cases": 4,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U013",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U014",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "efb8278e3f5e02c10a6c355fb5349fd4e8d36e38ff01a48802b52e404200235f"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "0035ac328d3713aed21787796aa9d17ac762731b9b5917c3c897ac6b2bfacb84",
+      "collected_cases": 11,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U014",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U015",
@@ -460,128 +577,232 @@
     {
       "task_id": "U017",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "767d7ba531dd389c5c62e887707407d4d17f24449cf37051deaad6dca97642fb"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "99f88a0f807662b811e1071810a5a8bfaf9825c3775b866c0cae460dd63bd735",
+      "collected_cases": 2,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U017",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U018",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "950184d3c5bfec821da1284e1dc1ccab7936dae4ded4050d982e77d2174a5597"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "95d1b805b65858686ca08b3d2c02fd466d4f12669f553e90caa3a99c1b223c3e"
+      },
+      "source_sha256": "9fcb116220e9394545ee38e2d78740a69791edb35098448435197d28bcb6ec86",
+      "collected_cases": 36,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U018",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U019",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "461a228b7b63522a7cb44c1db364b041e91c0646ab298e2d6a384b9c81c2354d"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "d65d84e0f439f77a0aa30a8f4a8744ba8a6e15c734e1e8a5e53e61f20dec7a55"
+      },
+      "source_sha256": "53c2fb2b51670a4f6d8b882408649115bc88a6518fef6548294d5483d87b4f2f",
+      "collected_cases": 7,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U019",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "80a853945a5dad0567759e1d7d25d2ecb2a6a5f31fc533f09a6b5fa9c6d4bfb2"
+        }
+      ],
+      "evidence_note": "昇腾候选源码运行完整原文件，参照原生 CUDA 同一组用例，保留主机断言范围。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "99fd831dfcbfb0cb3d6209878ec8d18ba84993a06ac6cc6c5ae47f1104093155"
+      },
+      "source_sha256": "53c2fb2b51670a4f6d8b882408649115bc88a6518fef6548294d5483d87b4f2f",
+      "collected_cases": 7,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U020",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "950184d3c5bfec821da1284e1dc1ccab7936dae4ded4050d982e77d2174a5597"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "95d1b805b65858686ca08b3d2c02fd466d4f12669f553e90caa3a99c1b223c3e"
+      },
+      "source_sha256": "3621367b8d013fb73f7e1b7e18a83eab2ea157f8d12f0896dbcb113efb0742c2",
+      "collected_cases": 2,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U020",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U021",
       "backend": "cuda",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "八卡作业中该文件超时，未计入完整验证。"
     },
     {
       "task_id": "U021",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U022",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "950184d3c5bfec821da1284e1dc1ccab7936dae4ded4050d982e77d2174a5597"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "95d1b805b65858686ca08b3d2c02fd466d4f12669f553e90caa3a99c1b223c3e"
+      },
+      "source_sha256": "0e38b590cada48408ce2df522df57e5180bb14c0c61bf2860042426effedd8ca",
+      "collected_cases": 18,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U022",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U023",
       "backend": "cuda",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "八卡作业中该文件超时，未计入完整验证。"
     },
     {
       "task_id": "U023",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U024",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "9f1b1ebea6ada88b6d35dd72fda7d56344498dc468c615360dd4fc85d17344c2"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "11951413a609c973884ed7b03b89aaa8dfa5438b2aa89b81605e600d421039f5",
+      "collected_cases": 2,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U024",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U025",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "97f771d98041a8bb5c92f0fa19607efde8fe9bd9e4fe0a9c39cc280663ab5a6e"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "7d026da1d9ea809661db201df88d7cddf47aa647b63184c0aa58e15914cee07c",
+      "collected_cases": 2,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U025",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U026",
@@ -608,49 +829,101 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U027",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "eead593e094003d934f97779b2bb664fd312663bc4f75282debef8359c890911"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "72f890490b22f10ff2afb1f1247cacd98d812f55f29e55460be07f6831408daa"
+      },
+      "source_sha256": "60f11a77efaeaa7650dee92ff9c3abcf35bd0c3635360baff225ae1fdcb479fc",
+      "collected_cases": 32,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U027",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U028",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "3bc24fb00a603fc7dbec3d5bf296f2d5d5c17f3d5ca57abe61bb5eaee03422b3"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。上游判定 4 个组合无效，剩余 68 个全部通过。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "72f890490b22f10ff2afb1f1247cacd98d812f55f29e55460be07f6831408daa"
+      },
+      "source_sha256": "8a88157f2e0633f9816246ad0eac6fae32fe5f493bed9409106105f0a9448deb",
+      "collected_cases": 72,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U028",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U029",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "4acb1b2cbdaf0300ebf7a873afef6210fe6f5d637c1403c6c9e70a9aac88267c"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "e10db83e88d5fc085381e96cc9998eb7d33571db4766ff14e37705edd8da1ed2"
+      },
+      "source_sha256": "9a078cd677e67b6c77ad82ac2cc792bd05eaa57604e5f36f0a51f0b9a7e6929c",
+      "collected_cases": 2,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U029",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "d4fad3f335a4b973e413f6aeddd619e6f075c5c35959526f9f96b9ed41ea2b82"
+        }
+      ],
+      "evidence_note": "昇腾候选源码运行完整原文件，参照原生 CUDA 同一组用例，保留主机断言范围。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "a6e8e108735e5794ce1a54f1a1ac355d70df4e5dfebe540239bbda4d5ff3aa7c"
+      },
+      "source_sha256": "9a078cd677e67b6c77ad82ac2cc792bd05eaa57604e5f36f0a51f0b9a7e6929c",
+      "collected_cases": 2,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U030",
@@ -683,16 +956,29 @@
     {
       "task_id": "U032",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "031b9b4d2b0b0e8492262ed31719fc4108c4952c813d70b2c9472059823e20d8"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "13e7b530502a3b66b15d142e497013807357b3f66b745c653665e440568833b8",
+      "collected_cases": 1,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U032",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U033",
@@ -751,16 +1037,29 @@
     {
       "task_id": "U035",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "6aab7f14cb44b6f1c6b0c1a0931c729a308524635cc2c0a9383919f70ccc6630"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "10c44711c4a12dc326b3e09cf84e6803f1dd2013a34faa65bc2f10d7a023ed03"
+      },
+      "source_sha256": "8e010d0b9320b0801fdf13fc570fade2ac31f19f1f5cf393be1ce6f67de9bb6f",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U035",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U036",
@@ -825,9 +1124,22 @@
     {
       "task_id": "U037",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "a76cb6492aa6031420c7891142f9ed45dd0fc89508694d68ae033ae57b0b1d79"
+        }
+      ],
+      "evidence_note": "昇腾候选源码运行完整原文件，参照原生 CUDA 同一组用例，保留主机断言范围。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "99fd831dfcbfb0cb3d6209878ec8d18ba84993a06ac6cc6c5ae47f1104093155"
+      },
+      "source_sha256": "4c483d730e2778decd557f164a88c3cb186cdb54e686c2ded0afd6173ebecc2b",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U038",
@@ -868,35 +1180,74 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U040",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "1a784be67455806c9568a23fb5efa1cb556848fd56a779975bbe87f1c3a4e52c"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "83161bf54fc611bad1e794deb34de0f73d4765f2cb561bdd6a48561533e60987",
+      "collected_cases": 6,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U040",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "2f6cc601c839737c5b5b3d78803820ae797b2cf2c3446ea8fbfadee6aec35dec"
+        }
+      ],
+      "evidence_note": "昇腾候选源码运行完整原文件，参照原生 CUDA 同一组用例，保留主机断言范围。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "d1adb128adb366e6039ffe2d8b245d8b177f59008b43e807da2d6b48c19c1226"
+      },
+      "source_sha256": "83161bf54fc611bad1e794deb34de0f73d4765f2cb561bdd6a48561533e60987",
+      "collected_cases": 6,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U041",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "0f1d38787e93aa01a3b3e02790cb7ce316dea04da059a024c8c128743ea55063"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "42ec861d1e3331fe3d413d4f5da692d2d85330a661a68596abe19af9d319c7ee",
+      "collected_cases": 1,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U041",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U042",
@@ -1001,9 +1352,22 @@
     {
       "task_id": "U044",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "a29440b3f4da647f1137f09ee7aab38b1f20779b27aefa5acb242e70468dc157"
+        }
+      ],
+      "evidence_note": "昇腾候选源码运行完整原文件，参照原生 CUDA 同一组用例，保留主机断言范围。只覆盖旋转位置编码的形状检查。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "2885cbe4505bf4ec7e42ff4f4e3f909214c314b3a60106e27159c274a73303e2"
+      },
+      "source_sha256": "1780a237a1a07a20c90212e7657d7081ec3485bdad23b6daee80cac1431d5b06",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U045",
@@ -1088,23 +1452,49 @@
     {
       "task_id": "U047",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "3857922bb61308651f768044d1cdf4f5e3105514b675c0508de1622af1700c09"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "9deaf0b02687266e98bbd8ec0b7990a9d581af76723f364f12210c413a81fe22",
+      "collected_cases": 1,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U047",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U048",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "9b5a8bd91987ec94a9cd3e04725c2829372f224c8b8e9b863b4acba514e0d5ad"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "ca05db8c20b3199a1e521a4e87b9e11cd9e378aa7aca7245e03693f2a296273e",
+      "collected_cases": 6,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U048",
@@ -1116,16 +1506,29 @@
     {
       "task_id": "U049",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "37dd25d94a2f037dd930b48cdb5199d09ebd334dfd2396d65eb234e2bd6fb7ad"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "7e378d6df14c6292f6d6ae3e5eaa2d09174862ce763f969c1e2dd6712f51e9f6",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U049",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U050",
@@ -1171,114 +1574,218 @@
     {
       "task_id": "U052",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "b72bb0172a9637018d7567ec5440cd26b7dcc0ddf7acfb88f7b356b35cacac02"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "f17e02289933c4e3fe5026b67c128edb00a9ac4dee1a386c7ce89f6f8d91f16b",
+      "collected_cases": 8,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U052",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U053",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "48cbeb868eb57c9575e5ede6fee942aba182feabb212ef2d4d604abca823acb0"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "e0e1007fcfbd5313bea04df484fe55a9130af37504e76ee2260f697e7dd4109c",
+      "collected_cases": 4,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U053",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U054",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "e9d23ab22407366eedc6f6d80779722b6c70d279db8eb41ad2d23cdc3890cd42"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "7cccc45b0252912c3588258e8d6b9fd99fb1686c0cd62c5c53e06d24456ecfae",
+      "collected_cases": 20,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U054",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U055",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "950184d3c5bfec821da1284e1dc1ccab7936dae4ded4050d982e77d2174a5597"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0e6fbd4f537c4a47156942bb3008f033dca89e8fb8e695feb0a6cacf5298456e"
+      },
+      "source_sha256": "5ae053d35f60b59637f6e6ccddbeb35ae0d79804e7b6a83b7a72f478a7d34ce1",
+      "collected_cases": 25,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U055",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U056",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "a9cc4cf75649e4f41411be9af0f2123102f07d9624046ecb5bc962de04b7f7e0"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "c9a26cfab8e8cc04b6ac37da6265c9756f545fadb5279fb9383c45512b31c59f",
+      "collected_cases": 6,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U056",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U057",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "45962017d4bff0dcf72e421e4562002f5c85bb2f51d1f38d67c33e8e163ed546"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "ad39636dce3122b39e0cf2a3eafcdbb6dea8783efb0fd972fd2407c9d4fa0de0",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U057",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U058",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "fb6314bb7c1029142bfd762e63ba4afbdcd6b9db756600a7c12552476e1b21fd"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "e4918bfbb6a46f60dd763c846f18a6c20597a72650cf197f482e049d33e9897d",
+      "collected_cases": 4,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U058",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U059",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "6f4873105169f5ddcebf5880bb3f086be46e7a5c368a572d893ec29d50d3ca89"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。包含 4 个空占位，仅计收集数。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "6599bc8e671abdd99629b22d7ffcc4e73fb805446f25e64807fdecbec864ca75",
+      "collected_cases": 14,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U059",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U060",
@@ -1323,16 +1830,29 @@
     {
       "task_id": "U061",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "aacab2f7c710dcc6b840ebb015d77ab6a590be0f6c36627231173772a374feb2"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "055870efa2cfec6cddbc6337eabd80bf688fb723e73d5a58c794ec6057678a82",
+      "collected_cases": 6,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U061",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U062",
@@ -1351,72 +1871,137 @@
     {
       "task_id": "U063",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "4711608f5e492b827b3c6f74a49278559da5ac0ac4d846fbd87f98ce7ddb20a5"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "a570b26a64a9c02a676a234dd5ae451d4033c930ab97295fb8969c861171dfc9",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U063",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U064",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "d426f268ecd0bb0574a09eb245e22a9f983120ed42b0da462896bf1bfd9c706e"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。1 个普通用例通过，2 个负向用例均触发预期 ValueError。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "3e9c7843c054667021ad7d27f00b05dff736868f6d531b2496ba5093893852c9",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U064",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "已核回执，待复核候选源码清单。"
     },
     {
       "task_id": "U065",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "1eac1db4c6d2a25fe77a92dd8ed2947d5daea55697d4b7994ab855528af1e411"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "33f77b901ba6476c29bb7856793aa56f64f597967d7f1f903a2cafb1a686d36c",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U065",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U066",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "1373d378beb02d3944971b5801ee3a517690995e15f659aa842e2e496eec3987"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "eb3bd9723eccb677a403400c606b4bff21589a2f2707b7e549a6a1ade3ecf40a",
+      "collected_cases": 2,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U066",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U067",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "1d9b982a7288a3a2559a607b022616e912c75ae73395c3bdda15b3c727187d26"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0dd2df34c844d560d60d3003be1dae42f2b19bd2b9b02e216f162e84e695b7ae"
+      },
+      "source_sha256": "fc47228c96b634527c44271761f43bce273a2707ad2182989515636f5c10c68b",
+      "collected_cases": 1,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U067",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U068",
@@ -1443,21 +2028,34 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U069",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "4150e771caac69ec29b5d07e1121835cd65d9d3b8a441d8ddc80b779e6b58405"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "1f66dd9651705180c24ffcaef3eb7fa95b3ecce03251abdb8db2753270445065",
+      "collected_cases": 5,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U069",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U070",
@@ -1484,7 +2082,7 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U071",
@@ -1511,21 +2109,34 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U072",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "f95e20328bc0ac4d89b549d7d31bdcfa93457553d8c8c91b39b85f6a59c5a151"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "a2ce937ca24482837c9033b164ac9f46fa3d564def0b4444609f1947d3a2e6ed",
+      "collected_cases": 4,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U072",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U073",
@@ -1552,7 +2163,7 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U074",
@@ -1597,16 +2208,42 @@
     {
       "task_id": "U075",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "104066a05c67c55d37e5d2898990721c97d5c13f772d366b5e7e6ec7184f4635"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "3bb0dbc57f48fe3abba6384dde0d32f09b97f7a06ce5a0fbc008aba374d32f10"
+      },
+      "source_sha256": "e8c8a385d3be306d9cc14164579f9042e491ede9398c2807ee8fe0e41dd756c4",
+      "collected_cases": 4,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U075",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "ad93e6d2398092efb11748aed4d13d63f77bac620cff4e6f86c5517d9efefcc5"
+        }
+      ],
+      "evidence_note": "昇腾候选源码运行完整原文件，参照原生 CUDA 同一组用例，保留主机断言范围。只检查本框架内的检查点往返。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "49b347369b29b16fdceb9f90f88a4b4457d64e6923c4722b4253f377f73b0171"
+      },
+      "source_sha256": "e8c8a385d3be306d9cc14164579f9042e491ede9398c2807ee8fe0e41dd756c4",
+      "collected_cases": 4,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U076",
@@ -1651,23 +2288,49 @@
     {
       "task_id": "U077",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "5da15e6f2c26c4dc3576a33f4bcd4cf457d9b7d5ea99b49aa3fb14b0db74f8a7"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "2ba2848984723ecb680893bc7218b19e818c7d808c6f9190b299a7a3f103a73c"
+      },
+      "source_sha256": "0498825f168b903851d7553807600ed876f72712d44f5f79e04095b838ebae52",
+      "collected_cases": 7,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U077",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U078",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "8be0ed57b3b6eb072a6e7dc59c7e990a4b8913f909de81fff27a28b414edb011"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。限 Apex FP32 范数与缩放操作。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0e6fbd4f537c4a47156942bb3008f033dca89e8fb8e695feb0a6cacf5298456e"
+      },
+      "source_sha256": "81579b651a781d398dadcf8fbf441d743aaa124a87fe5a20f9c177d3b1ce9b18",
+      "collected_cases": 2,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U078",
@@ -1747,16 +2410,29 @@
     {
       "task_id": "U082",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "c8d58acca8d98ec5360f544eb7eccc0db28eb357ca17f39986db3006087ed98b"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。各自对照框架内的优化器结果，未逐元素跨框架对齐。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "96f22d3d7c7ddee688942ee3bc61379327aa6930a57efcab870299723398a480"
+      },
+      "source_sha256": "5c66fabc0a7c64b4702ba599f6e83f9ef2df6277659622e900f06224f3f2c1c9",
+      "collected_cases": 48,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U082",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "已核回执，待复核候选源码清单。"
     },
     {
       "task_id": "U083",
@@ -1803,14 +2479,14 @@
       "backend": "cuda",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "八卡作业中该文件超时，未计入完整验证。"
     },
     {
       "task_id": "U084",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U085",
@@ -1909,30 +2585,43 @@
     {
       "task_id": "U088",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "6925653d947d77640abea93a79f5c290a0c64fe33bcf1a3377f30c5f8be7f993"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "e44d880fba57d14f4ffe24e053059ee000545742435838af814a6bcea5e756c5",
+      "collected_cases": 15,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U088",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U089",
       "backend": "cuda",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "八卡作业中该文件超时，未计入完整验证。"
     },
     {
       "task_id": "U089",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U090",
@@ -1959,7 +2648,7 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     },
     {
       "task_id": "U091",
@@ -1992,9 +2681,22 @@
     {
       "task_id": "U093",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "950184d3c5bfec821da1284e1dc1ccab7936dae4ded4050d982e77d2174a5597"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0e6fbd4f537c4a47156942bb3008f033dca89e8fb8e695feb0a6cacf5298456e"
+      },
+      "source_sha256": "63ee2aa1ff294a787aa9a6dc9ebdf23fdb4527c569bcdeaff34b4066b56735b2",
+      "collected_cases": 32,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U093",
@@ -2006,9 +2708,22 @@
     {
       "task_id": "U094",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "3ebe17a31d943f8c22c9b18526ca4280ac19294722a0ee535e3192a9d4d04097"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "cfb71ea6c7a8b31454be0716f7050ff29fb859848f71e36e210fda6da6d59262",
+      "collected_cases": 17,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U094",
@@ -2075,30 +2790,56 @@
     {
       "task_id": "U098",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "b0434cdf8edbb74695bf77562e68f8c7d17147a0dc2d8aaaf9b83ad79b6a3ddf"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "10d0a2ffbd23d3eaf70ce4e4f9e2a22b6ee9f90ed78585ee684963188ca9805b",
+      "collected_cases": 1,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U098",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U099",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "635793cd464b5a028ad7c40e0b1843507706be720a089d1f216bbd1fcdfeed6e"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "e3a19231817f55459fbf9e4f3a6a57658459c2730d1507f897350f84080d5b67",
+      "collected_cases": 5,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U099",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U100",
@@ -2220,21 +2961,34 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U105",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "850fbdf99612032e4e141353068ff6b24e31332b4d67ef2c0649b92d8aa64af0"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。包含 1 个空占位，仅计收集数。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "63222460beb61ed511ba18de40857079df0244bfa7b240702f26f7740283fb05",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U105",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史台账已登记，待复核原始回执。"
     },
     {
       "task_id": "U106",
@@ -2294,35 +3048,52 @@
     {
       "task_id": "U109",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "939ada5903906d23765659bd5cac74f6ee63c789a49da68ac0b6f49f9f62bb99"
+        }
+      ],
+      "evidence_note": "CUDA 候选源码与原生 PyTorch 对照完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "8a2792a9285dae20a3d4ac08c0eba46b566233afeefcd658416ccda6795bad3a"
+      },
+      "source_sha256": "4e268b89859e80785689b94d7227bffc2c91377ecafe5d472fd0a50226b571eb",
+      "collected_cases": 11,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U109",
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "历史汇总已登记，待补逐项回执。"
     }
   ],
   "unit_subtask_summary": {
     "cuda": {
       "total": 109,
-      "fully_verified_candidate": 31,
-      "not_fully_verified": 78
+      "fully_verified_candidate": 84,
+      "not_fully_verified": 25
     },
     "ascend": {
       "total": 109,
-      "fully_verified_candidate": 17,
-      "not_fully_verified": 92
+      "fully_verified_candidate": 23,
+      "not_fully_verified": 86
     }
   },
   "notes": {
     "candidate_only": "Hashed unmerged framework candidates; released pinned framework remains unverified. Official unit modules are child progress, not completed suite or training entries.",
     "counting": "Only 11 official parent tasks. Custom model recipes removed by user request; their old server evidence is archived separately.",
-    "reference": "Same full official files and test IDs in native PyTorch and Jittor; world1 or world8 scope retained per module. Host-only assertions remain host-only.",
-    "library_adaptation": "Optional Transformer Engine availability predicate reports genuinely absent TE as unavailable; no replacement TE implementation.",
+    "reference": "Per-module candidate results. Ascend records use native PyTorch CUDA case IDs. CPU-only assertions retain host scope.",
+    "library_adaptation": "Source-bound framework and Megatron candidates, including local layers and availability guards. These results do not establish native Transformer Engine kernel coverage.",
     "startup_only": "CLI --help runs are diagnostics and do not complete training acceptance."
+  },
+  "candidate_history": {
+    "path": "support/evidence/official-snapshots-20261223.json",
+    "sha256": "63eb37318debec5fbeeeea1b2e42fe173d4a95620e497a220aac450d1365da4a"
   }
 }

@@ -45,6 +45,8 @@ class Pages:
         self.modules = scope["unit_subtasks"]
         self.records = {(r["task_id"], r["backend"]): r for r in data["unit_subtask_results"]}
         self.index = index
+        self.history = index["history"]
+        self.snapshot = data["candidate_history"]["path"]
         self.groups = index["groups"]
         self.n = index["counts"]
         self.base = index["lock"]["repository"]
@@ -97,8 +99,8 @@ class Pages:
         root = f"[Megatron Core {version}]({self.base}/tree/{self.commit})"
         out += [root + self.tr("。点击任务名查看 NVIDIA 原始代码，点击芯片状态查看验证范围。",
                                ". Select a task for the original NVIDIA source or a device status for the validation scope."), "",
-                self.tr("表中状态对应仓库锁定的框架版本。候选源码的单测记录单独列出。",
-                        "Device status refers to the pinned framework. Candidate unit results are listed separately."), ""]
+                self.tr("芯片列的链接表示仓库固定版本的验收状态，链接下方列出候选源码的记录。",
+                        "Device links show acceptance for the pinned framework. Notes below each link describe candidate builds."), ""]
         modules, definitions = self.n["modules"], self.n["definitions"]
         configs, named = self.n["functional"], len(self.index["named"])
         src = self.file("sources")
@@ -108,6 +110,19 @@ class Pages:
         out += [self.tr(
             f"[查看参数展开后的用例数及计算方法]({src}#expanded-items)",
             f"[How parameterized cases are counted]({src}#expanded-items)"), ""]
+        validation = self.file("validation")
+        out += [anchor("candidate-progress"), "## " + self.tr("候选源码验证进度", "Candidate validation progress"), ""]
+        for backend, device in (("cuda", "CUDA"), ("ascend", "Ascend")):
+            state = self.history["devices"][backend]
+            count = len(state["reported_ids"])
+            reviewed = self.counts[backend]
+            pending = len(state["pending_evidence"])
+            out.append(self.tr(
+                f"- **{device}** · 截至 {state['as_of']}，台账登记 {count}/{modules} 个单测文件，[已核对 {reviewed} 个]({validation}#official-unit-modules)，{pending} 个待补证据。",
+                f"- **{device}** · As of {state['as_of']}, the ledger lists {count}/{modules} unit files. [Reviewed files]({validation}#official-unit-modules) total {reviewed}, with {pending} awaiting evidence."))
+        out += ["", self.tr(
+            f"两端各有 10 个预训练入口的[短程训练记录]({validation}#short-training)。这些试跑采用小模型，训练 2 步后从检查点续训 1 步。下表按固定版本的完整验收标准单独统计。",
+            f"Both devices have [short training records]({validation}#short-training) for ten pretraining scripts. These small runs trained for two steps and resumed for one. The tables below use the full pinned acceptance protocol."), ""]
         blocks = [
             ("单测与官方预训练入口", "Unit tests and pretraining entry points", list(self.baseline)),
             ("训练、推理与部署示例", "Training, inference and deployment examples",
@@ -130,27 +145,73 @@ class Pages:
                 if tid not in ids:
                     continue
                 link = self.upstream(self.official(tid), task[self.lang], tid == "U-ALL")
-                cells = [self.nav(tid, self.status(tid, chip)) for chip in DEVICES]
+                cells = []
+                for chip in DEVICES:
+                    cell = self.nav(tid, self.status(tid, chip))
+                    if chip in self.counts:
+                        if tid == "U-ALL":
+                            count = self.counts[chip]
+                            cell += "<br>" + self.tr(f"候选已核 {count}/{modules}", f"Candidate reviewed {count}/{modules}")
+                        elif tid in self.baseline:
+                            label = ("短程训练已记录", "Short run recorded") if chip == "cuda" else ("短程汇总待复核", "Short run pending review")
+                            cell += "<br>" + self.tr(*label)
+                    cells.append(cell)
                 out.append("| " + " | ".join([link, *cells]) + " |")
             out.append("")
-            if i == 0:
-                link = self.file("validation") + "#official-unit-modules"
-                counts = f"CUDA {self.counts['cuda']}/{self.n['modules']} · Ascend {self.counts['ascend']}/{self.n['modules']}"
-                out += [self.tr(f"本分支已收录的[候选源码单测记录]({link})覆盖 {counts}。按完整文件计数。",
-                                f"[Candidate records in this branch]({link}) cover {counts}, counted by complete test file."), ""]
         return out
 
     def unit_cell(self, tid, backend):
         row = self.records[tid, backend]
         if row["status"] != "fully_verified_candidate":
+            pending = self.history["devices"][backend]["pending_evidence"].get(tid)
+            if pending:
+                label = {
+                    "snapshot": ("待补逐项回执", "Snapshot only"),
+                    "ledger": ("待核回执原件", "Receipt pending"),
+                    "manifest_pending": ("待核源码清单", "Manifest pending"),
+                }[pending["level"]]
+                return f"[{self.tr(*label)}](../{self.snapshot})"
+            if backend == "cuda" and tid in self.history["cuda_followup"]["timeouts"]:
+                return self.tr("运行超时", "Timed out")
             return self.tr("未收录", "No record")
         cases, world = row["collected_cases"], row["world_size"]
         en_cases = "case" if cases == 1 else "cases"
         en_ranks = "rank" if world == 1 else "ranks"
         value = self.tr(f"{cases} 个用例，{world} 个进程", f"{cases} {en_cases}, {world} {en_ranks}")
+        if backend == "cuda":
+            details = {
+                "U028": ("68 个适用用例通过，4 个无效组合", "68 applicable passes, 4 invalid combinations"),
+                "U064": ("含 2 个符合预期的异常", "Includes 2 expected exceptions"),
+                "U059": ("含 4 个空占位", "Includes 4 empty placeholders"),
+                "U105": ("含 1 个空占位", "Includes 1 empty placeholder"),
+            }
+            if tid in details:
+                value += " · " + self.tr(*details[tid])
         links = [f"[{self.tr('记录','Review')}](../{e['path']})" for e in row["evidence"]]
         links.append(f"[{self.tr('源码清单','Manifest')}](../{row['source_manifest']['path']})")
         return value + " · " + " · ".join(links)
+
+    def training_summary(self):
+        short = self.history["short_training"]
+        out = [anchor("short-training"), "## " + self.tr("候选源码短程训练", "Short candidate training runs"), "",
+               self.tr("CUDA 在单卡上使用小模型与 FP16，训练 2 步并从检查点续训 1 步。表中给出 CUDA 上两个框架各自续训后的损失和更新过的参数张量数。两次运行没有统一初始化，损失不能直接用于判断数值一致性。",
+                       "The single-GPU CUDA runs used small FP16 models for two training steps and one resumed step. Values show final loss and the number of updated parameter tensors per runtime. Initialization differed, so losses cannot establish numerical parity."), "",
+               self.tr(f"[昇腾汇总记录](../{self.snapshot})包含相同 10 个入口，逐项回执待复核。两端都未计入 50 步训练和 5 步续训的完整验收。",
+                       f"The [Ascend summary](../{self.snapshot}) lists the same ten scripts. Individual receipts await review. Neither backend receives full 50-step training and five-step resume credit."), "",
+               self.tr("| 官方入口 | CUDA PyTorch 损失 | CUDA Jittor 损失 | 更新张量数（PyTorch / Jittor） |",
+                       "| Script | CUDA PyTorch loss | CUDA Jittor loss | Updated tensors (PyTorch / Jittor) |"),
+               "|---|---:|---:|---:|"]
+        for tid, entry in short["cuda"]["tasks"].items():
+            torch, jittor = entry["torch"], entry["jittor"]
+            title = self.tasks[tid][self.lang]
+            out.append(f"| [{title}](#task-{tid}) | {torch['loss'][-1]:.6g} | {jittor['loss'][-1]:.6g} | "
+                       f"{torch['updated_parameters']} / {jittor['updated_parameters']} |")
+        out += ["", self.tr(
+            "Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参数，两端均有 12 个张量更新。",
+            "The Mamba row counts changes in low-precision model tensors. All 12 FP32 master tensors changed in each runtime."), "",
+            self.tr(f"[查看短程运行数据和回执摘要](../{self.snapshot})",
+                            f"[Short run data and receipt digests](../{self.snapshot})"), ""]
+        return out
 
     def validation(self):
         out = self.head("validation", "验证记录", "Validation records")
@@ -162,6 +223,7 @@ class Pages:
         out += [self.tr(
             "[直接查看候选源码的单测明细](#official-unit-modules)",
             "[Jump to candidate unit test records](#official-unit-modules)"), ""]
+        out += self.training_summary()
         for tid, task in self.tasks.items():
             path = self.official(tid)
             src = self.upstream(path, directory=tid == "U-ALL")
@@ -170,6 +232,8 @@ class Pages:
                 out += [self.tr(f"全部 {self.n['modules']} 个模块的必测用例通过后，才计为套件通过。[查看候选源码逐文件结果](#official-unit-modules)。",
                                 f"Acceptance requires all mandatory cases in {self.n['modules']} modules. [Candidate results by file](#official-unit-modules)."), ""]
             elif tid in self.baseline:
+                out += [self.tr("[查看此入口的短程训练记录](#short-training)",
+                                "[View short training runs](#short-training)"), ""]
                 p = self.baseline[tid]["protocol"]
                 steps, resume = p["training_steps"], p["continuation_steps"]
                 out += [self.tr(f"按官方配置训练 {steps} 步，至少评估一次，保存检查点后用新进程续训 {resume} 步。与原生 PyTorch 对照损失、参数更新及恢复结果。",
@@ -186,13 +250,13 @@ class Pages:
             out += ["| " + " | ".join(DEVICES.values()) + " |", "|---|---|---|",
                     "| " + " | ".join(self.status(tid, d) for d in DEVICES) + " |", ""]
         out += [anchor("official-unit-modules"), "## " + self.tr("候选源码单测明细", "Candidate unit test records"), "",
-                self.tr("下表列出本分支全部单测模块。在有记录的项目上，原生 PyTorch 与 Jittor 运行相同文件及用例，Jittor 回退为零。纯主机断言只覆盖主机行为。未收录表示本分支没有完整证据。",
-                        "All modules are listed. For recorded modules, native PyTorch and Jittor ran the same files and case IDs with zero Jittor fallbacks. Host-only assertions cover host behavior only. A missing record means this branch lacks complete evidence."), "",
+                self.tr(f"候选源码按官方文件统计。CUDA 已核对 {self.counts['cuda']} 个，昇腾已核对 {self.counts['ascend']} 个。标为待补或待核的文件仅来自[历史台账](../{self.snapshot})，不计入已核对数。仅在主机执行的断言只覆盖主机行为。",
+                        f"Reviewed candidate files total {self.counts['cuda']} on CUDA and {self.counts['ascend']} on Ascend. Pending files are listed in the [historical ledger](../{self.snapshot}) and excluded from reviewed counts. Host-only assertions retain host scope."), "",
                 self.tr(
-                    "本页收录的[昇腾历史记录](../support/evidence/official-ascend-modules-20261210.json)以原生 PyTorch 在 CUDA 上运行的相同用例为参照。它们只说明候选版本的执行情况，仍需在昇腾上完成同设备对照。",
-                    "The [archived Ascend results](../support/evidence/official-ascend-modules-20261210.json) use matching native PyTorch cases on CUDA as a reference. Same-device comparison on Ascend is still pending."), "",
-                self.tr("候选版本检查可选依赖 Transformer Engine 是否可用。未安装时不替代其算子。",
-                        "The candidate checks for optional Transformer Engine availability without substituting its operators."), "",
+                    "已核对的昇腾模块使用原生 PyTorch 在 CUDA 上运行的相同用例作参照，见[首批记录](../support/evidence/official-ascend-modules-20261210.json)和[补充记录](../support/evidence/official-modules-20261223.json)。昇腾同设备对照仍待完成。",
+                    "Reviewed Ascend modules use matching native PyTorch cases on CUDA as the reference. See the [initial records](../support/evidence/official-ascend-modules-20261210.json) and [supplement](../support/evidence/official-modules-20261223.json). Same-device comparison on Ascend remains pending."), "",
+                self.tr("候选版本包含兼容性修复，部分测试使用非融合层，不代表原生 Transformer Engine 内核覆盖。各条记录的 Jittor 回退数为零。U028 排除上游明确无效的组合，U064 核对预期异常。空占位只计收集数。",
+                        "Candidates include compatibility changes and some tests use unfused layers. Native Transformer Engine kernel coverage is unverified. Reviewed records show zero Jittor fallbacks. U028 excludes invalid upstream combinations. U064 checks expected exceptions. Empty placeholders count only toward collection."), "",
                 self.tr("预计用例数按运行前的[参数展开规则](sources.md#expanded-items)计算。两个数分别对应置换融合参数有一个和两个选项的情形。",
                         "Estimates use the [parameter expansion rules](sources.en.md#expanded-items). Two numbers indicate one or two permutation fusion choices respectively."), "",
                 self.tr("| 编号 | NVIDIA 单测文件 | 定义数 | 预计用例数 | CUDA 候选记录 | Ascend 候选记录 |",
