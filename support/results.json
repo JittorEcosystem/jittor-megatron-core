@@ -23,7 +23,7 @@
       "status": "unverified",
       "evidence": [],
       "child_modules_required": 109,
-      "child_modules_fully_verified": 23
+      "child_modules_fully_verified": 81
     },
     {
       "task_id": "U-ALL",
@@ -178,9 +178,23 @@
     {
       "task_id": "U001",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "1af0bb97be931015923d46af6a4a82d2729eb1c744638c3e1b11fcbeb30a43cb"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      },
+      "source_sha256": "b4bb295959754455ff98460c61cbb21a2c351eb884109065d1304cac2f6a59ac",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U002",
@@ -220,7 +234,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U003",
@@ -260,7 +275,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U004",
@@ -300,7 +316,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U005",
@@ -325,9 +342,23 @@
     {
       "task_id": "U005",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已核回执，待复核候选源码清单。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "909fc59cf63205bf75fc4eee916e958eb3daecd24e4c990484422281021c983d"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照PyTorch CPU 上的主机端断言。",
+      "reference": "torch_cpu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "67308a4e4a2fc55d2413c74ebc4646dc484e8fda6ad14c7a22e4747e606c7f89"
+      },
+      "source_sha256": "b1f403b06e7c72eeda5090001eab09c88e8cba143605b8cf4977052a91791f67",
+      "collected_cases": 2,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U006",
@@ -352,9 +383,23 @@
     {
       "task_id": "U006",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已核回执，待复核候选源码清单。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "e5df815c2a561997fc87447c348b9130c6507d6e8d1896fde5c214c257129b2c"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "67308a4e4a2fc55d2413c74ebc4646dc484e8fda6ad14c7a22e4747e606c7f89"
+      },
+      "source_sha256": "cfd4055ada28f84ce53d2f706172b656159d58dac3c4d89e605bc1d231e79c8a",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U007",
@@ -379,9 +424,23 @@
     {
       "task_id": "U007",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "56def8964c477aa6b309cfe1c2656b0711c763d3dbcff1f6db01024aa2804dad"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0768d0dc6dd8be82de0c04ba2a5916d878f0c899e4601ae421576b301acdc515"
+      },
+      "source_sha256": "5fcb9dc1afd2c9ff2afaca8e1fb9d423035baef3c1f7e5eac5a45b331dcb1f25",
+      "collected_cases": 17,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U008",
@@ -393,9 +452,23 @@
     {
       "task_id": "U008",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "2eecd65e1a4a5d0df02762aed24360e42b0ff6bf2f9fc51e812eee63db8eee82"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "c231f525cec23ba0e2063faa11e3aa9e08bd26fe36241b0f6a2996b05049ed2a",
+      "collected_cases": 19,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U009",
@@ -420,9 +493,23 @@
     {
       "task_id": "U009",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "3e192e9e9b770b59c1183ee25bb3ef9dc559536627e4bc17401e6210e75aed84"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0768d0dc6dd8be82de0c04ba2a5916d878f0c899e4601ae421576b301acdc515"
+      },
+      "source_sha256": "c3d92cd4b2624ce8bd466e2bcafcb335bdf11493c46c8bcdf45eba99988e6316",
+      "collected_cases": 11,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U010",
@@ -447,9 +534,23 @@
     {
       "task_id": "U010",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "971b0778fc3eed4050614ebd87df9c6b896428c4705b4824d35de55651bb3229"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "7cc46cffa2b5508df0caac978583ade7f77011144f651deec3c12161c9414266",
+      "collected_cases": 4,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U011",
@@ -488,9 +589,23 @@
     {
       "task_id": "U012",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "a0c296ace6af1decb79dfe1560a37bb2d4a74e2312ecd1cc54706b93d3ff8222"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "20eb071c49d28da3104bd9cde198e804351392d756178826fd24587576ca04a5",
+      "collected_cases": 11,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U013",
@@ -515,9 +630,23 @@
     {
       "task_id": "U013",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "b24ff8b13620a315b954bf4d8464931550e8b0f1b81c0f2b99cd5289f30b4c8b"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0768d0dc6dd8be82de0c04ba2a5916d878f0c899e4601ae421576b301acdc515"
+      },
+      "source_sha256": "22bad49dd6478164335664c2cb8c3da50277538cf5efa67ccd0ebcf08c1911dd",
+      "collected_cases": 4,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U014",
@@ -542,9 +671,23 @@
     {
       "task_id": "U014",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "7739009a4f3769de4a4d9c71ed21d7a64a895983258d6bf631c438746ee8710f"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "0035ac328d3713aed21787796aa9d17ac762731b9b5917c3c897ac6b2bfacb84",
+      "collected_cases": 11,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U015",
@@ -597,9 +740,23 @@
     {
       "task_id": "U017",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "f5c8037a6c3a810b3ec6acd533a6aeb7c4174ac52d092e7ba73720d5fd0eb7d5"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0768d0dc6dd8be82de0c04ba2a5916d878f0c899e4601ae421576b301acdc515"
+      },
+      "source_sha256": "99f88a0f807662b811e1071810a5a8bfaf9825c3775b866c0cae460dd63bd735",
+      "collected_cases": 2,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U018",
@@ -624,9 +781,23 @@
     {
       "task_id": "U018",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "8aa3dea865ed59a242d5a12834e9d5ea3e0702ae3f59549683532229b43a8948"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0768d0dc6dd8be82de0c04ba2a5916d878f0c899e4601ae421576b301acdc515"
+      },
+      "source_sha256": "9fcb116220e9394545ee38e2d78740a69791edb35098448435197d28bcb6ec86",
+      "collected_cases": 36,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U019",
@@ -666,7 +837,8 @@
       "source_sha256": "53c2fb2b51670a4f6d8b882408649115bc88a6518fef6548294d5483d87b4f2f",
       "collected_cases": 7,
       "world_size": 1,
-      "fallback_count": 0
+      "fallback_count": 0,
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U020",
@@ -691,9 +863,23 @@
     {
       "task_id": "U020",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "5edc76bc45d98c6e67e81cbcecdc3744629747df5a7a7f731095cd37dc35dd33"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "3621367b8d013fb73f7e1b7e18a83eab2ea157f8d12f0896dbcb113efb0742c2",
+      "collected_cases": 2,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U021",
@@ -705,9 +891,23 @@
     {
       "task_id": "U021",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "11c1d86a9a8fa213600a96a366aef05a125f65a33a5d11632a3f6499da30c745"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0768d0dc6dd8be82de0c04ba2a5916d878f0c899e4601ae421576b301acdc515"
+      },
+      "source_sha256": "6e55c80821b7f27768f96653996ca0b40cd70e7d392ad7a50d62c8c3bc83c022",
+      "collected_cases": 41,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U022",
@@ -732,9 +932,23 @@
     {
       "task_id": "U022",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "6f947f102b3d5dfbf5058c0519c185a328a6472c90ebb6036bb035b634f3b162"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0768d0dc6dd8be82de0c04ba2a5916d878f0c899e4601ae421576b301acdc515"
+      },
+      "source_sha256": "0e38b590cada48408ce2df522df57e5180bb14c0c61bf2860042426effedd8ca",
+      "collected_cases": 18,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U023",
@@ -746,9 +960,23 @@
     {
       "task_id": "U023",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "37cdf4541ad77f7eaf323f18995a9c951be1887e2540a075cf3eb808e9ad870d"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "87afe73b55b80bf14e4203351cf75fe639bba751a046d8e513b08d0fc1b4d691"
+      },
+      "source_sha256": "725ee221d209d18de6ee165c466780592f81a8bc83992a38dc9fdb8b46788d53",
+      "collected_cases": 19,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U024",
@@ -773,9 +1001,23 @@
     {
       "task_id": "U024",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "e6056c1171574e6bfdede6733314442bd7e06a1030c34da3901993d11b80c7b9"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "11951413a609c973884ed7b03b89aaa8dfa5438b2aa89b81605e600d421039f5",
+      "collected_cases": 2,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U025",
@@ -800,9 +1042,23 @@
     {
       "task_id": "U025",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "6c4ddc7ab24f40692e9d6aaa7c8874ca17f5ebb6fecf4a82ddf86446b6eb78d1"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "7d026da1d9ea809661db201df88d7cddf47aa647b63184c0aa58e15914cee07c",
+      "collected_cases": 2,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U026",
@@ -827,9 +1083,23 @@
     {
       "task_id": "U026",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "b12594c849868c11d11577924b31139c7f4930d913daaec1e3619995169674f9"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "86e78ddb4144c0042ef849e39b29d9ad60c2b860f53f407f16e0c17f70393d58"
+      },
+      "source_sha256": "ef95f0b6d2ee988b83b3a257ae196d1fc9102fb8736373f4867b936e47232588",
+      "collected_cases": 1,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U027",
@@ -854,9 +1124,23 @@
     {
       "task_id": "U027",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "d378c3fd2c73addd0157bd39961719c40f81492f5361b83d499dc58298452cda"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "60f11a77efaeaa7650dee92ff9c3abcf35bd0c3635360baff225ae1fdcb479fc",
+      "collected_cases": 32,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U028",
@@ -881,9 +1165,23 @@
     {
       "task_id": "U028",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "32dfa85f02f6c14044ad86c8335350df1871486b314a74df2b9cb1c6f68e6b94"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0a7e498523acf0b3c7c895335693fb7d1dbece4b7cf6dd3b5ed2541972d3866e"
+      },
+      "source_sha256": "8a88157f2e0633f9816246ad0eac6fae32fe5f493bed9409106105f0a9448deb",
+      "collected_cases": 72,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U029",
@@ -923,7 +1221,8 @@
       "source_sha256": "9a078cd677e67b6c77ad82ac2cc792bd05eaa57604e5f36f0a51f0b9a7e6929c",
       "collected_cases": 2,
       "world_size": 1,
-      "fallback_count": 0
+      "fallback_count": 0,
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U030",
@@ -976,9 +1275,23 @@
     {
       "task_id": "U032",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "b83bd6bcb34a2226cf8f751a11d3cf0ced9fcd92cc0f6dc2b336cf8388189227"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "da8424b0801d8b1056f4d1e7307c871720d7016699765d35e91beb3e00372432"
+      },
+      "source_sha256": "13e7b530502a3b66b15d142e497013807357b3f66b745c653665e440568833b8",
+      "collected_cases": 1,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U033",
@@ -1032,7 +1345,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U035",
@@ -1057,9 +1371,23 @@
     {
       "task_id": "U035",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "97cc6397bb90fa85665e5f5b5dc82ddfbad411342185d9c22a461115e28ee47d"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "48cdc94506c074eaa4b97ec6f08ad9385947550533da0bbc91ec2d5e5d662e51"
+      },
+      "source_sha256": "8e010d0b9320b0801fdf13fc570fade2ac31f19f1f5cf393be1ce6f67de9bb6f",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U036",
@@ -1099,7 +1427,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U037",
@@ -1139,7 +1468,8 @@
       "source_sha256": "4c483d730e2778decd557f164a88c3cb186cdb54e686c2ded0afd6173ebecc2b",
       "collected_cases": 3,
       "world_size": 1,
-      "fallback_count": 0
+      "fallback_count": 0,
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U038",
@@ -1178,9 +1508,23 @@
     {
       "task_id": "U039",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "22a0a8b8b6fdc942c55876a6bac81bc3e83ff3270670696d10d272f5adcc02d0"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "7f55b83ebf7fb52dffd9a24f5f754969aba45149de78a1b8590eecec1e65ca28",
+      "collected_cases": 6,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U040",
@@ -1220,7 +1564,8 @@
       "source_sha256": "83161bf54fc611bad1e794deb34de0f73d4765f2cb561bdd6a48561533e60987",
       "collected_cases": 6,
       "world_size": 4,
-      "fallback_count": 0
+      "fallback_count": 0,
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U041",
@@ -1245,9 +1590,23 @@
     {
       "task_id": "U041",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "938dc84d92ccfa6566137ea31dc6437a3b2e87475da73ef3f748a84ecdb27f3a"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "42ec861d1e3331fe3d413d4f5da692d2d85330a661a68596abe19af9d319c7ee",
+      "collected_cases": 1,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U042",
@@ -1287,7 +1646,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U043",
@@ -1327,7 +1687,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U044",
@@ -1367,7 +1728,8 @@
       "source_sha256": "1780a237a1a07a20c90212e7657d7081ec3485bdad23b6daee80cac1431d5b06",
       "collected_cases": 1,
       "world_size": 1,
-      "fallback_count": 0
+      "fallback_count": 0,
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U045",
@@ -1407,7 +1769,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U046",
@@ -1447,7 +1810,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U047",
@@ -1472,9 +1836,23 @@
     {
       "task_id": "U047",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "de9532cc123d09ef451e50f8f1cb9533cf033efc16ceebcc83131935e00654f7"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "9deaf0b02687266e98bbd8ec0b7990a9d581af76723f364f12210c413a81fe22",
+      "collected_cases": 1,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U048",
@@ -1526,9 +1904,23 @@
     {
       "task_id": "U049",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "790084a6f3aa0785368e85acc499728c15a89726d8b3791b6ca243d921033271"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "7e378d6df14c6292f6d6ae3e5eaa2d09174862ce763f969c1e2dd6712f51e9f6",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U050",
@@ -1594,9 +1986,23 @@
     {
       "task_id": "U052",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "5cd53ec12a482bfcd6c3cafbebb7b091507d2ca8c36c372597c04f6dcf2d8647"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "f17e02289933c4e3fe5026b67c128edb00a9ac4dee1a386c7ce89f6f8d91f16b",
+      "collected_cases": 8,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U053",
@@ -1621,9 +2027,23 @@
     {
       "task_id": "U053",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "2467487c9544fc61be2f20bb6e05180b10c1fea0dd2aa4ad43e4be5180e7e26e"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "e0e1007fcfbd5313bea04df484fe55a9130af37504e76ee2260f697e7dd4109c",
+      "collected_cases": 4,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U054",
@@ -1648,9 +2068,23 @@
     {
       "task_id": "U054",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "4f0c7a3911342f7ae6fa99337c228526e81aec6b07bc76a1e6b45f124dc03d47"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "7cccc45b0252912c3588258e8d6b9fd99fb1686c0cd62c5c53e06d24456ecfae",
+      "collected_cases": 20,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U055",
@@ -1675,9 +2109,23 @@
     {
       "task_id": "U055",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "7b4dce83242f0d8ec6febaf0ba274f1b88dce69da455f97c2765fc243547016d"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "96e98143e228553ab27d51c77a67ca7c2e57c4c5d9b14e5cb884723f745a88ac"
+      },
+      "source_sha256": "5ae053d35f60b59637f6e6ccddbeb35ae0d79804e7b6a83b7a72f478a7d34ce1",
+      "collected_cases": 25,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U056",
@@ -1702,9 +2150,23 @@
     {
       "task_id": "U056",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "de060760ac3981f5bccbd673964ff2b5f8a73183ff0354380ab1dc0967d56270"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "c9a26cfab8e8cc04b6ac37da6265c9756f545fadb5279fb9383c45512b31c59f",
+      "collected_cases": 6,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U057",
@@ -1729,9 +2191,23 @@
     {
       "task_id": "U057",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "a0af039de70990609893d9f2e9a8b0cc9993e85a51f3fa1f6a8c3a0707554411"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "ad39636dce3122b39e0cf2a3eafcdbb6dea8783efb0fd972fd2407c9d4fa0de0",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U058",
@@ -1756,9 +2232,23 @@
     {
       "task_id": "U058",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "2f1b8cab4b715fa6d59785b77f187749bf8404f7939c2408195ec8659d970716"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "e4918bfbb6a46f60dd763c846f18a6c20597a72650cf197f482e049d33e9897d",
+      "collected_cases": 4,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U059",
@@ -1783,9 +2273,23 @@
     {
       "task_id": "U059",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "9e9ecbbecbe1cd9a65270041e4a254a8d67cf3b81e156124a14d033a103f4a46"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "6599bc8e671abdd99629b22d7ffcc4e73fb805446f25e64807fdecbec864ca75",
+      "collected_cases": 14,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U060",
@@ -1825,7 +2329,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U061",
@@ -1850,9 +2355,23 @@
     {
       "task_id": "U061",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "d8cc8ff8928976c83e20cc70218c01c9126e9655ea5c70bccf6f6aa849b199b8"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "055870efa2cfec6cddbc6337eabd80bf688fb723e73d5a58c794ec6057678a82",
+      "collected_cases": 6,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U062",
@@ -1891,9 +2410,23 @@
     {
       "task_id": "U063",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "f01a43bfc4edd636b049074fab8dd8138a3282a2cf8f8beec7e60fd3e1c5d595"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "a570b26a64a9c02a676a234dd5ae451d4033c930ab97295fb8969c861171dfc9",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U064",
@@ -1918,9 +2451,23 @@
     {
       "task_id": "U064",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已核回执，待复核候选源码清单。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "16dd377c37fb377e09bf1b0e37b2c88946ad25874d83edf0e8251e39ba7540eb"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照PyTorch CPU 上的主机端断言。",
+      "reference": "torch_cpu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "67308a4e4a2fc55d2413c74ebc4646dc484e8fda6ad14c7a22e4747e606c7f89"
+      },
+      "source_sha256": "3e9c7843c054667021ad7d27f00b05dff736868f6d531b2496ba5093893852c9",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U065",
@@ -1945,9 +2492,23 @@
     {
       "task_id": "U065",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "4157e7e29519501e264171019b552190ffe49d6b9d5c65f1b03b42d9eb87c704"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "33f77b901ba6476c29bb7856793aa56f64f597967d7f1f903a2cafb1a686d36c",
+      "collected_cases": 1,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U066",
@@ -1972,9 +2533,23 @@
     {
       "task_id": "U066",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "a710b7460f4261aa06ded3194dcf0be8cc261970318cd68cb1d3741c16c9fa9d"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "eb3bd9723eccb677a403400c606b4bff21589a2f2707b7e549a6a1ade3ecf40a",
+      "collected_cases": 2,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U067",
@@ -1999,9 +2574,23 @@
     {
       "task_id": "U067",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "7ed065db84baa645e24017050e5f877fd37bfce4c47bc226bf057b903cd49aba"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "86e78ddb4144c0042ef849e39b29d9ad60c2b860f53f407f16e0c17f70393d58"
+      },
+      "source_sha256": "fc47228c96b634527c44271761f43bce273a2707ad2182989515636f5c10c68b",
+      "collected_cases": 1,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U068",
@@ -2026,9 +2615,23 @@
     {
       "task_id": "U068",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "8fbcb95fd316a13caa98fcdfaaad61866da81fd9e9718609b8ab6747f1b56fe6"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "86e78ddb4144c0042ef849e39b29d9ad60c2b860f53f407f16e0c17f70393d58"
+      },
+      "source_sha256": "727864d79e94312cd54263920fa5d14b307db834134e883c1c2c7f753bf4675f",
+      "collected_cases": 1,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U069",
@@ -2053,9 +2656,23 @@
     {
       "task_id": "U069",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "16bee7b5634a49a34036074c0c0d193f03af99593c231c79c2a2bdf0ecb8f689"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "1f66dd9651705180c24ffcaef3eb7fa95b3ecce03251abdb8db2753270445065",
+      "collected_cases": 5,
+      "world_size": 4,
+      "fallback_count": 0
     },
     {
       "task_id": "U070",
@@ -2080,9 +2697,23 @@
     {
       "task_id": "U070",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "6cd04710686871970f014f121edfe756d0431af9055be3e7e36863be234c173b"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "86e78ddb4144c0042ef849e39b29d9ad60c2b860f53f407f16e0c17f70393d58"
+      },
+      "source_sha256": "b383df153b0bc803162a8c75f07ccc5407d065f03b6775c95303a575a712ccad",
+      "collected_cases": 2,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U071",
@@ -2107,9 +2738,23 @@
     {
       "task_id": "U071",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "9b3c3e219c42c2acc15f75b2daa4979df1858141cc19f87cc9333c87b5e31fe5"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "86e78ddb4144c0042ef849e39b29d9ad60c2b860f53f407f16e0c17f70393d58"
+      },
+      "source_sha256": "7dde4c89b37ba8e455b71dd61612d11ad914d52a8db953ed2a2a1f98ae686d09",
+      "collected_cases": 7,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U072",
@@ -2134,9 +2779,23 @@
     {
       "task_id": "U072",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "8f4541f67da88385d0844759edf23258d6fc3ea918a5eb583e386e451f593c73"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "a2ce937ca24482837c9033b164ac9f46fa3d564def0b4444609f1947d3a2e6ed",
+      "collected_cases": 4,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U073",
@@ -2161,9 +2820,23 @@
     {
       "task_id": "U073",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "4a7226a5034c5614b45b788e7a8d0287e0f12fd14d39bc705035cf04b037f717"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "86e78ddb4144c0042ef849e39b29d9ad60c2b860f53f407f16e0c17f70393d58"
+      },
+      "source_sha256": "8bab0159004c1c5150eed97fccf6fa6b2e3a0ba326f6b36dfd90e2e3cda782b9",
+      "collected_cases": 4,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U074",
@@ -2203,7 +2876,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U075",
@@ -2243,7 +2917,8 @@
       "source_sha256": "e8c8a385d3be306d9cc14164579f9042e491ede9398c2807ee8fe0e41dd756c4",
       "collected_cases": 4,
       "world_size": 1,
-      "fallback_count": 0
+      "fallback_count": 0,
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U076",
@@ -2283,7 +2958,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U077",
@@ -2308,9 +2984,23 @@
     {
       "task_id": "U077",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "992c99fa3298d5afe30d0d7e9641a49a62a7172243fb120e47150788bf3642cc"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "0498825f168b903851d7553807600ed876f72712d44f5f79e04095b838ebae52",
+      "collected_cases": 7,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U078",
@@ -2391,7 +3081,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U081",
@@ -2430,9 +3121,23 @@
     {
       "task_id": "U082",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已核回执，待复核候选源码清单。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "4e3eb42f590fe01b412dff552c8312f24ae81bc812bb0d100b1c733c93f56886"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "a384e0d86a83969939ade793f76caac1d4fb8235015a66457123181ee3cf2baa"
+      },
+      "source_sha256": "5c66fabc0a7c64b4702ba599f6e83f9ef2df6277659622e900f06224f3f2c1c9",
+      "collected_cases": 48,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U083",
@@ -2472,7 +3177,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U084",
@@ -2484,9 +3190,23 @@
     {
       "task_id": "U084",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "a993f297eceedafe38393e14df8761f0716470bd001d818fc45aec78ea4513c3"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "a969041976f7320763a9701e7d99e0fcbb221192837fc5ed2f21e7b4f7413392",
+      "collected_cases": 83,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U085",
@@ -2526,7 +3246,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U086",
@@ -2580,7 +3301,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U088",
@@ -2605,9 +3327,23 @@
     {
       "task_id": "U088",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "b00c39fb104f3686cd578e2134b92fb71f22fe4e0f9f46d5e58d6e5dae72ef04"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "e44d880fba57d14f4ffe24e053059ee000545742435838af814a6bcea5e756c5",
+      "collected_cases": 15,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U089",
@@ -2619,9 +3355,23 @@
     {
       "task_id": "U089",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "06937bc8370b25cb1f598f4d698c7d8529b97e7fa9d368179cc347eb3efc2c96"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "a079fa8831aea5160aec3693c719da00488072e7c9a4cb91a02c6137f06ea8d3",
+      "collected_cases": 17,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U090",
@@ -2646,9 +3396,23 @@
     {
       "task_id": "U090",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "bbefe2b8c9a9379cd68033d81a0d4d18418be209ab8715081fdffe707901dddc"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "67308a4e4a2fc55d2413c74ebc4646dc484e8fda6ad14c7a22e4747e606c7f89"
+      },
+      "source_sha256": "cd5b76d473f701a3fa11aa666818acdae1637c22fe1b7e72bf363be5aa81c8f3",
+      "collected_cases": 15,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U091",
@@ -2810,9 +3574,23 @@
     {
       "task_id": "U098",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "6d58e735d9c3e95fa658a2c43aaf5f0c869f3ce36bd44f8342cfba0f6df0da4c"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "10d0a2ffbd23d3eaf70ce4e4f9e2a22b6ee9f90ed78585ee684963188ca9805b",
+      "collected_cases": 1,
+      "world_size": 2,
+      "fallback_count": 0
     },
     {
       "task_id": "U099",
@@ -2837,9 +3615,23 @@
     {
       "task_id": "U099",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "b882c513ca42ed4206b2a932bcafd30688db52d1747e72826e8255046a4d92cc"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "e3a19231817f55459fbf9e4f3a6a57658459c2730d1507f897350f84080d5b67",
+      "collected_cases": 5,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U100",
@@ -2906,7 +3698,8 @@
       "source_manifest": {
         "path": "support/candidates/official-ascend-source-20261210.json",
         "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
-      }
+      },
+      "reference": "torch_cuda"
     },
     {
       "task_id": "U102",
@@ -2959,9 +3752,23 @@
     {
       "task_id": "U104",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "a5fa7b4ac409b0ebbee1230013c058fe7b807d89e46cd2fdc1a594a8bc26d8eb"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch CUDA 上的用例。",
+      "reference": "torch_cuda",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "856c70a71ceb7898e619f4cec8984437a4eab702661e55c55c57659d49c01ee4"
+      },
+      "source_sha256": "44e70b4527a556bf8fc9dba4ef5c5e07de09b595b884287a46cc0aab06307f4d",
+      "collected_cases": 2,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U105",
@@ -2986,9 +3793,23 @@
     {
       "task_id": "U105",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史台账已登记，待复核原始回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "ccfcfb2b6b21c54a7104460f340ff47a4a43c31dced2a64953720f09ed899af8"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "63222460beb61ed511ba18de40857079df0244bfa7b240702f26f7740283fb05",
+      "collected_cases": 3,
+      "world_size": 1,
+      "fallback_count": 0
     },
     {
       "task_id": "U106",
@@ -3068,9 +3889,23 @@
     {
       "task_id": "U109",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "历史汇总已登记，待补逐项回执。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-modules-20261223.json",
+          "raw_sha256": "d03a008d1e39edaaccde1dbe2e6ec3db9c364c131b59265e87f66a1e57a62c93"
+        }
+      ],
+      "evidence_note": "昇腾候选源码验证，参照同一官方文件在 PyTorch 昇腾后端上的逐进程结果。",
+      "reference": "torch_npu",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "1a02c2a3e3400dc3a0e4f1f908f168240be69b0a8844e0c0cacc610c4d7950bc"
+      },
+      "source_sha256": "4e268b89859e80785689b94d7227bffc2c91377ecafe5d472fd0a50226b571eb",
+      "collected_cases": 11,
+      "world_size": 8,
+      "fallback_count": 0
     }
   ],
   "unit_subtask_summary": {
@@ -3081,19 +3916,19 @@
     },
     "ascend": {
       "total": 109,
-      "fully_verified_candidate": 23,
-      "not_fully_verified": 86
+      "fully_verified_candidate": 81,
+      "not_fully_verified": 28
     }
   },
   "notes": {
     "candidate_only": "Hashed unmerged framework candidates; released pinned framework remains unverified. Official unit modules are child progress, not completed suite or training entries.",
     "counting": "Only 11 official parent tasks. Custom model recipes removed by user request; their old server evidence is archived separately.",
-    "reference": "Per-module candidate results. Ascend records use native PyTorch CUDA case IDs. CPU-only assertions retain host scope.",
+    "reference": "Ascend reference devices are recorded per file. Host assertions retain host scope. Paired torch_npu records compare test outcomes and identifiers on each rank.",
     "library_adaptation": "Source-bound framework and Megatron candidates, including local layers and availability guards. These results do not establish native Transformer Engine kernel coverage.",
     "startup_only": "CLI --help runs are diagnostics and do not complete training acceptance."
   },
   "candidate_history": {
     "path": "support/evidence/official-snapshots-20261223.json",
-    "sha256": "63eb37318debec5fbeeeea1b2e42fe173d4a95620e497a220aac450d1365da4a"
+    "sha256": "3121a53cd82fca643011423011e1f5709f3c4888bb7be038cb7fb016d9ac4221"
   }
 }

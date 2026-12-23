@@ -153,7 +153,7 @@ class Pages:
                             count = self.counts[chip]
                             cell += "<br>" + self.tr(f"候选已核 {count}/{modules}", f"Candidate reviewed {count}/{modules}")
                         elif tid in self.baseline:
-                            label = ("短程训练已记录", "Short run recorded") if chip == "cuda" else ("短程汇总待复核", "Short run pending review")
+                            label = ("短程训练已记录", "Short run recorded")
                             cell += "<br>" + self.tr(*label)
                     cells.append(cell)
                 out.append("| " + " | ".join([link, *cells]) + " |")
@@ -178,15 +178,18 @@ class Pages:
         en_cases = "case" if cases == 1 else "cases"
         en_ranks = "rank" if world == 1 else "ranks"
         value = self.tr(f"{cases} 个用例，{world} 个进程", f"{cases} {en_cases}, {world} {en_ranks}")
-        if backend == "cuda":
-            details = {
-                "U028": ("68 个适用用例通过，4 个无效组合", "68 applicable passes, 4 invalid combinations"),
-                "U064": ("含 2 个符合预期的异常", "Includes 2 expected exceptions"),
-                "U059": ("含 4 个空占位", "Includes 4 empty placeholders"),
-                "U105": ("含 1 个空占位", "Includes 1 empty placeholder"),
-            }
-            if tid in details:
-                value += " · " + self.tr(*details[tid])
+        if backend == "ascend":
+            reference = {"torch_cuda": "PyTorch CUDA", "torch_cpu": "PyTorch CPU",
+                         "torch_npu": "torch_npu"}[row["reference"]]
+            value += " · " + self.tr(f"参照 {reference}", f"Reference {reference}")
+        details = {
+            "U028": ("68 个适用用例通过，4 个无效组合", "68 applicable passes, 4 invalid combinations"),
+            "U064": ("含 2 个符合预期的异常", "Includes 2 expected exceptions"),
+            "U059": ("含 4 个空占位", "Includes 4 empty placeholders"),
+            "U105": ("含 1 个空占位", "Includes 1 empty placeholder"),
+        }
+        if tid in details:
+            value += " · " + self.tr(*details[tid])
         links = [f"[{self.tr('记录','Review')}](../{e['path']})" for e in row["evidence"]]
         links.append(f"[{self.tr('源码清单','Manifest')}](../{row['source_manifest']['path']})")
         return value + " · " + " · ".join(links)
@@ -194,21 +197,24 @@ class Pages:
     def training_summary(self):
         short = self.history["short_training"]
         out = [anchor("short-training"), "## " + self.tr("候选源码短程训练", "Short candidate training runs"), "",
-               self.tr("CUDA 在单卡上使用小模型与 FP16，训练 2 步并从检查点续训 1 步。表中给出 CUDA 上两个框架各自续训后的损失和更新过的参数张量数。两次运行没有统一初始化，损失不能直接用于判断数值一致性。",
-                       "The single-GPU CUDA runs used small FP16 models for two training steps and one resumed step. Values show final loss and the number of updated parameter tensors per runtime. Initialization differed, so losses cannot establish numerical parity."), "",
-               self.tr(f"[昇腾汇总记录](../{self.snapshot})包含相同 10 个入口，逐项回执待复核。两端都未计入 50 步训练和 5 步续训的完整验收。",
-                       f"The [Ascend summary](../{self.snapshot}) lists the same ten scripts. Individual receipts await review. Neither backend receives full 50-step training and five-step resume credit."), "",
-               self.tr("| 官方入口 | CUDA PyTorch 损失 | CUDA Jittor 损失 | 更新张量数（PyTorch / Jittor） |",
-                       "| Script | CUDA PyTorch loss | CUDA Jittor loss | Updated tensors (PyTorch / Jittor) |"),
-               "|---|---:|---:|---:|"]
-        for tid, entry in short["cuda"]["tasks"].items():
-            torch, jittor = entry["torch"], entry["jittor"]
-            title = self.tasks[tid][self.lang]
-            out.append(f"| [{title}](#task-{tid}) | {torch['loss'][-1]:.6g} | {jittor['loss'][-1]:.6g} | "
-                       f"{torch['updated_parameters']} / {jittor['updated_parameters']} |")
-        out += ["", self.tr(
-            "Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参数，两端均有 12 个张量更新。",
-            "The Mamba row counts changes in low-precision model tensors. All 12 FP32 master tensors changed in each runtime."), "",
+               self.tr("CUDA 和昇腾均在单卡上使用 FP16 小模型训练 2 步，再从检查点续训 1 步。下表列出续训后的损失和更新过的参数张量数。各次运行初始化不同，损失不能直接用于判断数值一致性。",
+                       "Each backend used one device and small FP16 models for two training steps and one resumed step. The tables show final loss and updated parameter tensor counts. Initialization differed across runs, so losses cannot establish numerical parity."), "",
+               self.tr("短程记录单独统计。完整验收要求训练 50 步、续训 5 步并进行数值对照。",
+                       "Short runs are tracked separately. Full acceptance requires 50 training steps, five resumed steps and a numerical comparison."), ""]
+        for backend, label in (("cuda", "CUDA"), ("ascend", "Ascend")):
+            out += [f"### {label}", "",
+                    self.tr("| 官方入口 | PyTorch 损失 | Jittor 损失 | 更新张量数（PyTorch / Jittor） |",
+                            "| Script | PyTorch loss | Jittor loss | Updated tensors (PyTorch / Jittor) |"),
+                    "|---|---:|---:|---:|"]
+            for tid, entry in short[backend]["tasks"].items():
+                torch, jittor = entry["torch"], entry["jittor"]
+                title = self.tasks[tid][self.lang]
+                out.append(f"| [{title}](#task-{tid}) | {torch['loss'][-1]:.6g} | {jittor['loss'][-1]:.6g} | "
+                           f"{torch['updated_parameters']} / {jittor['updated_parameters']} |")
+            out.append("")
+        out += [self.tr(
+            "Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参数，两种设备上两个框架均有 12 个张量更新。",
+            "The Mamba row counts changes in low-precision model tensors. All 12 FP32 master tensors changed in both runtimes on both devices."), "",
             self.tr(f"[查看短程运行数据和回执摘要](../{self.snapshot})",
                             f"[Short run data and receipt digests](../{self.snapshot})"), ""]
         return out
@@ -249,12 +255,14 @@ class Pages:
                 out += [self.tr("相关功能测试配置", "Related test configurations") + " · " + " · ".join(variants), ""]
             out += ["| " + " | ".join(DEVICES.values()) + " |", "|---|---|---|",
                     "| " + " | ".join(self.status(tid, d) for d in DEVICES) + " |", ""]
+        refs = Counter(r["reference"] for (tid, chip), r in self.records.items()
+                       if chip == "ascend" and r["status"] == "fully_verified_candidate")
         out += [anchor("official-unit-modules"), "## " + self.tr("候选源码单测明细", "Candidate unit test records"), "",
                 self.tr(f"候选源码按官方文件统计。CUDA 已核对 {self.counts['cuda']} 个，昇腾已核对 {self.counts['ascend']} 个。标为待补或待核的文件仅来自[历史台账](../{self.snapshot})，不计入已核对数。仅在主机执行的断言只覆盖主机行为。",
                         f"Reviewed candidate files total {self.counts['cuda']} on CUDA and {self.counts['ascend']} on Ascend. Pending files are listed in the [historical ledger](../{self.snapshot}) and excluded from reviewed counts. Host-only assertions retain host scope."), "",
                 self.tr(
-                    "已核对的昇腾模块使用原生 PyTorch 在 CUDA 上运行的相同用例作参照，见[首批记录](../support/evidence/official-ascend-modules-20261210.json)和[补充记录](../support/evidence/official-modules-20261223.json)。昇腾同设备对照仍待完成。",
-                    "Reviewed Ascend modules use matching native PyTorch cases on CUDA as the reference. See the [initial records](../support/evidence/official-ascend-modules-20261210.json) and [supplement](../support/evidence/official-modules-20261223.json). Same-device comparison on Ascend remains pending."), "",
+                    f"昇腾已核对文件中，{refs['torch_npu']} 个与同设备的 torch_npu 逐进程核对用例及结果，{refs['torch_cuda']} 个参照 PyTorch CUDA 用例，{refs['torch_cpu']} 个参照 PyTorch CPU 主机端断言。见[首批记录](../support/evidence/official-ascend-modules-20261210.json)和[补充记录](../support/evidence/official-modules-20261223.json)。",
+                    f"Ascend references include {refs['torch_npu']} files with matching cases and outcomes per rank on torch_npu, {refs['torch_cuda']} with PyTorch CUDA cases and {refs['torch_cpu']} with PyTorch CPU host assertions. See the [initial records](../support/evidence/official-ascend-modules-20261210.json) and [supplement](../support/evidence/official-modules-20261223.json)."), "",
                 self.tr("候选版本包含兼容性修复，部分测试使用非融合层，不代表原生 Transformer Engine 内核覆盖。各条记录的 Jittor 回退数为零。U028 排除上游明确无效的组合，U064 核对预期异常。空占位只计收集数。",
                         "Candidates include compatibility changes and some tests use unfused layers. Native Transformer Engine kernel coverage is unverified. Reviewed records show zero Jittor fallbacks. U028 excludes invalid upstream combinations. U064 checks expected exceptions. Empty placeholders count only toward collection."), "",
                 self.tr("预计用例数按运行前的[参数展开规则](sources.md#expanded-items)计算。两个数分别对应置换融合参数有一个和两个选项的情形。",
