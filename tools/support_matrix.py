@@ -55,18 +55,27 @@ def history(data, catalog_hash, children, frozen):
     short = snapshot["short_training"]
     assert short["full_protocol"] is False and short["numerical_parity"] is False
     assert (short["training_steps"], short["continuation_steps"]) == (2, 1)
-    assert short["ascend"]["status"] == "snapshot_only"
-    assert all(digest(short[b]["summary_sha256"]) for b in BACKENDS)
-    assert sorted(short["cuda"]["tasks"]) == short["ascend"]["task_ids"] == sorted(frozen.keys() - {"U-ALL"})
+    assert short["ascend"]["status"] == "receipts_reviewed"
+    assert digest(short["ascend"]["optimizer_sha256"])
+    for backend in BACKENDS:
+        runs = short[backend]
+        assert digest(runs["summary_sha256"])
+        assert runs["tasks"].keys() == frozen.keys() - {"U-ALL"}
+        for tid, trial in runs["tasks"].items():
+            assert trial["source_sha256"] == frozen[tid]["source"][0]["sha256"]
+            assert digest(trial["receipt_sha256"])
+            if backend == "ascend":
+                assert trial["file_count"] > 0 and digest(trial["framework_files_sha256"])
+            for runtime in ("torch", "jittor"):
+                run = trial[runtime]
+                assert len(run["loss"]) == 3 and all(math.isfinite(v) for v in run["loss"])
+                assert run["updated_parameters"] > 0
+                if backend == "ascend":
+                    assert 0 < run["master_updates"] <= run["master_tensors"]
+                    if tid == "T004":
+                        assert run["master_updates"] == run["master_tensors"] == 12
     master = short["cuda"]["tasks"]["T004"]["fp32_master_updates"]
     assert master["torch"] == master["jittor"] == master["total_per_runtime"] == 12
-    for tid, trial in short["cuda"]["tasks"].items():
-        assert trial["source_sha256"] == frozen[tid]["source"][0]["sha256"]
-        assert digest(trial["receipt_sha256"])
-        for runtime in ("torch", "jittor"):
-            losses = trial[runtime]["loss"]
-            assert len(losses) == 3 and all(math.isfinite(loss) for loss in losses)
-            assert trial[runtime]["updated_parameters"] > 0
     return snapshot
 
 
@@ -145,7 +154,17 @@ def load():
                     review = review["reviews"][backend][tid]
                     assert review["id"] == tid and review["backend"] == backend
                     assert review["source"] == children[tid]["source"][0]["path"]
-                    assert review["reference"] == ("torch_cuda" if backend == "ascend" else "torch")
+                    reference = review["reference"]
+                    if backend == "cuda":
+                        assert reference == "torch"
+                    else:
+                        assert reference == row["reference"]
+                        assert reference in {"torch_cuda", "torch_cpu", "torch_npu"}
+                        assert (reference == "torch_cpu") == (tid in {"U005", "U064"})
+                        if reference == "torch_cpu":
+                            assert review["scope"] == "host_assertions"
+                        # Only paired same-device runs have both complete rank sets.
+                        assert (reference == "torch_npu") == ("rank_count" in review)
                     if "rank_count" in review:
                         assert review["rank_count"] == 2 * row["world_size"]
                         assert digest(review["case_ids_sha256"]) and digest(review["rank_artifacts_sha256"])
@@ -154,6 +173,8 @@ def load():
                         assert review["raw_artifact_sha256"] == snapshot["cuda_followup"]["audit_sha256"]
                         assert review["job_id"] == snapshot["cuda_followup"]["job_id"]
                     assert digest(review["raw_artifact_sha256"])
+                elif backend == "ascend":
+                    assert row["reference"] == "torch_cuda"
                 assert review["raw_artifact_sha256"] == evidence["raw_sha256"]
                 assert review["candidate_source_manifest_sha256"] == manifest["raw_manifest_sha256"]
                 if row in unit_passed:
