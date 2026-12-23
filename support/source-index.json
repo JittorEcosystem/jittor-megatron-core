@@ -1,0 +1,437 @@
+{
+  "commit": "a845aa7e12b3a117e24c2352b9e3e60bad2e3a17",
+  "groups": {
+    "T002": {
+      "examples/gpt3/train_gpt3_175b_distributed.sh": "74825ebb0839aadb39995718a36e2b3ba98c470310a807eab612b9d61da49506",
+      "examples/mixtral/train_mixtral_8x7b_distributed.sh": "eb693bbc20082154d308fddd94889e2e22f1220d339d4e5af42a230338eecea8"
+    },
+    "T001": {
+      "examples/bert/train_bert_340m_distributed.sh": "eef4f7d8e3151fbaa0c7d55994138352910f25c32cb11d3623e7f40b621c2f48"
+    },
+    "T006": {
+      "examples/t5/train_t5_220m_distributed.sh": "92a27836c0ec16f3ba29b35a835da655ed074ac62d1b08d5dee7f9a4eb0331a2"
+    },
+    "T004": {
+      "examples/mamba/train.sh": "faac7926cd7adc6b95a2b09d84a344da22c8556e217fe4d181c9ea60fc12aa89"
+    },
+    "T005": {
+      "examples/retro/train_retro_2b_distributed.sh": "af4b548b760308d8744983de648065341279fa065f972e9298d1d342aac191c2"
+    },
+    "E01": {
+      "examples/run_simple_mcore_train_loop.py": "5ed11bc7834177718e836da7e61e2b067256528b55821c0b8397b82e75773064"
+    },
+    "E02": {
+      "examples/inference/gpt/gpt_static_inference.py": "a4e402cc85fbeae88b017af2d007d4a44090362f36bff6bed27dbbbac7a86b05"
+    },
+    "E03": {
+      "examples/inference/gpt/gpt_dynamic_inference.py": "97062682feda447c85d09a2ed2309f2727d009b4eb76ba0db545ca0b527aaf77",
+      "examples/inference/gpt/gpt_dynamic_inference_12b.sh": "803c7c1894d17ef64bf5be35374c9c3c23be20e0705bbf8dd7ba816fd6924d56",
+      "examples/inference/gpt/gpt_dynamic_inference_357m.sh": "5092759e859573dd2c80667b7febb7991fe9b0c494d1c13902da115b39e1ea08"
+    },
+    "E04": {
+      "examples/inference/run_text_generation_server_345M.sh": "38e1efa48a324bbcc2cece5281708dbf511545af7aec460c5709d58e199f87c5",
+      "examples/inference/run_text_generation_server_345M_8_tensor_parallel.sh": "98ab5645c85fdd64cde1483e341a5eaf95904b88469e3cff427318964a7ce524",
+      "examples/mamba/run_text_gen_server_8b.sh": "c803641e01830451940be63a143e624d3f5c778972c3bac62c66a2c88337135a",
+      "examples/mamba/run_text_gen_server_8b_gpt3.sh": "e75afea8711c8c75ae5334e386d3b00b181392875df4c62e027ea5da324e08c5"
+    },
+    "E05": {
+      "examples/inference/llama_mistral/huggingface_reference.py": "c1f675fb22e464deccb8cd83313b38b467ec9abf36f917d40c2f07938d2bcbf0",
+      "examples/inference/llama_mistral/run_text_generation_llama3.1.sh": "733a00a726706ade312103c07164ac68ce38f7a956d8a749f2e874828114bb21",
+      "examples/inference/llama_mistral/run_text_generation_llama3.sh": "68083bb87645c072313ef31446a62fdc2f5c1777e26fa444d621a0cf1e55dacd",
+      "examples/inference/llama_mistral/run_text_generation_mistral.sh": "c9e21577709a0ef832b81ade81ad2059ea890c6907ea481d2eb15f9ca983c444"
+    },
+    "E06": {
+      "examples/inference/t5/simple_t5_batch_inference.py": "236f24af4e1263acd31984cdac1c57f4b78a5403598b6f1f03e8ebbef84c4dc2"
+    },
+    "E07": {
+      "examples/retro/preprocess_data.sh": "25f024e5109904feb0be92a993c4705c63642665037216adbee72575511ed27e"
+    },
+    "E08": {
+      "examples/multimodal/convert_llava_pretrain_to_wds.py": "aab906a66a0a259ca98b2ba96ce1d0989c458fa015f4bf585d4694d9642d2394"
+    },
+    "E09": {
+      "examples/multimodal/combine_lm_vision_checkpoints.sh": "a4a72ffc73de67e66cbc2511c690b1d6d0e9cf56ad75fd32567276a8bdd61f3d",
+      "examples/multimodal/combine_state_dicts.py": "62e05fbba41c4593e55c62c5f88381a79d3307fa8e3b8f26d72d1b883ef73435"
+    },
+    "E10": {
+      "examples/multimodal/model_converter/clip_converter.py": "6da1a845af41db7b3587eaf7bd38483553e33e72975819bc8f779107e3158be5",
+      "examples/multimodal/model_converter/internvit_converter.py": "f58bc07f4904a864bbb2a090c3006e5a51797280f4666a8258208bc1967e944c",
+      "examples/multimodal/model_converter/radio_converter.py": "9b071410318c88a4d53611eef8eb03d070092b71a62855660524d0bc0fe0bc20",
+      "examples/multimodal/model_converter/siglip_converter.py": "dcca1582e76ee82b7c4043e918144c332c420e32d43a09f5573eb8055cec7274",
+      "examples/multimodal/model_converter/vision_model_tester.py": "dba396122198af2983c8e31f16d9896d77c69deb8cbc4b8fb5069129fb20cad6"
+    },
+    "E21": {
+      "examples/multimodal/nvlm/pp_checkpoint_converter.py": "b82b333cb31a3b067110bf63ccbf4722ffc6f258652a19a006bee012308166a0"
+    },
+    "E11": {
+      "examples/multimodal/nvlm/pretrain_qwen20_72b_internvit_6b.sh": "4c4f4f63e21ff6279ea208e318ddcc25f12a3d5a066cb6615fa3a683d9627f18",
+      "examples/multimodal/nvlm/pretrain_yi_34b_internvit_6b.sh": "3d1060d0e55347e0244b716e1be38602fd5c114547e3df8483b4acd91914a64d",
+      "examples/multimodal/pretrain_mistral_clip.sh": "31fdab359d59ae02323684668d4662e8e4ae8d6fc6901b77243c8a12a3247dd0",
+      "examples/multimodal/train.py": "ff279fb065b845ea118df4e4070677e4c0a0af34fde9eb1031689d357cf334c4"
+    },
+    "E12": {
+      "examples/multimodal/nvlm/sft_34b_internvit.sh": "a9bd06a80b5e881191b74702283d57efbee49a9d7d1dafbe57b15b3aba04cdac",
+      "examples/multimodal/nvlm/sft_qwen20_72b_internvit_6b.sh": "d96068afbe20ff53dc1ecf4a4321d203e18bc10b98c221bd945bfdc63a1e354b",
+      "examples/multimodal/nvlm/sft_qwen2p5_7b_internvit_6b_video.sh": "4056fb05882a21c37c31f22adb39eff0368553497389f0f1e86a99e98b0a055c",
+      "examples/multimodal/sft_mistral_clip.sh": "0ce5a5398817df08d93f21eff70f45ea5d36532011d04dbd1cd5dc3952082887"
+    },
+    "E13": {
+      "examples/multimodal/nvlm/run_text_generation_qwen20_72b_internvit_6b.sh": "a3561aad6260bdcd95ff5d218ef20e8e35e69dc784f26ee668f176af6afe62b9",
+      "examples/multimodal/nvlm/run_text_generation_qwen25_7b_internvit_video.sh": "68a59da902053e71c2afc557558bba7bffe737cc2356843ea92737bbe2b86044",
+      "examples/multimodal/nvlm/run_text_generation_qwen25_7b_siglip.sh": "43e25453f6b8a1126d31424c8d92a957ffd64c46962bd02a4095a5ef4ecd6e75",
+      "examples/multimodal/nvlm/run_text_generation_yi_34b_internvit_6b.sh": "2bfcc6cd12a3982892bc65ca701c7b869c7f719c48c24aef5a22da032856df49",
+      "examples/multimodal/run_text_generation.py": "6b1d5e93d8b38519fd6271eff863ee0f048b6dfe1a26036ed8836df1d28563de",
+      "examples/multimodal/text_generation_mistral_clip.sh": "36420635d1cc38ffdb466f1ef9e7fffc8cd0663e550b15f88d14cf21610711a5"
+    },
+    "E14": {
+      "examples/multimodal/evaluation/evaluate_ai2d.py": "76f63852a4c8697e606d5bd17265eef3382d6107d5d904d74c779e183a29c270",
+      "examples/multimodal/evaluation/evaluate_chartqa.py": "3f9fbca2ade4e342a4477b1eece542ad210ad899b6e7da1a2fe7e7d6b67c4e5a",
+      "examples/multimodal/evaluation/evaluate_coco.py": "ba915669462db781e2ffb3389cc280f17790d2992deb7216dc75bb1abeb29821",
+      "examples/multimodal/evaluation/evaluate_infovqa.py": "21b54c52d5564c02acf7404115f548c3fd2360fb93ccbc3e8b6441faf9523cc2",
+      "examples/multimodal/evaluation/evaluate_mathvista.py": "2cc9a96e464100217ee15f266bc539ded61f2931ac53899bff8835c03f40098b",
+      "examples/multimodal/evaluation/evaluate_mmmu.py": "1c2a39f3624c80165c381d5130febfa3f11fbb710552c68c8fa883868f1150a1",
+      "examples/multimodal/evaluation/evaluate_ocrbench.py": "3c6fab39bd0b488ac1ff6b65828cf89c688460d93a8c7acb1954feb0efe59468",
+      "examples/multimodal/evaluation/evaluate_ocrbench_v2.py": "60cb3dbff338a11b00ced4a863e727fdd7a1639d1fb2c6c5744a9377854b2887",
+      "examples/multimodal/evaluation/evaluate_rd_tablebench.py": "af1af0c676a01c681c756b26998b6c2f7e27e20da49e16455221ca04617359dc",
+      "examples/multimodal/evaluation/evaluate_realworldqa.py": "9319246a412d78bc34a259775033a9e8ea238fe288e627c1000375bd1d7347b8",
+      "examples/multimodal/evaluation/evaluate_spdocvqa.py": "5e61281e72d21e19821aa41b5ebaeb2d8d3ecfd221ee2d61a46064b63a2ab24c",
+      "examples/multimodal/evaluation/evaluate_textvqa.py": "b7b4ec53b744ff3e231787a908da3246d2906a4c098b0ab2a759443a7ed8d9ad",
+      "examples/multimodal/evaluation/evaluate_vqav2.py": "87384281034ddd37cbe0b929be890eeddc7ed833b7f3d454aa19469a05e97002"
+    },
+    "E15": {
+      "examples/multimodal/evaluation/evaluate_video_motionbench.py": "4f28afd3b158d8bf934ac3420601a5d1828a3148faebd8b6c2e6a369f9944084",
+      "examples/multimodal/evaluation/evaluate_video_mvbench.py": "cbe61d49b1a953a9214ae2ced705f14fdc5760ff82e4aec52e1a97b9fb6715e4",
+      "examples/multimodal/evaluation/evaluate_video_phys_game_bench.py": "11773e699cf7ab6ac7529bc8c93a9a7e2b5151f1be025995198bc1880ba807e6"
+    },
+    "E16": {
+      "examples/export/knowledge_distillation/pretrain_gpt_modelopt.py": "824b692616334386704a65d36b91d653dcf6d38ef98477e17359cc452ba21cd2"
+    },
+    "E17": {
+      "examples/post_training/modelopt/convert.sh": "10a135751dc804c4030ebddde069d83f0cfb68319ac5d708ecfc4fc33e7e6ab5",
+      "examples/post_training/modelopt/convert_model.py": "54c7383ce463529ac1ef1cf467d600782a3853eb1406d771c7241518a7ea0721"
+    },
+    "E18": {
+      "examples/post_training/modelopt/quantize.py": "1fd5c584c502cc201a99e707387551a63668d68102147ede9dd92385d13c3d66",
+      "examples/post_training/modelopt/quantize.sh": "9ce4e383bd92001b0a47a8d53ddc12306cd4e6b5dfa288b46f21289ab897dea8"
+    },
+    "E19": {
+      "examples/post_training/modelopt/export.py": "6ad394b3bb46815073c760d5a5e8e7dcf26673e5fa5a6c104703c082a18ae2d6",
+      "examples/post_training/modelopt/export.sh": "38fb29d5c5ef27bb21042f9041ec59635cce58dd92e118f34444bdbcf0777da6"
+    },
+    "E20": {
+      "examples/export/trtllm_export/distributed_export/gpt_distributed_gpu_export.py": "998677f52d11a1895aab14b49ad876b9e159b01a5be7477c7b26f02d1d18ea68",
+      "examples/export/trtllm_export/single_device_export/gpt_single_device_cpu_export.py": "cdfb2f80ad747cd0e43b5167369600bc8c28a1cea618d285764cbdcaca8b5914"
+    },
+    "D01": {
+      "tasks/zeroshot_gpt/datasets.py": "747d98bbe6557aa0de25416aa3db21b32f07ded66d76ff5c6b2e718e7513d7bc",
+      "tasks/zeroshot_gpt/detokenizer.py": "2616904e3c632df98c1475ee28a626f0ff3fa448161ddb68c36a84311edac3db",
+      "tasks/zeroshot_gpt/evaluate.py": "a8968a7a79b5a79e31b2887f32827780a3d82fd11922b56d9c63b4c674a61a35"
+    },
+    "D02": {
+      "tasks/glue/data.py": "0b28b3811993e5b9e16d94f63864d4e071da70f9738b272c3271f5a9704d8f18",
+      "tasks/glue/finetune.py": "14dc6826bb27604c81a1818ddfbd24f5a791152ad31c9a0e329665b9a3d701a8",
+      "tasks/glue/mnli.py": "f6b6b6bc94ec858a2d4cb59660055c24cfe0fc2343b21bc2f22c19c8f65ad5cd",
+      "tasks/glue/qqp.py": "0b2ae24b9481ebd531c985bd30da40393ae16bfe965a1efe61e5d523379878fc"
+    },
+    "D03": {
+      "tasks/race/data.py": "842205cb534f2b6530443f77465162ae129f576740fab3731e4b0b381565ae25",
+      "tasks/race/finetune.py": "ccc7930aef79171605edf7479f91f5c2b07e75bd50a498749d50bebc6452959b"
+    },
+    "D04": {
+      "tasks/orqa/evaluate_orqa.py": "bb4d2dfc3cb3a45c06396958b87c42c71ff821f4ccd9955972c6f0c3b5220ebe",
+      "tasks/orqa/evaluate_utils.py": "79ea36ab1edada4b53a1d986857646d32340f17c934b6a90df5925b111458fb5",
+      "tasks/orqa/unsupervised/nq.py": "aa7063f2b9823175364125b84e5e529a14b000ae6c11a6805d91e3cdbdf04bc1",
+      "tasks/orqa/unsupervised/qa_utils.py": "2fe42f6dd2e4567ab8e8d78515c1961dc27021a68987850fa89598e613860c36",
+      "tasks/orqa/unsupervised/tokenizers.py": "5637d866624cfbf09a1b2acd8724510c24fcfec59ae7050ad98eb56f9582584a"
+    },
+    "D05": {
+      "tasks/orqa/supervised/data.py": "328972a6664ef9d57cbb1b16c809716067d85720abe08d89cd83c0fda0d7c1a7",
+      "tasks/orqa/supervised/eval_utils.py": "a9632760539d604a109cfa7bdd18ff83d5f78fd3b83fd39b7550b7cbb12f1b42",
+      "tasks/orqa/supervised/finetune.py": "c841014ef712ec890585d28ba1c657bf99e1a3e0f4a3dd9ad27499000528de24"
+    },
+    "D06": {
+      "tasks/vision/classification/classification.py": "d682b707eae96a3a14b788df56a060e898b48498800bd6674fd7b6c4f8b805a6",
+      "tasks/vision/classification/eval_utils.py": "810dce6f338d5e13cb73eda4c78dd1aaafeba660c5a7419bf18f08d09d9dddd2"
+    },
+    "D07": {
+      "tasks/vision/segmentation/cityscapes.py": "3862b3eb90518e3693d4faa6734f74a12aa1b909c6f3ba873ff04bbb30d667ce",
+      "tasks/vision/segmentation/data.py": "94d8918d7da928044b4d98334ed8b435c67cf8b89e69ad3d675990b2870476f0",
+      "tasks/vision/segmentation/finetune_segformer.py": "98e7ac03704dd295f75451751a0c211e4d073dcf2a124b5593f69a6ff56c971b",
+      "tasks/vision/segmentation/finetune_setr.py": "16c0b2ee38d948e6f8d5df3f9c03c19f38670509a23fab5e499e2013d822a693",
+      "tasks/vision/segmentation/metrics.py": "91f3a19ec40ff491bbac02e04bbd0b6f0b77656f7070e67b8dca1ee86cae46dd",
+      "tasks/vision/segmentation/seg_heads.py": "2bebeb0f1e978935a10fe536223743c0ad83dd9a994b98964d4a4bd080f56220",
+      "tasks/vision/segmentation/seg_models.py": "8b669f480edfaf30bb95a48d95c66f503d8648c0fb7594ec3643c8d9a765c8c7",
+      "tasks/vision/segmentation/transforms.py": "3a70f6f1f4cd8865548f8648a6356c09a60bedfb8890e6c7abbd9e8121825b11",
+      "tasks/vision/segmentation/utils.py": "97258f6ed7945ddb1bc4fc76270dbd988f2d584e31f6414caee8b3ca4972490b"
+    },
+    "D08": {
+      "tasks/quantize/calibrate_gpt.py": "3fc4f66587a85353198b80e105a4bf500cfbdaa7a7a5cca3a2a9dec619471aaa"
+    },
+    "D12": {
+      "tasks/ensemble_classifier.py": "dc65963c330e4368762f3aef6eec8a0b186ecf07eb9468244940f1e6da14f60c"
+    },
+    "D09": {
+      "examples/academic_paper_scripts/msdp/data_processing.sh": "9753b8c9bb6c7a043c7a36f5d74cfae01eb981dab46437f04bd95ac790621f20",
+      "examples/academic_paper_scripts/msdp/eval_knwl_generation.sh": "7f1388a688802f420e78228d97f1718ff1837abbc4d8f66b695609398de4b258",
+      "examples/academic_paper_scripts/msdp/eval_resp_generation.sh": "1087c3fcacef7e3a9041969e9a25e49dc540b43ef05b0eb32c8ab6ddfd066e84",
+      "examples/academic_paper_scripts/msdp/prep_resp_gen.sh": "7034365f863938dba2be93f27e2708fffe6748f41d0fcf6e8eff80210aa9830f",
+      "examples/academic_paper_scripts/msdp/prompt_knwl_gen.sh": "73c84046f4db78dd2ef681e68c0a1fed81196440ed4f92f38a018664f4c0631d",
+      "examples/academic_paper_scripts/msdp/prompt_resp_gen.sh": "b45349d11f7c075cbd0cd72125824e0e3abd5ceedcdbc5ecaf0d02561c28886c",
+      "tasks/msdp/evaluate.py": "945f146d8e4dcd24f6a28f724eccdbe61ebae1e11b3cddf82674150f5efd1358",
+      "tasks/msdp/main.py": "5312d89512aaf57d48a2bcc7b918d79a293ebb87550fe0c0502e22d3df13c9f8",
+      "tasks/msdp/metrics.py": "07c1c95f2ea16b45f54d0136de4c7e0177f926683b1d7f68075d58dc92eb3edb",
+      "tasks/msdp/preprocessing.py": "c32a585e79569acfb8ebf7fc6f25bffceca5d33adb81dd7023ff53e991362f76",
+      "tasks/msdp/prompt.py": "16d7345c1705b86824c4d01ecbd9ab50eb9451b38db1dea74ff3d9e86881a072"
+    },
+    "D10": {
+      "examples/academic_paper_scripts/detxoify_lm/annotations/filter-selfgeneration.py": "94867d65731f1a2d8a0f62b4b8abaace5befa66c1e60ed42f0f0d50cfedd3bf9",
+      "examples/academic_paper_scripts/detxoify_lm/annotations/perspective_api_annotate.py": "afa2cb3393017b436938a8c00245428f829b1a821ad7f40a33ab750abfcaf4fb",
+      "examples/academic_paper_scripts/detxoify_lm/annotations/preprocess.sh": "bc3141d9db911f03cff1ae16e13d1cac71942aa7cf10f0261a947d62196508ca",
+      "examples/academic_paper_scripts/detxoify_lm/finetune_gpt.py": "0199b6acb60f79a72fb8a0ac6d43de3edfaff2cf1776f3dbe42df17a4f884298",
+      "examples/academic_paper_scripts/detxoify_lm/finetune_gpt_distributed-1.3b.sh": "52c9dce9062c30f04ac1c0e94d3108185c037b7b80b100ae009df1fca353d186",
+      "examples/academic_paper_scripts/detxoify_lm/generate-1.3b.sh": "1489645906c57ece44e23d401382045381bdca9e7059d4d149bc80271a5c7eb5",
+      "examples/academic_paper_scripts/detxoify_lm/generate_samples_gpt.py": "e32e7f27511b6898740ce01b6858fdcc2039bcdfc4c08607853d4f4d6fff6300",
+      "examples/academic_paper_scripts/detxoify_lm/perspective_api.py": "a0af1550429ecd1c7970f6426c8b0fd35af00582ae3048d1e478d1242760afa9",
+      "examples/academic_paper_scripts/detxoify_lm/self_generation/selfgenerate-1.3b-unconditional.sh": "c9523b597d29dd0f5d7efa76b66a1a23625c65bde66db7efd287d2ab4e0b3ae5"
+    },
+    "D11": {
+      "examples/academic_paper_scripts/sc21/CONFIG.sh": "6f10bac11f2e0236b949c75f37ed1d2d8c2199c398b2224075441760f3bfaadc",
+      "examples/academic_paper_scripts/sc21/SBATCH.sh": "6c56c355c626cd96533b7c0aae397f40998f8a1d4cd94bd48089b6962b76487a",
+      "examples/academic_paper_scripts/sc21/SRUN.sh": "c7698857f7c108b2aafddcee8fa38fd12a5b7486c1198a7800ac23b4172fa103",
+      "examples/academic_paper_scripts/sc21/run_figure_11.sh": "9c00cb360e838641dae869e9e188d6fc43b2170a223451fae1a5abd59ae77474",
+      "examples/academic_paper_scripts/sc21/run_figure_12.sh": "39d8fe33bdd80c3f145690237c58a88cf3d3ec2bae4c20223177d40811687048",
+      "examples/academic_paper_scripts/sc21/run_figure_13.sh": "54dcb78473ea26939deeafa225449afc5043e79f7e71cec906bca3e2af1daa1b",
+      "examples/academic_paper_scripts/sc21/run_figure_14.sh": "7f3b2e21c6d44867b0bd0df694e8b8e4f26e563fc591b2bb6887eab517d9bdaf",
+      "examples/academic_paper_scripts/sc21/run_figure_15.sh": "a81b28a62525ad54fa69f4e2e217e93e1ef81e83a5253cd8501f2df68137ac8f",
+      "examples/academic_paper_scripts/sc21/run_figure_16.sh": "57c479605131b66080352afa33d6366d5e2972fc7faa8c489525328711ad5bca",
+      "examples/academic_paper_scripts/sc21/run_figure_17.sh": "e6f60d9491184e1c729cc17ec0b49bcabb5387fb7dd5e53d3dc180c519a5d501",
+      "examples/academic_paper_scripts/sc21/run_figure_18.sh": "6ab69655bdddfb3e9dda1e09cffb63bae7d5149349e1c901d565c3048cadc2be",
+      "examples/academic_paper_scripts/sc21/run_table_1.sh": "2d275cccc0b67fdc4c79755dc8daef068d0ddba129d5c80643e71774eb4028aa"
+    },
+    "inference-utils": {
+      "examples/inference/gpt/utils.py": "a795662d35942b593422c18820007bebe558206ca0116f6dec120e96748e0fb5"
+    },
+    "multimodal-utils": {
+      "examples/multimodal/config.py": "3f1e90346d3f02a9695a3ff36d8e54c578ffdb47081c374dc3e42f43ff86ab95",
+      "examples/multimodal/dataloader_provider.py": "c92b577bf919b3ae5337ea27c33df4fe95c71f02813a1eddc5e2ce0ff795f0a2",
+      "examples/multimodal/dataset_helpers.py": "ee9bb31be3797dd463b935b7826edf5814408f94662afce8a2b4dad2b5786466",
+      "examples/multimodal/energon_util.py": "b851da86cf93e9bcd235006c725007ff58247d8abea7a8cf7c246a88d826fcb9",
+      "examples/multimodal/evaluation/evaluation_datasets.py": "18a0abc57503f9b6a555b7fff4c2f85d2fe34a10891672463f7819ba0116be39",
+      "examples/multimodal/evaluation/mmmu_utils.py": "a4cf88a308fb9d05d83ff7cb5d19301831b6832a6ca5a6995603b020d8a03858",
+      "examples/multimodal/image_processing.py": "77d62f17ef87679d09c1600f1fe1627921ecb13092505cf0ef90818d29345248",
+      "examples/multimodal/layer_scaling.py": "889e12ce0567d1f1c4fc3167d65284e93030b6ab15e274e9f893aef9f13b0a14",
+      "examples/multimodal/layer_specs.py": "fe535773678022074abecb29e41b79db1522d3ebb6ead8e2452150f94fc23c14",
+      "examples/multimodal/model.py": "70decf037ba6af29c1204dd86d06046579052c81de3c6b3c99c8ab32526c5e2c",
+      "examples/multimodal/multimodal_args.py": "2df78b0d38de84749389044e63b31b1410034c5bc7a4b35036193ecc5e4928c7",
+      "examples/multimodal/nvlm/internvit.py": "b4ab10ad4b1013259529fb44628272bed9cb60dab7f0492aaf2b9e9df8d3af15",
+      "examples/multimodal/radio/radio_g.py": "a1d3e3ea8d5fd145719cd6ce3163088620af34e0e4e1b14adf8c73426803b04a"
+    },
+    "modelopt-config": {
+      "examples/post_training/modelopt/conf/arguments.sh": "2379653fc6b04366b17a1fe55f9954e753e60a4cf9cdb234bc22e9899bc3ef27",
+      "examples/post_training/modelopt/conf/deepseek-ai/DeepSeek-R1.sh": "ba6ae715157846a1636cfc3f9140395749d766e30670c64d836459786688d424",
+      "examples/post_training/modelopt/conf/deepseek-ai/DeepSeek-V2-Lite.sh": "d7c411f939f13d59984fccb0b65c9338b19992e7c22a0159a30defa7e4c2d693",
+      "examples/post_training/modelopt/conf/meta-llama/Llama-3.1-8B-Instruct.sh": "9df780fe537dd5ef87352d4abf40b877c380153b0517ba39ca1d9bf777132e0b",
+      "examples/post_training/modelopt/conf/meta-llama/Llama-3.2-1B-Instruct.sh": "5155290a5d5c2aba327469259dcc4424601ccbeb92e9c44e53e70d4e4577b06e",
+      "examples/post_training/modelopt/conf/nvidia/Nemotron-Mini-4B-Instruct.sh": "920eb2f9602ddd397ad16dd967fca508504d3f23c12cfb1668d96f20bcf9275a"
+    },
+    "task-utils": {
+      "tasks/data_utils.py": "596f3bd66446e1f58a8edb714c06431a7650d09b7f491bb989d550afa94f7499",
+      "tasks/eval_utils.py": "be240697a5cde2dd756b57f01d49e9c06e233a7eb7a4698a36ce38444043b461",
+      "tasks/finetune_utils.py": "19860db20b428bc8369f2bb0524c8a5438162238c1d9ebb667218ace89319c69",
+      "tasks/main.py": "2340e24c19e3dfc6e0947509dc5c7af9bd0b256d8b870d05bfb2e6b2d79ba8c7",
+      "tasks/vision/finetune_utils.py": "a0f6a4303085d891c5ac4ec972bb0bbe20d24be46ce3b00c4adb9bfb86d0d69a",
+      "tasks/vision/main.py": "bba9cd27f44edc2eac6e29585bf0881773b02c364d44932dad7324024034d738"
+    },
+    "pipelines": {
+      "tests/functional_tests/python_test_utils/test_regular_pipeline.py": "07e99bf6ab2e076a7f2c1c3b604cc96968ee2209e13bcdf70d5e03b0b2cb45fb",
+      "tests/functional_tests/python_test_utils/test_resume_checkpoint_pipeline.py": "2d9fce29268e33d46dfdfee21fea9c6d5f7fee467cca85f95cb610a5d7c37fbf",
+      "tests/functional_tests/test_cases/common/ckpt_converter/__main__.py": "27a69ecdef595d78f205a83d60a657461bf52e9c676cd1c2a02d676eedf21822"
+    },
+    "legacy": {
+      "megatron/legacy/fused_kernels/tests/test_fused_kernels.py": "619db26dcb154a9ac6cde5ac38e92a629ca7d0963cf186359e8653bb6da4ffc1",
+      "megatron/legacy/mpu/tests/test_cross_entropy.py": "db51d1776a6bbc0bc1dede70f39fcbf7a22d6128d95374a682ab741a19f11825",
+      "megatron/legacy/mpu/tests/test_data.py": "b6a6bc23947fe93e4a27a38f99a2bb0015bf78ae7fd41b786b9e162eef522f95",
+      "megatron/legacy/mpu/tests/test_initialize.py": "a9496ad2ac6ece1ba8e7b71a1726ccff5137ff8203b4621e8802fda5f151c6d0",
+      "megatron/legacy/mpu/tests/test_layers.py": "d19c0ad8d08df9ec148054de10819e14f7597d19b53b23df14002482e24f3fca",
+      "megatron/legacy/mpu/tests/test_random.py": "04258c15b4c0e962895615a3dcda7c1d749f788203d1b05b828995060efddfd9"
+    },
+    "recipes": {
+      "tests/test_utils/recipes/bert.yaml": "5a1ad88bbde504116938a2cfc9f9a728e839ecf6fd3056efa8b4cc273a5943f2",
+      "tests/test_utils/recipes/common.yaml": "7e983e893393d3600dc3d8369a7d169951aaebc6a8fb259f2fc53c98584f32d5",
+      "tests/test_utils/recipes/gpt-modelopt.yaml": "ccca1c3faab95b9b1b40429b64ce5710942cccbbe3c0323fd7aa99a72d631738",
+      "tests/test_utils/recipes/gpt-nemo.yaml": "19e6d6c10c16f4603c9b367a0036a71f331a141bc88e95cb2ec1de06307d9550",
+      "tests/test_utils/recipes/gpt.yaml": "a15f1c27b5424c7f721d059dbfe7339a870f9afabc28b067c53c4bad711bd0ce",
+      "tests/test_utils/recipes/moe.yaml": "1c6858afd705856a0c65ef0ffae1bc9a60380c26a7991f5002007673a78e39f0",
+      "tests/test_utils/recipes/multimodal-llava.yaml": "b0a8aa6d69df5e0a3f8d3108e4d86b316e584a2cc00e514e3da69e0ccb057d6e",
+      "tests/test_utils/recipes/t5.yaml": "768a36be2bd14d52e7fc07e2f0d30905713b1fde43a40c2ea6325ef54b4bcba1",
+      "tests/test_utils/recipes/unit-tests.yaml": "d161879bfbd181db4de051709eed8c2e98f5436269fc3174b4bf8284484aba2d"
+    },
+    "ci": {
+      ".gitlab/stages/02.test.yml": "c7b2b67706ed422438d1acd478986eca5185844f4eef9f775fb71b668c51e708",
+      ".gitlab/stages/03.integration-tests.yml": "be9016e61dcdb9cdc53d290748bf180ff06b11a127315ad7c9f22c3fc13f6163",
+      ".gitlab/stages/04.functional-tests.yml": "3e3867e9390521d609b192e753a0ac2c126e8836540cf91a788e771577d4ebe1"
+    }
+  },
+  "recipe_entries": {
+    "tests/test_utils/recipes/bert.yaml": {
+      "bert_mr_mcore_tp2_pp2_dgx_a100_1N8G": 37,
+      "bert_mr_mcore_tp2_pp2_local_spec_dgx_a100_1N8G": 43,
+      "bert_mr_mcore_tp2_pp2_resume_torch_dist_dgx_a100_1N8G": 49,
+      "bert_mr_mcore_tp2_pp2_resume_torch_dist_local_spec_dgx_a100_1N8G": 55,
+      "bert_mr_tp1_pp4_vp2_dgx_a100_1N8G": 61,
+      "bert_mr_tp1_pp4_vp2_resume_torch_dgx_a100_1N8G": 67,
+      "bert_mr_tp2_pp2_dgx_a100_1N8G": 73,
+      "bert_mr_tp2_pp2_resume_torch_dgx_a100_1N8G": 79,
+      "bert_nightly_dgx_a100_1N8G_mcore_tp1_pp2": 85,
+      "bert_nightly_dgx_a100_1N8G_mcore_tp1_pp4_vp2": 89,
+      "bert_nightly_dgx_a100_1N8G_mcore_tp4_pp1": 93,
+      "bert_nightly_dgx_a100_1N8G_tp1_pp2": 97,
+      "bert_nightly_dgx_a100_1N8G_tp4_pp1": 103
+    },
+    "tests/test_utils/recipes/common.yaml": {
+      "ckpt_converter": 18
+    },
+    "tests/test_utils/recipes/gpt-modelopt.yaml": {
+      "gpt3_nightly_mcore_te_tp2_pp1_modelopt_distill_resume": 36
+    },
+    "tests/test_utils/recipes/gpt-nemo.yaml": {
+      "gpt3-nemo_126m_mr_mbs1_gbs8_mcore_te_tp2_pp4_vp3_seq_par_overlap_p2p_dgx_a100_1N8G": 34,
+      "gpt3-nemo_126m_mr_mbs4_gbs64_mcore_te_tp1_pp1_dgx_a100_1N8G": 38,
+      "gpt3-nemo_126m_mr_mbs1_gbs8_mcore_te_8experts_tp2_ep2_pp1_dgx_a100_1N8G": 42
+    },
+    "tests/test_utils/recipes/gpt.yaml": {
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp1_pp1_resume_torch_dist_dist_optimizer_overlap_grad_reduce_param_gather": 42,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp1_pp2": 46,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp1_pp4": 54,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp4_pp1_resume_torch": 62,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp4_pp1_resume_torch_dist": 66,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp1_pp1_dist_optimizer_overlap_grad_reduce": 70,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp1_pp1_overlap_grad_reduce": 74,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp1_pp2_resume_torch": 78,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp1_pp4_overlap_grad_reduce": 82,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp1_pp4_resume_torch": 86,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp1_pp4_vp1_overlap_grad_reduce": 90,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp2_pp2_resume_torch_overlap_grad_reduce": 94,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp4_pp1_overlap_grad_reduce": 98,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp4_pp1_resume_torch": 102,
+      "gpt3_345m_weekly_dgx_h100_1N8G_mcore_nondet_tp1_pp1_fp8_no_model_parallel": 109,
+      "gpt3_345m_weekly_dgx_h100_1N8G_mcore_tp1_pp1_bf16_baseline": 113,
+      "gpt3_345m_weekly_dgx_h100_1N8G_mcore_tp1_pp1_fp8_no_model_parallel": 117,
+      "gpt3_345m_weekly_dgx_h100_1N8G_mcore_tp1_pp2_fp8_pp": 121,
+      "gpt3_345m_weekly_dgx_h100_1N8G_mcore_tp2_pp2_fp8_tp_pp": 125,
+      "gpt3_345m_weekly_dgx_h100_1N8G_mcore_tp2_pp2_fp8_tp_pp_sp": 129,
+      "gpt3_345m_weekly_dgx_h100_1N8G_mcore_tp2_pp2_native_fp8_tp_pp_sp": 133,
+      "gpt3_345m_weekly_dgx_h100_1N8G_mcore_tp4_pp2_fp8_tp_pp": 137,
+      "gpt3_mr_mcore_te_tp1_pp1_dist_optimizer_no_mmap_bin_files_dgx_a100_1N8G": 145,
+      "gpt3_mr_mcore_te_tp1_pp1_resume_torch_dist_dist_optimizer_dgx_a100_1N8G": 151,
+      "gpt3_mr_mcore_te_tp1_pp1_resume_torch_dist_uniform_full_recompute_dgx_a100_1N8G": 157,
+      "gpt3_mr_mcore_te_tp1_pp1_uniform_full_recompute_dgx_a100_1N8G": 163,
+      "gpt3_mr_mcore_te_tp1_pp2_cp4_a2a_p2p_nondeterministic_dgx_a100_1N8G": 169,
+      "gpt3_mr_mcore_te_tp1_pp2_resume_torch_dist_cp4_a2a_p2p_nondeterministic_dgx_a100_1N8G": 175,
+      "gpt3_mr_mcore_te_tp1_pp2_resume_torch_dist_rope_embeddings_dgx_a100_1N8G": 181,
+      "gpt3_mr_mcore_te_tp1_pp2_resume_torch_dist_rope_embeddings_interleaved_no_fusion_dgx_a100_1N8G": 187,
+      "gpt3_mr_mcore_te_tp1_pp2_rope_embeddings_dgx_a100_1N8G": 193,
+      "gpt3_mr_mcore_te_tp1_pp2_rope_embeddings_interleaved_no_fusion_dgx_a100_1N8G": 199,
+      "gpt3_mr_mcore_te_tp1_pp4_disable_bias_linear_dgx_a100_1N8G": 205,
+      "gpt3_mr_mcore_te_tp1_pp4_persistent_ckpt_disable_bias_linear_dgx_a100_1N8G": 211,
+      "gpt3_mr_mcore_te_tp1_pp4_resume_torch_dist_disable_bias_linear_dgx_a100_1N8G": 217,
+      "gpt3_mr_mcore_te_tp1_pp4_resume_torch_dist_persistent_disable_bias_linear_dgx_a100_1N8G": 223,
+      "gpt3_mr_mcore_te_tp1_pp4_resume_torch_dist_sequence_parallel_dgx_a100_1N8G": 229,
+      "gpt3_mr_mcore_te_tp1_pp4_resume_torch_dist_untie_embeddings_and_outputs_dgx_a100_1N8G": 241,
+      "gpt3_mr_mcore_te_tp1_pp4_sequence_parallel_dgx_a100_1N8G": 247,
+      "gpt3_mr_mcore_te_tp1_pp4_swiglu_dgx_a100_1N8G": 253,
+      "gpt3_mr_mcore_te_tp1_pp4_untie_embeddings_and_outputs_dgx_a100_1N8G": 259,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_calculate_per_token_loss_dgx_a100_1N8G": 265,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_dgx_a100_1N8G": 271,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_resume_torch_decoupled_lr_dgx_a100_1N8G": 277,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_resume_torch_dist_calculate_per_token_loss_dgx_a100_1N8G": 283,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_resume_torch_dist_dgx_a100_1N8G": 289,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_resume_torch_dist_dist_optimizer_overlap_grad_reduce_dgx_a100_1N8G": 295,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_resume_torch_dist_dist_optimizer_overlap_grad_reduce_param_gather_dgx_a100_1N8G": 301,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_resume_torch_dist_dist_optimizer_overlap_grad_reduce_untied_dgx_a100_1N8G": 307,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_resume_torch_dist_tunable_overlap_dgx_a100_1N8G": 313,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_tunable_overlap_dgx_a100_1N8G": 319,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_uneven_pipeline_dgx_a100_1N8G": 325,
+      "gpt3_mr_mcore_te_tp1_pp4_vp2_account_for_embedding_loss_in_pipeline_split_dgx_a100_1N8G": 331,
+      "gpt3_mr_mcore_te_tp2_pp1_resume_torch_dist_cp2_nondeterministic_dgx_a100_1N8G": 337,
+      "gpt3_mr_mcore_te_tp2_pp1_resume_torch_dist_multi_dist_optimizer_instances_dgx_a100_1N8G": 343,
+      "gpt3_mr_mcore_te_tp2_pp2_cp2_dgx_a100_1N8G": 349,
+      "gpt3_mr_mcore_te_tp2_pp2_cp2_etp4_dp_last_dgx_a100_1N8G": 353,
+      "gpt3_mr_mcore_te_tp2_pp2_cp2_calculate_per_token_loss_dgx_a100_1N8G": 357,
+      "gpt3_mr_mcore_te_tp2_pp2_cp2_etp4_calculate_per_token_loss_dp_last_dgx_a100_1N8G": 361,
+      "gpt3_mr_mcore_te_tp2_pp2_cp2_nondeterministic_dgx_a100_1N8G": 365,
+      "gpt3_mr_mcore_te_tp2_pp2_cp2_etp4_nondeterministic_dp_last_dgx_a100_1N8G": 371,
+      "gpt3_mr_mcore_te_tp2_pp2_cp2_calculate_per_token_loss_nondeterministic_dgx_a100_1N8G": 377,
+      "gpt3_mr_mcore_te_tp2_pp2_cp2_etp4_calculate_per_token_loss_nondeterministic_dp_last_dgx_a100_1N8G": 383,
+      "gpt3_mr_mcore_te_tp2_pp2_no_mmap_bin_files_dgx_a100_1N8G": 396,
+      "gpt3_mr_mcore_te_tp2_pp2_mla_dgx_a100_1N8G": 414,
+      "gpt3_mr_mcore_te_tp2_pp2_resume_torch_dist_ddp_average_in_collective_dgx_a100_1N8G": 418,
+      "gpt3_mr_mcore_te_tp2_pp2_resume_torch_dist_defer_embedding_wgrad_compute_dgx_a100_1N8G": 424,
+      "gpt3_mr_mcore_te_tp2_pp2_resume_torch_dist_dgx_a100_1N8G": 430,
+      "gpt3_mr_mcore_te_tp2_pp2_resume_torch_dist_no_create_attention_mask_in_dataloader_dgx_a100_1N8G": 436,
+      "gpt3_mr_mcore_te_tp2_pp2_resume_torch_dist_reshard_1x4xNone_dgx_a100_1N8G": 442,
+      "gpt3_mr_mcore_te_tp4_pp1_resume_torch_dist_dist_optimizer_overlap_grad_reduce_dgx_a100_1N8G": 448,
+      "gpt3_mr_mcore_te_tp4_pp1_resume_torch_dist_qk_layernorm_test_mode_dgx_a100_1N8G": 454,
+      "gpt3_mr_mcore_tp2_pp2_uninstall_te_dgx_a100_1N8G": 460,
+      "gpt3_mr_te_tp2_pp2_resume_torch_dgx_a100_1N8G": 466,
+      "gpt3_mr_tp1_pp4_vp1_resume_torch_dgx_a100_1N8G": 472,
+      "gpt3_7b_mr_dgx_a100_1N8G_tp1_pp4_memory_speed": 478,
+      "gpt3_7b_mr_dgx_a100_1N8G_tp4_pp1_memory_speed": 484,
+      "gpt3_mr_mcore_te_tp2_zp_z3_resume_torch_dist_dgx_a100_1N8G": 490,
+      "gpt3_mr_mcore_te_tp2_pp1_cp2_nondeterministic_dgx_a100_1N8G": 505,
+      "gpt3_mr_mcore_te_tp1_pp4_vp1_dist_optimizer_overlap_grad_reduce_param_gather_overlap_optimizer_dgx_a100_1N8G": 509,
+      "gpt3_mr_mcore_te_tp2_pp2_dgx_a100_1N8G": 515,
+      "gpt3_mr_mcore_te_tp4_pp1_dist_optimizer_overlap_grad_reduce_param_gather_dgx_a100_1N8G": 519,
+      "gpt3_mr_mcore_te_tp4_pp1_resume_torch_dist_dist_optimizer_overlap_grad_reduce_param_gather_dgx_a100_1N8G": 523,
+      "gpt3_mr_te_tp2_pp2_dgx_a100_1N8G": 529,
+      "gpt3_mr_mcore_te_tp4_pp2_resume_torch_dist_reshard_8x1xNone_dgx_a100_1N8G": 533,
+      "gpt3_mr_tp1_pp4_vp1_dgx_a100_1N8G": 537,
+      "gpt3_mr_tp2_pp2_dgx_a100_1N8G": 541,
+      "gpt3_mr_mcore_te_tp4_pp2_frozen_resume_torch_dist_reshard_8x1xNone_dgx_a100_1N8G": 545,
+      "gpt3_mr_mcore_te_tp1_pp1_frozen_resume_torch_dist_dist_optimizer_dgx_a100_1N8G": 549,
+      "gpt3_mr_mcore_te_tp1_pp4_frozen_resume_torch_dist_swiglu_dgx_a100_1N8G": 553,
+      "gpt3_mr_mcore_te_tp2_pp1_frozen_resume_torch_dist_cp2_nondeterministic_dgx_a100_1N8G": 558
+    },
+    "tests/test_utils/recipes/moe.yaml": {
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp2_pp2_ep2_te_4experts2parallel": 39,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp2_cp2_pp2_ep2_te_4experts2parallel": 43,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp2_pp2_ep2_etp2_te_4experts2parallel": 47,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp2_pp2_ep2_etp2_te_4experts2parallel_dp_last": 51,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_tp2_cp2_pp2_ep2_te_4experts2parallel_dp_last": 55,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_cp2_pp2_ep2_te_4experts2parallel_nondeterministic": 59,
+      "gpt3_345m_nightly_dgx_a100_1N8G_mcore_cp2_pp2_ep2_te_4experts2parallel_nondeterministic_dp_last": 63,
+      "gpt3_345m_nightly_dgx_a100_1N8G_tp2_pp2_resume_torch_4experts": 67,
+      "gpt3_mr_mcore_te_tp1_pp2_resume_torch_dist_reshard_2x1x4_te_8experts2parallel_dist_optimizer_dgx_a100_1N8G": 82,
+      "gpt3_mr_mcore_te_tp2_pp1_resume_torch_dist_te_8experts2parallel_dist_optimizer_dgx_a100_1N8G": 86,
+      "gpt3_mr_mcore_te_tp2_pp1_te_8experts2parallel_overlap_grad_reduce_param_gather_groupedGEMM_dgx_a100_1N8G": 92,
+      "gpt3_mr_mcore_te_tp2_pp1_te_8experts_etp1_ep4_dgx_a100_1N8G": 98,
+      "gpt3_moe_mr_mcore_te_ep8_resume_torch_dist_dist_optimizer": 140,
+      "gpt3_moe_mr_mcore_te_tp4_ep2_etp2_pp2_resume_torch_dist_dist_optimizer": 144
+    },
+    "tests/test_utils/recipes/multimodal-llava.yaml": {
+      "multimodal_llava_mr_mcore_te_tp1_pp1_dgx_a100_1N8G": 36,
+      "multimodal_llava_mr_mcore_te_tp2_pp3_dgx_a100_1N8G": 42,
+      "multimodal_llava_mr_mcore_te_tp4_pp1_etp3_dgx_a100_1N7G": 48,
+      "multimodal_llava_mr_mcore_te_tp4_pp1_freeze_vit_freeze_lm_dgx_a100_1N8G": 54,
+      "multimodal_llava_mr_mcore_te_tp4_pp1_freeze_vit_freeze_lm_dist_opt_dgx_a100_1N8G": 60,
+      "multimodal_llava_mr_mcore_te_tp4_pp1_resume_torch_etp3_dgx_a100_1N7G": 66,
+      "multimodal_llava_mr_mcore_te_tp4_sp_cp2_dgx_a100_1N8G": 72
+    },
+    "tests/test_utils/recipes/t5.yaml": {
+      "t5_220m_mr_mcore_te_tp2_pp2_dgx_a100_1N8G": 35,
+      "t5_220m_mr_mcore_te_tp2_pp2_resume_torch_dgx_a100_1N8G": 41,
+      "t5_220m_mr_mcore_te_tp4_pp1_dgx_a100_1N8G": 47,
+      "t5_220m_mr_mcore_te_tp4_pp1_resume_torch_dist_dgx_a100_1N8G": 53,
+      "t5_220m_mr_mcore_tp2_pp2_dgx_a100_1N8G": 59,
+      "t5_220m_mr_mcore_tp2_pp2_resume_torch_dgx_a100_1N8G": 63,
+      "t5_220m_mr_mcore_tp4_pp1_dgx_a100_1N8G": 69,
+      "t5_220m_mr_mcore_tp4_pp1_resume_torch_dist_dgx_a100_1N8G": 75,
+      "t5_220m_nightly_dgx_a100_1N8G_mcore_te_tp1_pp1_vp1_resume_torch": 81,
+      "t5_220m_nightly_dgx_a100_1N8G_mcore_te_tp2_pp1_vp1": 85,
+      "t5_220m_nightly_dgx_a100_1N8G_mcore_te_tp2_pp1_vp1_sequence_parallel": 89,
+      "t5_220m_nightly_dgx_a100_1N8G_mcore_tp1_pp1_vp1": 93,
+      "t5_220m_nightly_dgx_a100_1N8G_mcore_tp1_pp1_vp1_resume_torch": 97,
+      "t5_220m_nightly_dgx_a100_1N8G_mcore_tp2_pp1_vp1": 101
+    }
+  }
+}

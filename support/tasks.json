@@ -1,116 +1,299 @@
 {
   "unit-tests": {
     "catalog_id": "U-ALL",
-    "zh": "官方单测套件",
-    "en": "Official unit-test suite",
+    "zh": "单测",
+    "en": "Unit tests",
     "kind": "upstream_unit_suite"
-  },
-  "T001": {
-    "catalog_id": "T001",
-    "zh": "BERT 官方预训练入口",
-    "en": "BERT pretraining",
-    "kind": "official_training_entry"
   },
   "T002": {
     "catalog_id": "T002",
-    "zh": "GPT 官方预训练入口",
+    "zh": "GPT 预训练",
     "en": "GPT pretraining",
     "kind": "official_training_entry"
   },
-  "T003": {
-    "catalog_id": "T003",
-    "zh": "ICT 检索双编码器官方训练入口",
-    "en": "ICT retrieval pretraining",
+  "T001": {
+    "catalog_id": "T001",
+    "zh": "BERT 预训练",
+    "en": "BERT pretraining",
+    "kind": "official_training_entry"
+  },
+  "T006": {
+    "catalog_id": "T006",
+    "zh": "T5 预训练",
+    "en": "T5 pretraining",
     "kind": "official_training_entry"
   },
   "T004": {
     "catalog_id": "T004",
-    "zh": "Mamba 官方预训练入口",
+    "zh": "Mamba 预训练",
     "en": "Mamba pretraining",
     "kind": "official_training_entry"
   },
   "T005": {
     "catalog_id": "T005",
-    "zh": "RETRO 检索增强官方训练入口",
+    "zh": "RETRO 检索增强预训练",
     "en": "RETRO pretraining",
     "kind": "official_training_entry"
   },
-  "T006": {
-    "catalog_id": "T006",
-    "zh": "T5 官方预训练入口",
-    "en": "T5 pretraining",
+  "T003": {
+    "catalog_id": "T003",
+    "zh": "ICT 检索双编码器训练",
+    "en": "ICT retrieval pretraining",
+    "kind": "official_training_entry"
+  },
+  "T010": {
+    "catalog_id": "T010",
+    "zh": "视觉语言模型预训练",
+    "en": "Vision-language pretraining",
     "kind": "official_training_entry"
   },
   "T007": {
     "catalog_id": "T007",
-    "zh": "视觉分类官方训练入口",
+    "zh": "图像分类预训练",
     "en": "Vision classification pretraining",
     "kind": "official_training_entry"
   },
   "T008": {
     "catalog_id": "T008",
-    "zh": "DINO 官方训练入口",
+    "zh": "DINO 自监督训练",
     "en": "DINO pretraining",
     "kind": "official_training_entry"
   },
   "T009": {
     "catalog_id": "T009",
-    "zh": "视觉修复官方训练入口",
+    "zh": "图像修复预训练",
     "en": "Vision inpainting pretraining",
     "kind": "official_training_entry"
   },
-  "T010": {
-    "catalog_id": "T010",
-    "zh": "视觉语言官方预训练入口",
-    "en": "Vision-language pretraining",
-    "kind": "official_training_entry"
+  "E01": {
+    "catalog_id": "E01",
+    "zh": "Megatron Core 基础训练循环",
+    "en": "Basic Megatron Core training loop",
+    "kind": "official_workflow",
+    "source": "examples/run_simple_mcore_train_loop.py"
   },
-  "M001": {
-    "catalog_id": "M001",
-    "zh": "MLP 精确 GELU：单卡 FP32 训练与恢复",
-    "en": "MLP exact GELU, FP32",
-    "kind": "core_model_contract"
+  "E02": {
+    "catalog_id": "E02",
+    "zh": "GPT 静态批处理推理",
+    "en": "GPT static batching",
+    "kind": "official_workflow",
+    "source": "examples/inference/gpt/gpt_static_inference.py"
   },
-  "M002": {
-    "catalog_id": "M002",
-    "zh": "MLP tanh GELU：单卡 FP32 训练与恢复",
-    "en": "MLP tanh GELU, FP32",
-    "kind": "core_model_contract"
+  "E03": {
+    "catalog_id": "E03",
+    "zh": "GPT 动态批处理推理",
+    "en": "GPT dynamic batching",
+    "kind": "official_workflow",
+    "source": "examples/inference/gpt/gpt_dynamic_inference.py"
   },
-  "M003": {
-    "catalog_id": "M003",
-    "zh": "GPT LayerNorm：单卡 FP32 训练与恢复",
-    "en": "GPT LayerNorm, single device",
-    "kind": "core_model_contract"
+  "E04": {
+    "catalog_id": "E04",
+    "zh": "文本生成服务",
+    "en": "Text generation server",
+    "kind": "official_workflow",
+    "source": "examples/inference/run_text_generation_server_345M.sh"
   },
-  "M004": {
-    "catalog_id": "M004",
-    "zh": "GPT LayerNorm：双卡 TP=2 训练与恢复",
-    "en": "GPT LayerNorm, TP2",
-    "kind": "core_model_contract"
+  "E05": {
+    "catalog_id": "E05",
+    "zh": "Llama 与 Mistral 文本生成",
+    "en": "Llama and Mistral generation",
+    "kind": "official_workflow",
+    "source": "examples/inference/llama_mistral/run_text_generation_llama3.sh"
   },
-  "M005": {
-    "catalog_id": "M005",
-    "zh": "GPT 双卡：full/uniform 激活重计算",
-    "en": "GPT TP2 full/uniform recomputation",
-    "kind": "core_model_contract"
+  "E06": {
+    "catalog_id": "E06",
+    "zh": "T5 批量推理",
+    "en": "T5 batch inference",
+    "kind": "official_workflow",
+    "source": "examples/inference/t5/simple_t5_batch_inference.py"
   },
-  "M006": {
-    "catalog_id": "M006",
-    "zh": "GPT 双卡：full/block 激活重计算",
-    "en": "GPT TP2 full/block recomputation",
-    "kind": "core_model_contract"
+  "E07": {
+    "catalog_id": "E07",
+    "zh": "RETRO 数据预处理",
+    "en": "RETRO data preprocessing",
+    "kind": "official_workflow",
+    "source": "examples/retro/preprocess_data.sh"
   },
-  "M007": {
-    "catalog_id": "M007",
-    "zh": "GPT 双卡：selective/core_attn 重计算",
-    "en": "GPT TP2 selective/core-attention recomputation",
-    "kind": "core_model_contract"
+  "E08": {
+    "catalog_id": "E08",
+    "zh": "多模态数据转换",
+    "en": "Multimodal data conversion",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/convert_llava_pretrain_to_wds.py"
   },
-  "M008": {
-    "catalog_id": "M008",
-    "zh": "GPT 双卡：保存激活分片并重计算",
-    "en": "GPT TP2 sharded saved activations",
-    "kind": "core_model_contract"
+  "E09": {
+    "catalog_id": "E09",
+    "zh": "多模态检查点合并",
+    "en": "Multimodal checkpoint merging",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/combine_state_dicts.py"
+  },
+  "E10": {
+    "catalog_id": "E10",
+    "zh": "视觉编码器转换与校验",
+    "en": "Vision encoder conversion and checks",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/model_converter/clip_converter.py"
+  },
+  "E21": {
+    "catalog_id": "E21",
+    "zh": "多模态流水线检查点转换",
+    "en": "Multimodal pipeline checkpoint conversion",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/nvlm/pp_checkpoint_converter.py"
+  },
+  "E11": {
+    "catalog_id": "E11",
+    "zh": "多模态预训练",
+    "en": "Multimodal pretraining",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/train.py"
+  },
+  "E12": {
+    "catalog_id": "E12",
+    "zh": "多模态监督微调",
+    "en": "Multimodal supervised fine-tuning",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/sft_mistral_clip.sh"
+  },
+  "E13": {
+    "catalog_id": "E13",
+    "zh": "图像与视频文本生成",
+    "en": "Image and video conditioned generation",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/run_text_generation.py"
+  },
+  "E14": {
+    "catalog_id": "E14",
+    "zh": "图像理解评测",
+    "en": "Image understanding evaluation",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/evaluation/evaluate_vqav2.py"
+  },
+  "E15": {
+    "catalog_id": "E15",
+    "zh": "视频理解评测",
+    "en": "Video understanding evaluation",
+    "kind": "official_workflow",
+    "source": "examples/multimodal/evaluation/evaluate_video_mvbench.py"
+  },
+  "E16": {
+    "catalog_id": "E16",
+    "zh": "GPT 知识蒸馏",
+    "en": "GPT knowledge distillation",
+    "kind": "official_workflow",
+    "source": "examples/export/knowledge_distillation/pretrain_gpt_modelopt.py"
+  },
+  "E17": {
+    "catalog_id": "E17",
+    "zh": "ModelOpt 模型转换",
+    "en": "ModelOpt model conversion",
+    "kind": "official_workflow",
+    "source": "examples/post_training/modelopt/convert_model.py"
+  },
+  "E18": {
+    "catalog_id": "E18",
+    "zh": "ModelOpt 量化",
+    "en": "ModelOpt quantization",
+    "kind": "official_workflow",
+    "source": "examples/post_training/modelopt/quantize.py"
+  },
+  "E19": {
+    "catalog_id": "E19",
+    "zh": "ModelOpt 模型导出",
+    "en": "ModelOpt model export",
+    "kind": "official_workflow",
+    "source": "examples/post_training/modelopt/export.py"
+  },
+  "E20": {
+    "catalog_id": "E20",
+    "zh": "TensorRT-LLM 模型导出",
+    "en": "TensorRT-LLM export",
+    "kind": "official_workflow",
+    "source": "examples/export/trtllm_export/distributed_export/gpt_distributed_gpu_export.py"
+  },
+  "D01": {
+    "catalog_id": "D01",
+    "zh": "零样本语言模型评测",
+    "en": "Zero-shot language model evaluation",
+    "kind": "official_workflow",
+    "source": "tasks/zeroshot_gpt/evaluate.py"
+  },
+  "D02": {
+    "catalog_id": "D02",
+    "zh": "GLUE 文本分类微调",
+    "en": "GLUE fine-tuning",
+    "kind": "official_workflow",
+    "source": "tasks/glue/finetune.py"
+  },
+  "D03": {
+    "catalog_id": "D03",
+    "zh": "RACE 阅读理解微调",
+    "en": "RACE reading comprehension",
+    "kind": "official_workflow",
+    "source": "tasks/race/finetune.py"
+  },
+  "D04": {
+    "catalog_id": "D04",
+    "zh": "开放域问答检索评测",
+    "en": "Open-domain retrieval evaluation",
+    "kind": "official_workflow",
+    "source": "tasks/orqa/evaluate_orqa.py"
+  },
+  "D05": {
+    "catalog_id": "D05",
+    "zh": "问答检索器监督微调",
+    "en": "Supervised retriever fine-tuning",
+    "kind": "official_workflow",
+    "source": "tasks/orqa/supervised/finetune.py"
+  },
+  "D06": {
+    "catalog_id": "D06",
+    "zh": "视觉分类微调",
+    "en": "Image classification fine-tuning",
+    "kind": "official_workflow",
+    "source": "tasks/vision/classification/classification.py"
+  },
+  "D07": {
+    "catalog_id": "D07",
+    "zh": "语义分割微调",
+    "en": "Semantic segmentation fine-tuning",
+    "kind": "official_workflow",
+    "source": "tasks/vision/segmentation/finetune_segformer.py"
+  },
+  "D08": {
+    "catalog_id": "D08",
+    "zh": "GPT 量化校准",
+    "en": "GPT quantization calibration",
+    "kind": "official_workflow",
+    "source": "tasks/quantize/calibrate_gpt.py"
+  },
+  "D12": {
+    "catalog_id": "D12",
+    "zh": "分类器集成评测",
+    "en": "Classifier ensemble evaluation",
+    "kind": "official_workflow",
+    "source": "tasks/ensemble_classifier.py"
+  },
+  "D09": {
+    "catalog_id": "D09",
+    "zh": "MSDP 提示生成与评测",
+    "en": "MSDP prompting and evaluation",
+    "kind": "official_workflow",
+    "source": "tasks/msdp/main.py"
+  },
+  "D10": {
+    "catalog_id": "D10",
+    "zh": "语言模型去毒训练与生成",
+    "en": "Language model detoxification",
+    "kind": "official_workflow",
+    "source": "examples/academic_paper_scripts/detxoify_lm/finetune_gpt.py"
+  },
+  "D11": {
+    "catalog_id": "D11",
+    "zh": "SC21 论文性能实验",
+    "en": "SC21 performance experiments",
+    "kind": "official_workflow",
+    "source": "examples/academic_paper_scripts/sc21/run_figure_11.sh"
   }
 }

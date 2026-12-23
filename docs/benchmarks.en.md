@@ -1,7 +1,11 @@
-# Benchmark scope
+# Benchmarking
 
-Candidate CUDA8/19 and Ascend8/19 are retained with full source hashes. General framework fixes are uncommitted; the released framework pin has not earned these states.
+[中文](benchmarks.md) · [English](benchmarks.en.md) · [Documentation](index.en.md)
 
-No performance claim is made by this initial package. Measure correctness first; use identical models, inputs, precision and hardware, distinguishing compilation from steady state.
+Check results against the [acceptance criteria](testing.en.md) first. Match devices, model, precision, parallel layout, inputs and random seeds between Jittor and native PyTorch.
 
-[Support](support.en.md) · [Validation](validation.en.md)
+1. Report initialization and first compilation separately.
+2. Time the same number of steps after warmup. Synchronize devices at timing boundaries and use the slowest rank for distributed timing.
+3. Report median step time, throughput and peak device memory over repeated runs. Retain raw measurements.
+
+No full-model performance results are published here.

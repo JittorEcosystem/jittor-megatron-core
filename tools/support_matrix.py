@@ -1,64 +1,110 @@
-"""Generate bilingual pages from the fixed catalog without promoting candidate results."""
-import argparse,hashlib,json
+"""Generate the official-only catalog and keep candidate evidence separate from pins."""
+import argparse
+import hashlib
+import json
+import sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
+
+ROOT = Path(__file__).resolve().parents[1]
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from tools.official_pages import render
+from tools.upstream_inventory import inspect_sources
+
+BACKENDS = ("cuda", "ascend")
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
 
 def load():
-    tasks=json.loads((ROOT/"support/tasks.json").read_text());scope=json.loads((ROOT/"support/scope.json").read_text());results=json.loads((ROOT/"support/results.json").read_text())
-    assert next(iter(tasks))=="unit-tests" and len(tasks)==19
-    assert len(scope["unit_subtasks"])==109 and len(results["results"])==38
-    assert set(t["catalog_id"] for t in tasks.values())==set(t["id"] for t in scope["tasks"])
-    assert len({(r["task_id"],r["backend"]) for r in results["results"]})==38
-    for backend in ("cuda","ascend"):
-        passed=[r for r in results["results"] if r["backend"]==backend and r["status"]=="fully_verified_candidate"]
-        assert len(passed)==8==results["candidate_summary"][backend]["fully_verified_candidate"]
-        for row in passed:
-            assert row["fallback_count"]==0 and row["source_manifest"] and row["evidence"]
-            manifest=json.loads((ROOT/row["source_manifest"]["path"]).read_text())
-            assert manifest["raw_manifest_sha256"]==row["source_manifest"]["raw_sha256"]
-            for record in row["evidence"]:
-                assert json.loads((ROOT/record["path"]).read_text())["raw_artifact_sha256"]==record["raw_sha256"]
-    assert all(v=="unverified" for t in scope["tasks"] for v in t["published_pin"].values())
-    return tasks,scope,results
+    directory = read("support/tasks.json")
+    assert next(iter(directory)) == "unit-tests"
+    assert len({row["catalog_id"] for row in directory.values()}) == len(directory)
+    for key, row in directory.items():
+        assert key == ("unit-tests" if row["catalog_id"] == "U-ALL" else row["catalog_id"])
+        assert row["zh"].strip() and row["en"].strip()
+    # v3 acceptance covers the suite and pretraining. Discovery entries have
+    # separate source groups and never inherit the result of a related task.
+    tasks = {k: v for k, v in directory.items() if v["kind"] != "official_workflow"}
+    scope = read("support/scope.json")
+    data = read("support/results.json")
+    catalog = read("support/catalog.json")
+    provenance = read("support/catalog-provenance.json")
+    assert provenance["catalog_sha256"] == hashlib.sha256((ROOT / "support/catalog.json").read_bytes()).hexdigest()
+    assert next(iter(tasks)) == "unit-tests" and len(tasks) == 11
+    assert all(t["kind"] in {"upstream_unit_suite", "official_training_entry"} for t in tasks.values())
+    ids = {t["catalog_id"] for t in tasks.values()}
+    assert ids == {t["id"] for t in scope["tasks"]} == {t["id"] for t in catalog["tasks"]}
+    assert len(scope["unit_subtasks"]) == 109 and len(data["results"]) == 22
+    assert len(data["unit_subtask_results"]) == 218
+    assert {(r["task_id"], r["backend"]) for r in data["results"]} == {(tid, b) for tid in ids for b in BACKENDS}
+    children = {r["id"]: r for r in scope["unit_subtasks"]}
+    assert {(r["task_id"], r["backend"]) for r in data["unit_subtask_results"]} == {(tid, b) for tid in children for b in BACKENDS}
+    assert data["candidate_catalog_id"] == catalog["catalog_id"] == scope["catalog_id"]
+    assert catalog["counting"]["per_backend_total"] == 11
+    assert catalog["counting"]["backend_task_pairs_total"] == 22
+    assert children == {s["id"]: s for s in catalog["subtasks"]}
+    frozen = {t["id"]: t for t in catalog["tasks"]}
+    assert catalog["catalog_id"] == provenance["catalog_id"]
+    assert data["upstream_commit"] == scope["upstream_commit"] == catalog["upstream"]["commit"]
+    for entry in scope["tasks"]:
+        task = frozen[entry["id"]]
+        assert entry["sources"] == task["source"]
+        assert entry["protocol"] == task.get("protocol", {})
+        assert set(entry["published_pin"]) == set(scope["display_devices"])
+    metadata = read("compatibility.json")["candidate_validation"]
+    for backend in BACKENDS:
+        assert metadata[backend] == str(data["candidate_summary"][backend]["fully_verified_candidate"]) + "/11"
+        assert metadata["official_unit_modules"][backend] == str(data["unit_subtask_summary"][backend]["fully_verified_candidate"]) + "/109"
+    assert data["published_pin_status"] == "unverified"
+    assert all(v == "unverified" for t in scope["tasks"] for v in t["published_pin"].values())
+    for backend in BACKENDS:
+        passed = [r for r in data["results"] if r["backend"] == backend and r["status"] == "fully_verified_candidate"]
+        unit_passed = [r for r in data["unit_subtask_results"] if r["backend"] == backend and r["status"] == "fully_verified_candidate"]
+        assert data["candidate_summary"][backend] == {"total": 11, "fully_verified_candidate": len(passed), "not_fully_verified": 11-len(passed)}
+        assert data["unit_subtask_summary"][backend] == {"total": 109, "fully_verified_candidate": len(unit_passed), "not_fully_verified": 109-len(unit_passed)}
+        suite = next(r for r in data["results"] if r["task_id"] == "U-ALL" and r["backend"] == backend)
+        assert suite["child_modules_fully_verified"] == len(unit_passed)
+        assert suite["status"] != "fully_verified_candidate" or len(unit_passed) == 109
+        for row in passed + unit_passed:
+            assert row["fallback_count"] == 0 and row["source_manifest"] and row["evidence"]
+            manifest = read(row["source_manifest"]["path"])
+            assert manifest["raw_manifest_sha256"] == row["source_manifest"]["raw_sha256"]
+            for evidence in row["evidence"]:
+                review = read(evidence["path"])
+                assert review["raw_artifact_sha256"] == evidence["raw_sha256"]
+                assert review["candidate_source_manifest_sha256"] == manifest["raw_manifest_sha256"]
+                if row in unit_passed:
+                    matches = [r for r in review["accepted_modules"] if r["id"] == row["task_id"]]
+                    assert len(matches) == 1
+                    accepted = matches[0]
+                    assert accepted["source_sha256"] == row["source_sha256"] == children[row["task_id"]]["source"][0]["sha256"]
+                    assert accepted["collected_cases"] == row["collected_cases"] > 0
+                    assert accepted.get("world_size", 1) == row["world_size"]
+                    assert accepted["fallback_count"] == 0
+    return tasks, scope, data
+
 
 def pages():
-    tasks,scope,data=load();by_id={t["id"]:t for t in scope["tasks"]};runs={(r["task_id"],r["backend"]):r for r in data["results"]};out={}
-    for language in ("zh","en"):
-        en=language=="en";suffix=".en" if en else "";unverified="Unverified" if en else "未验证"
-        support=["# "+("Feature and hardware support" if en else "功能与芯片支持"),"",("The released-pin matrix and candidate model evidence are separate. See the linked records." if en else "当前版本锁状态与候选模型证据分别列出，具体配置和源码范围见验证页。"),"","## "+("Official tasks" if en else "官方任务"),"","| Task | CUDA | ROCm | Ascend |","| --- | --- | --- | --- |"]
-        def row(task):
-            tid=task["catalog_id"];cells=[]
-            for device in ("cuda","rocm","ascend"):
-                label=unverified
-                record=runs.get((tid,device))
-                if task["kind"]=="core_model_contract" and record and record["status"]=="fully_verified_candidate":label="Candidate complete" if en else "候选完整验证"
-                cells.append(f"[{label}](validation{suffix}.md#task-{tid})")
-            return "| "+task[language]+" | "+" | ".join(cells)+" |"
-        support.extend(row(t) for t in tasks.values() if t["kind"]!="core_model_contract")
-        support += ["","## "+("Core API model contracts — local acceptance recipes" if en else "Core API 模型契约——自建验收配方"),"",("Candidate runs: CUDA8/19, Ascend8/19. These model recipes do not replace official training-entry acceptance." if en else "候选版本已完成 CUDA8/19、Ascend8/19。以下模型配方独立于官方训练入口验收。"),"","| Task | CUDA | ROCm | Ascend |","| --- | --- | --- | --- |"]
-        support.extend(row(t) for t in tasks.values() if t["kind"]=="core_model_contract")
-        validation=["# "+("Validation records" if en else "验证记录"),"",("Pinned-framework acceptance remains unverified; hashed candidate runs are retained below. Unit-suite internals remain0/109 per backend." if en else "固定框架版本的正式验收仍未完成；已实测候选结果及源码范围保留如下。官方单测内部两端均为0/109模块完整验收。"),""]
-        for task in tasks.values():
-            tid=task["catalog_id"];selection=by_id[tid]
-            validation += [f'<a id="task-{tid}"></a>',"## "+tid+" · "+task[language],"","### "+("Selection" if en else "配置选择"),"","```json",json.dumps(selection,ensure_ascii=False,indent=2),"```","","### "+("Pinned-version results" if en else "固定版本结果"),"","| Device | Result |","| --- | --- |",f"| CUDA | {unverified} |",f"| ROCm | {unverified} |",f"| Ascend | {unverified} |",""]
-            selected=[runs[tid,b] for b in ("cuda","ascend") if runs[tid,b]["status"]=="fully_verified_candidate"]
-            if selected:
-                validation += ["### "+("Candidate execution records" if en else "候选执行记录"),"",("Measured with unmerged framework changes, before package initialization. Each record retains its actual reference backend." if en else "使用未合入框架修复完成，早于本集成包初始化；数值参考后端按每条实测记录保留。"),"","| Device | Fields | Max abs error | Fallback | Source | Evidence |","| --- | ---: | ---: | ---: | --- | --- |"]
-                for record in selected:
-                    link="../../"+record["source_manifest"]["path"]
-                    evidence="../../"+record["evidence"][0]["path"]
-                    validation.append(f'| {record["backend"]} | {record["trace_fields"]} | {record.get("max_abs","see evidence")} |0| [manifest]({link[3:]}) | [review]({evidence[3:]}) |')
-                validation += ["","```json",json.dumps(selected,ensure_ascii=False,indent=2),"```",""]
-        out[f"docs/support{suffix}.md"] = chr(10).join(support).rstrip() + chr(10)
-        out[f"docs/validation{suffix}.md"] = chr(10).join(validation).rstrip() + chr(10)
-    return out
+    _, scope, data = load()
+    return render(read("support/tasks.json"), scope, data, inspect_sources(ROOT))
+
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--update",action="store_true");a=p.parse_args()
-    for name,text in pages().items():
-        path=ROOT/name
-        if a.update:path.write_text(text,encoding="utf8")
-        else:assert path.read_text()==text,name+" is stale"
-    print("support matrix:19 tasks, candidate8/19 on CUDA and Ascend; released pin unverified")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--update", action="store_true")
+    args = parser.parse_args()
+    for name, text in pages().items():
+        path = ROOT / name
+        if args.update:
+            path.write_text(text, encoding="utf8")
+        else:
+            assert path.read_text(encoding="utf-8") == text, name + " is stale"
+    print("Official navigation entries:", len(read("support/tasks.json")), "· frozen acceptance tasks:", len(read("support/scope.json")["tasks"]))
 
-if __name__=="__main__":main()
+
+if __name__ == "__main__":
+    main()

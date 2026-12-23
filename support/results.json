@@ -3,16 +3,16 @@
   "framework_commit": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
   "upstream_commit": "a845aa7e12b3a117e24c2352b9e3e60bad2e3a17",
   "published_pin_status": "unverified",
-  "candidate_catalog_id": "megatron-core-0.12.1-single-node-v2",
+  "candidate_catalog_id": "megatron-core-0.12.1-official-only-v3",
   "candidate_summary": {
     "cuda": {
-      "total": 19,
-      "fully_verified_candidate": 8,
+      "total": 11,
+      "fully_verified_candidate": 0,
       "not_fully_verified": 11
     },
     "ascend": {
-      "total": 19,
-      "fully_verified_candidate": 8,
+      "total": 11,
+      "fully_verified_candidate": 0,
       "not_fully_verified": 11
     }
   },
@@ -23,7 +23,7 @@
       "status": "unverified",
       "evidence": [],
       "child_modules_required": 109,
-      "child_modules_fully_verified": 0
+      "child_modules_fully_verified": 17
     },
     {
       "task_id": "U-ALL",
@@ -31,7 +31,7 @@
       "status": "unverified",
       "evidence": [],
       "child_modules_required": 109,
-      "child_modules_fully_verified": 0
+      "child_modules_fully_verified": 31
     },
     {
       "task_id": "T001",
@@ -152,417 +152,6 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": []
-    },
-    {
-      "task_id": "M001",
-      "backend": "cuda",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/cuda-M001-0.json",
-          "raw_sha256": "af9783ed20437b1307fc8496787486f2c044e342c83378412acc56a47ff4680a"
-        }
-      ],
-      "jittor_job": 251894,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native CUDA",
-      "trace_fields": 44,
-      "max_abs": 1.4901161193847656e-08,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M001",
-      "backend": "ascend",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/ascend-M001-0.json",
-          "raw_sha256": "bed5c42467084652ef7c08e667e0362e664474a39b0cf919b07432eda3b13875"
-        },
-        {
-          "path": "support/evidence/ascend-M001-1.json",
-          "raw_sha256": "f69b56059901f3123f50018ab57cb8d0d9cda0dfb377cdb85260f905f912fe5f"
-        }
-      ],
-      "jittor_job": 19017,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native CPU exact math",
-      "trace_fields": 44,
-      "max_abs": 1.1920928955078125e-07,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M002",
-      "backend": "cuda",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/cuda-M002-0.json",
-          "raw_sha256": "64e14f95e8f972a8db89faf46aac7b7ed47c6349524c2f60c4397a66540ba5e9"
-        }
-      ],
-      "jittor_job": 252184,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "CUDA fetch37",
-      "reference_backend": "native CUDA",
-      "trace_fields": 44,
-      "max_abs": 2.9802322387695312e-08,
-      "fallback_count": 0,
-      "source_manifest": {
-        "path": "support/candidates/bc45ceb88068adb6f345f4c56c957bb36c14eaaa5d7eeea1a3079491f590945a.json",
-        "raw_sha256": "bc45ceb88068adb6f345f4c56c957bb36c14eaaa5d7eeea1a3079491f590945a"
-      },
-      "publication_state": "uncommitted_candidate_not_public_pin"
-    },
-    {
-      "task_id": "M002",
-      "backend": "ascend",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/ascend-M002-0.json",
-          "raw_sha256": "969c07846381ed49eaa2121c938e50db13fb6e3ee72163a65a3e7335d7d93b63"
-        },
-        {
-          "path": "support/evidence/ascend-M002-1.json",
-          "raw_sha256": "f69b56059901f3123f50018ab57cb8d0d9cda0dfb377cdb85260f905f912fe5f"
-        }
-      ],
-      "jittor_job": 19017,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native NPU explicit tanh",
-      "trace_fields": 44,
-      "max_abs": 2.9802322387695312e-08,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M003",
-      "backend": "cuda",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/cuda-M003-0.json",
-          "raw_sha256": "73dbbe0633e754d069ae813089235115aa55c6c5c8cac2e589cc03804fed7c73"
-        }
-      ],
-      "jittor_job": 251891,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native CUDA",
-      "trace_fields": 240,
-      "max_abs": 1.8440186977386475e-06,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "strict_comparison_note": "原额外严格阈值 4 字段失败保留，默认 PyTorch FP32 240 字段全部通过",
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M003",
-      "backend": "ascend",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/ascend-M003-0.json",
-          "raw_sha256": "338ae190a36ca76dc8a1cc2d20de57e6b4fea1c7eb4718c19bc21796153fdf5a"
-        }
-      ],
-      "jittor_job": 19017,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native CUDA",
-      "trace_fields": 240,
-      "max_abs": 1.541338860988617e-06,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "strict_comparison_note": "原额外严格阈值 4 字段失败保留，默认 PyTorch FP32 240 字段全部通过",
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M004",
-      "backend": "cuda",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/cuda-M004-0.json",
-          "raw_sha256": "f322ce8a6c5945acc7f25329f2b7f64f738cf9d5662925bef40183da789b93a7"
-        }
-      ],
-      "jittor_job": 251927,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 2.942979335784912e-07,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M004",
-      "backend": "ascend",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/ascend-M004-0.json",
-          "raw_sha256": "0288f245578cba2f55a2c6e269ddc5893a5bdf0640bf5e76e2a318b76ad69641"
-        }
-      ],
-      "jittor_job": 19067,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "Ascend fetch37",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 5.308538675308228e-07,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "source_manifest": {
-        "path": "support/candidates/0c4429f747364c21b2f7c08551550836efc5ee012cd8e81063392de494f867bf.json",
-        "raw_sha256": "0c4429f747364c21b2f7c08551550836efc5ee012cd8e81063392de494f867bf"
-      }
-    },
-    {
-      "task_id": "M005",
-      "backend": "cuda",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/cuda-M005-0.json",
-          "raw_sha256": "6ac8b3ab9a6defa4aedcf8dd7cd61c57c821b6aa166ad816deb9ff16795fd47f"
-        }
-      ],
-      "jittor_job": 251933,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 5.252659320831299e-07,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "evidence_selector": {
-        "mode": "full_uniform"
-      },
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M005",
-      "backend": "ascend",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/ascend-M005-0.json",
-          "raw_sha256": "bb5bf0fd4e518f4673e83611852f2fa9e82f881dd48dcb3f3d00269cf2187ef1"
-        },
-        {
-          "path": "support/evidence/ascend-M005-1.json",
-          "raw_sha256": "a9259cee71f1390d284b72c84d4c5d0a633dad2daf06e42816fa08ba1d787272"
-        }
-      ],
-      "jittor_job": 19104,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "Ascend recompute39",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 5.308538675308228e-07,
-      "fallback_count": 0,
-      "source_manifest": {
-        "path": "support/candidates/8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6.json",
-        "raw_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6"
-      },
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "extra_strict_failed_fields": 0,
-      "checkpoint_restore_max_abs": 0.0
-    },
-    {
-      "task_id": "M006",
-      "backend": "cuda",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/cuda-M006-0.json",
-          "raw_sha256": "6ac8b3ab9a6defa4aedcf8dd7cd61c57c821b6aa166ad816deb9ff16795fd47f"
-        }
-      ],
-      "jittor_job": 251933,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 4.470348358154297e-07,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "evidence_selector": {
-        "mode": "full_block"
-      },
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M006",
-      "backend": "ascend",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/ascend-M006-0.json",
-          "raw_sha256": "911cbc3a0236f5d546931b9955e26186ac942907131ef058cfdafba918b316aa"
-        },
-        {
-          "path": "support/evidence/ascend-M006-1.json",
-          "raw_sha256": "a9259cee71f1390d284b72c84d4c5d0a633dad2daf06e42816fa08ba1d787272"
-        }
-      ],
-      "jittor_job": 19104,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "Ascend recompute39",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 5.308538675308228e-07,
-      "fallback_count": 0,
-      "source_manifest": {
-        "path": "support/candidates/8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6.json",
-        "raw_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6"
-      },
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "extra_strict_failed_fields": 0,
-      "checkpoint_restore_max_abs": 0.0
-    },
-    {
-      "task_id": "M007",
-      "backend": "cuda",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/cuda-M007-0.json",
-          "raw_sha256": "6ac8b3ab9a6defa4aedcf8dd7cd61c57c821b6aa166ad816deb9ff16795fd47f"
-        }
-      ],
-      "jittor_job": 251933,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "baseline32",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 3.296881914138794e-07,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "evidence_selector": {
-        "mode": "selective"
-      },
-      "source_manifest": {
-        "path": "support/candidates/455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e.json",
-        "raw_sha256": "455e12b72b08c456b2cb6c88740b8ce69bf6e8336b4612aa7bfe5ee7b63b7d2e"
-      }
-    },
-    {
-      "task_id": "M007",
-      "backend": "ascend",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/ascend-M007-0.json",
-          "raw_sha256": "3d9b7fc853cf41af6daf45b6bd21816382c9c2eb008f1a903fdc1a2e525d3bb6"
-        },
-        {
-          "path": "support/evidence/ascend-M007-1.json",
-          "raw_sha256": "a9259cee71f1390d284b72c84d4c5d0a633dad2daf06e42816fa08ba1d787272"
-        }
-      ],
-      "jittor_job": 19104,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "Ascend recompute39",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 5.308538675308228e-07,
-      "fallback_count": 0,
-      "source_manifest": {
-        "path": "support/candidates/8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6.json",
-        "raw_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6"
-      },
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "extra_strict_failed_fields": 0,
-      "checkpoint_restore_max_abs": 0.0
-    },
-    {
-      "task_id": "M008",
-      "backend": "cuda",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/cuda-M008-0.json",
-          "raw_sha256": "6471d89f8c74539b1fc1494b148625c5a5e4c979a2fbbad35e990c1e79c8bb08"
-        }
-      ],
-      "jittor_job": 252020,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "CUDA fetch37",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 4.842877388000488e-07,
-      "fallback_count": 0,
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "source_manifest": {
-        "path": "support/candidates/bc45ceb88068adb6f345f4c56c957bb36c14eaaa5d7eeea1a3079491f590945a.json",
-        "raw_sha256": "bc45ceb88068adb6f345f4c56c957bb36c14eaaa5d7eeea1a3079491f590945a"
-      }
-    },
-    {
-      "task_id": "M008",
-      "backend": "ascend",
-      "status": "fully_verified_candidate",
-      "evidence": [
-        {
-          "path": "support/evidence/ascend-M008-0.json",
-          "raw_sha256": "d7756a38265a1c074e88f36cdaabde1b1570b2568da6fd69876faa9652c5a071"
-        },
-        {
-          "path": "support/evidence/ascend-M008-1.json",
-          "raw_sha256": "a9259cee71f1390d284b72c84d4c5d0a633dad2daf06e42816fa08ba1d787272"
-        }
-      ],
-      "jittor_job": 19104,
-      "framework_base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-      "source_scope": "Ascend recompute39",
-      "reference_backend": "native CUDA",
-      "trace_fields": 480,
-      "max_abs": 5.308538675308228e-07,
-      "fallback_count": 0,
-      "source_manifest": {
-        "path": "support/candidates/8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6.json",
-        "raw_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6"
-      },
-      "publication_state": "uncommitted_candidate_not_public_pin",
-      "extra_strict_failed_fields": 0,
-      "checkpoint_restore_max_abs": 0.0
     }
   ],
   "unit_subtask_results": [
@@ -583,44 +172,122 @@
     {
       "task_id": "U002",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "58e2bb9b9183b11cb648448f316aa10d6efcb45b45b2a06806bd491214a2aca0",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U002",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "58e2bb9b9183b11cb648448f316aa10d6efcb45b45b2a06806bd491214a2aca0",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U003",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "c3b0655d6d5c814ff57f3f0f60e15fcd0e509b62edda3b3516606399590fa223",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U003",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "c3b0655d6d5c814ff57f3f0f60e15fcd0e509b62edda3b3516606399590fa223",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U004",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "4d49b5d20e83d61ada3246af86af0d408a34c3334fb85812763b717ac4096a58",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U004",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "4d49b5d20e83d61ada3246af86af0d408a34c3334fb85812763b717ac4096a58",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U005",
@@ -919,9 +586,22 @@
     {
       "task_id": "U026",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "fallback_count": 0,
+      "world_size": 8,
+      "collected_cases": 1,
+      "source_sha256": "ef95f0b6d2ee988b83b3a257ae196d1fc9102fb8736373f4867b936e47232588",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U026",
@@ -1031,16 +711,42 @@
     {
       "task_id": "U034",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 4,
+      "source_sha256": "7b98dacb6dbda465d8e70f2ed734ba22050d9c15275cdf79fc2544ca2290c8c0",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U034",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 4,
+      "source_sha256": "7b98dacb6dbda465d8e70f2ed734ba22050d9c15275cdf79fc2544ca2290c8c0",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U035",
@@ -1059,23 +765,62 @@
     {
       "task_id": "U036",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 2,
+      "source_sha256": "20cd01bfffa16a88b8a86fe954bc657629c4a3304b532b9450f9fcfe1962ef4e",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U036",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 2,
+      "source_sha256": "20cd01bfffa16a88b8a86fe954bc657629c4a3304b532b9450f9fcfe1962ef4e",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U037",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 3,
+      "source_sha256": "4c483d730e2778decd557f164a88c3cb186cdb54e686c2ded0afd6173ebecc2b",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U037",
@@ -1101,9 +846,22 @@
     {
       "task_id": "U039",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged complete official module, world1; genuine pytest-asyncio plugin; optional-TE availability guard; no skips or failures",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 6,
+      "source_sha256": "7f55b83ebf7fb52dffd9a24f5f754969aba45149de78a1b8590eecec1e65ca28",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U039",
@@ -1143,37 +901,102 @@
     {
       "task_id": "U042",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "c577df6318433386e61256bcbb62b2567128a4ee0f1c40890288f530ff6a8e4c",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U042",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "c577df6318433386e61256bcbb62b2567128a4ee0f1c40890288f530ff6a8e4c",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U043",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "c8b729efeb39496e089113299f1f32626301d549ce1f0614c56c31f20d2e1297",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U043",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "c8b729efeb39496e089113299f1f32626301d549ce1f0614c56c31f20d2e1297",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U044",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "1780a237a1a07a20c90212e7657d7081ec3485bdad23b6daee80cac1431d5b06",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U044",
@@ -1185,30 +1008,82 @@
     {
       "task_id": "U045",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "2af6a256cd69adc9126c73a5496dab53caed9569d83c7e87698f7abf83439612",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U045",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "2af6a256cd69adc9126c73a5496dab53caed9569d83c7e87698f7abf83439612",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U046",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "eeec4223356a1ef4a6b6a3f7fedbfaf848f2c4590c131948a1f73dd689e2198a",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U046",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "eeec4223356a1ef4a6b6a3f7fedbfaf848f2c4590c131948a1f73dd689e2198a",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U047",
@@ -1255,9 +1130,22 @@
     {
       "task_id": "U050",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 4,
+      "source_sha256": "d849e4258caafdf83a33c325f2c0fdf7d78cb8b1e36663685ab6e8dc4f96845e",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U050",
@@ -1395,16 +1283,42 @@
     {
       "task_id": "U060",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "a1d2d155452cd66247c4008b5646765ad05b202e250b3d0165f99d03140def09",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U060",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "a1d2d155452cd66247c4008b5646765ad05b202e250b3d0165f99d03140def09",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U061",
@@ -1507,9 +1421,22 @@
     {
       "task_id": "U068",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "fallback_count": 0,
+      "world_size": 8,
+      "collected_cases": 1,
+      "source_sha256": "727864d79e94312cd54263920fa5d14b307db834134e883c1c2c7f753bf4675f",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U068",
@@ -1535,9 +1462,22 @@
     {
       "task_id": "U070",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "fallback_count": 0,
+      "world_size": 8,
+      "collected_cases": 2,
+      "source_sha256": "b383df153b0bc803162a8c75f07ccc5407d065f03b6775c95303a575a712ccad",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U070",
@@ -1549,9 +1489,22 @@
     {
       "task_id": "U071",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "fallback_count": 0,
+      "world_size": 8,
+      "collected_cases": 7,
+      "source_sha256": "7dde4c89b37ba8e455b71dd61612d11ad914d52a8db953ed2a2a1f98ae686d09",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U071",
@@ -1577,9 +1530,22 @@
     {
       "task_id": "U073",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "fallback_count": 0,
+      "world_size": 8,
+      "collected_cases": 4,
+      "source_sha256": "8bab0159004c1c5150eed97fccf6fa6b2e3a0ba326f6b36dfd90e2e3cda782b9",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U073",
@@ -1591,16 +1557,42 @@
     {
       "task_id": "U074",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "9dc8d0236a6606ea894521188b58f7e91554aaadfd2e5625d00b7dfeb002678c",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U074",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "9dc8d0236a6606ea894521188b58f7e91554aaadfd2e5625d00b7dfeb002678c",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U075",
@@ -1619,16 +1611,42 @@
     {
       "task_id": "U076",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "88663e06b7ca76fffa79c10e9eb438db43e2a3d7d56f7b23d1b0ab9954a71ff6",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U076",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 1,
+      "source_sha256": "88663e06b7ca76fffa79c10e9eb438db43e2a3d7d56f7b23d1b0ab9954a71ff6",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U077",
@@ -1675,16 +1693,42 @@
     {
       "task_id": "U080",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 14,
+      "source_sha256": "febdea1b4887f6cc2dc1df95632f215d039518a6e762bdf81ebae859930025e5",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U080",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 14,
+      "source_sha256": "febdea1b4887f6cc2dc1df95632f215d039518a6e762bdf81ebae859930025e5",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U081",
@@ -1717,16 +1761,42 @@
     {
       "task_id": "U083",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 9,
+      "source_sha256": "04ebae40cde0b4407e1ddac4dcc5447ddb605ee4f78ec695aaa43e4bd8b09364",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U083",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 9,
+      "source_sha256": "04ebae40cde0b4407e1ddac4dcc5447ddb605ee4f78ec695aaa43e4bd8b09364",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U084",
@@ -1745,16 +1815,42 @@
     {
       "task_id": "U085",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 3,
+      "source_sha256": "323d09912118bebd25a7e689e85cd213d95e31c159b1c987ae0b5ec6fb1dec3e",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U085",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 3,
+      "source_sha256": "323d09912118bebd25a7e689e85cd213d95e31c159b1c987ae0b5ec6fb1dec3e",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U086",
@@ -1773,16 +1869,42 @@
     {
       "task_id": "U087",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 2,
+      "source_sha256": "4dcdaabc36fb223310cb9d86363679bbd59552357ba4649a1eb3969682617f58",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U087",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 2,
+      "source_sha256": "4dcdaabc36fb223310cb9d86363679bbd59552357ba4649a1eb3969682617f58",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U088",
@@ -1815,9 +1937,22 @@
     {
       "task_id": "U090",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged full official module, all eight ranks, optional-TE availability guard; no skip/failure; candidate framework only",
+      "fallback_count": 0,
+      "world_size": 8,
+      "collected_cases": 15,
+      "source_sha256": "cd5b76d473f701a3fa11aa666818acdae1637c22fe1b7e72bf363be5aa81c8f3",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U090",
@@ -1899,9 +2034,22 @@
     {
       "task_id": "U096",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 2,
+      "source_sha256": "f96f84507ec585387e5ffeed05a1d9d31064e5524c5909c3103968e44943a9d0",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U096",
@@ -1955,9 +2103,22 @@
     {
       "task_id": "U100",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 2,
+      "source_sha256": "58936d34124cd9523fc7a8cc1bee9c83e3b9951d1e47bfe85bbbbd58ab4bccc7",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U100",
@@ -1969,16 +2130,42 @@
     {
       "task_id": "U101",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 3,
+      "source_sha256": "74129b0f82432d302037b616e2c5cdf7be98f976dee56cbba882594ea3dc3c2e",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U101",
       "backend": "ascend",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-ascend-modules-20261210.json",
+          "raw_sha256": "a936dfcebf936f9e03187f4a1e5ea2c71eb2ac954e7a53e4762315e80562a3c2"
+        }
+      ],
+      "evidence_note": "unchanged complete official module under genuine Ascend runtime; original CPU-only assertions remain CPU-only; no skips/failures; native CUDA official-file reference, not native NPU acceptance",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 3,
+      "source_sha256": "74129b0f82432d302037b616e2c5cdf7be98f976dee56cbba882594ea3dc3c2e",
+      "source_manifest": {
+        "path": "support/candidates/official-ascend-source-20261210.json",
+        "raw_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
+      }
     },
     {
       "task_id": "U102",
@@ -2011,9 +2198,22 @@
     {
       "task_id": "U104",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 2,
+      "source_sha256": "44e70b4527a556bf8fc9dba4ef5c5e07de09b595b884287a46cc0aab06307f4d",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U104",
@@ -2039,9 +2239,22 @@
     {
       "task_id": "U106",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-cuda-modules-20261210.json",
+          "raw_sha256": "570a41daaa885194509a2947a801f117c3ca341bec5927b195416f161d8554c1"
+        }
+      ],
+      "evidence_note": "unchanged original complete module, world1; original optional-TE availability guard; no skip/failure; host-only cases remain host-only",
+      "fallback_count": 0,
+      "world_size": 1,
+      "collected_cases": 5,
+      "source_sha256": "1b1f069d470ce14d54ea5e4e5de8c18bf3440bc1db3dd8befdd723860225583c",
+      "source_manifest": {
+        "path": "support/candidates/official-cuda-source-20261210.json",
+        "raw_sha256": "05fb178693d672d706827fdb8369ac95bf5ed892ceb2e31d1f8d42a899ab9e16"
+      }
     },
     {
       "task_id": "U106",
@@ -2096,19 +2309,20 @@
   "unit_subtask_summary": {
     "cuda": {
       "total": 109,
-      "fully_verified_candidate": 0,
-      "not_fully_verified": 109
+      "fully_verified_candidate": 31,
+      "not_fully_verified": 78
     },
     "ascend": {
       "total": 109,
-      "fully_verified_candidate": 0,
-      "not_fully_verified": 109
+      "fully_verified_candidate": 17,
+      "not_fully_verified": 92
     }
   },
   "notes": {
-    "candidate_only": "Runs used explicitly hashed uncommitted framework candidates. No released-pin device acceptance is inferred.",
-    "adapter_scope": "Historical model runs used the direct Jittor frontend before this integration package was initialized.",
-    "reference": "Preserve each reference_backend, including CPU/native CUDA references for Ascend. These are not all same-accelerator comparisons.",
-    "M003": "Native float32 default tolerance passed. Older additional atol=rtol=1e-6 failures are preserved in the evidence summaries."
+    "candidate_only": "Hashed unmerged framework candidates; released pinned framework remains unverified. Official unit modules are child progress, not completed suite or training entries.",
+    "counting": "Only 11 official parent tasks. Custom model recipes removed by user request; their old server evidence is archived separately.",
+    "reference": "Same full official files and test IDs in native PyTorch and Jittor; world1 or world8 scope retained per module. Host-only assertions remain host-only.",
+    "library_adaptation": "Optional Transformer Engine availability predicate reports genuinely absent TE as unavailable; no replacement TE implementation.",
+    "startup_only": "CLI --help runs are diagnostics and do not complete training acceptance."
   }
 }

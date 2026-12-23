@@ -1,7 +1,7 @@
 {
-  "raw_manifest_sha256": "8d81ee0b2ec07f972138741ee3e2e796068757762fb8a9e13fb97ecc0e6c97a6",
   "base": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
-  "file_count": 39,
+  "workspace": "${ASCEND_STATE}/fix-source-c10d-alias-ascend-b5e88da-20261209",
+  "file_count": 47,
   "files": {
     "backends/acl/kernels/ops/getitem_op.py": "5231eebc7ba976f9221afa34a84254c8399b302ab09dfe3dcc3277204285cc66",
     "backends/acl/kernels/ops/setitem_op.py": "12d32ec6d88627770c52ad652cb73ef3c692e55f27d42a2e2faec31717ba79d8",
@@ -26,7 +26,7 @@
     "compat/torch/distributed_coalescing.py": "23773f15337d5d70f5ec412b0d7a2998d72a272d169b9e1582172894a0e1e107",
     "compat/torch/installers/cuda/api.py": "5f6c67f7dcbbb01b677b4fc94f4e24c43c9df3393adece5034a8341a29ec1980",
     "compat/torch/installers/cuda/bindings.py": "6a00252dcf10b4f5da9dee3e2cabff2772e8ab501e8e690d753a827d502ae465",
-    "compat/torch/installers/distributed.py": "712ab1590a266a8f257f8e0d77a65bfef3899c287c5b82f04f754000bbf62547",
+    "compat/torch/installers/distributed.py": "97e04637c8bbf35782eafa74fe2d6803b93f260df4a0c2a70aaf653f8de15840",
     "compat/torch/installers/nn/module_methods.py": "50775fdce588f226d3edb82a1bd1dc5cfc50110f913915acdc7b2efeab462ee8",
     "compat/torch/installers/numerical/elementwise.py": "b69631435db2d6889d5484782595667aff7f1779e6ca852263ce949199bfbc0f",
     "compat/torch/installers/tensor/autograd_api.py": "a975b1e8d3aa6bfaeb4a52a29caffb901874f6a1f686e7f4b882afde17d26f7e",
@@ -41,7 +41,67 @@
     "src/core/grad.h": "aa5aed87293d75aff030105cf8f92ef384f735155a3ebf7d65b2bbd5a2443e9c",
     "src/ops/composite/fetch_op.cc": "c85b180c1bfedeeb4ff87bd1033753193fdb47fc2d96c81bce3b119f46f25439",
     "src/ops/composite/tape_op.cc": "501478c45a867eac481b64d8a904e54bc3ea34727be56acbfc05a808e6e47d5b",
-    "tests/runtime/test_fetch_device_affinity.py": "d6abe4fbb2afbbdd920a7ebcd47864a472cc71a30a7fa7b6faf4e8312ec8033b"
+    "tests/runtime/test_fetch_device_affinity.py": "d6abe4fbb2afbbdd920a7ebcd47864a472cc71a30a7fa7b6faf4e8312ec8033b",
+    "compat/torch/checkpoint_metadata.py": "b9d8b9ccfd3b522a436d0870a0ce516ae08b212965a7314fccc72a893e22169c",
+    "compat/tests/torch/test_checkpoint_metadata_records.py": "94e4dcd0b03840e163bfa56a00b4f9d56a21c097c875fdb1ae75302bb302360c",
+    "compat/torch/serialization/__init__.py": "315987495584849ca3c235f47b28306252c22d05ac0342fb47435b1ef5ef96a1",
+    "compat/torch/serialization/metadata.py": "345994b36105c59f7b45a1549f8b80967645a01243ba8777b5c0c6f546ad6e2a",
+    "compat/torch/serialization/security.py": "c92665a8306e34ed273418c0be91aca5533bf11f5f879582bf55878fe6304beb",
+    "compat/torch/serialization/portable.py": "c13394ed78a28b6cb70eb9ae5e8473359ef4c6f1e8832f58c9ce2f002305baf9",
+    "compat/torch/installers/tensor/__init__.py": "3aea78d03a8d9d5e2e8ce0e11da2d0f9b492b03f108354b87a85aa5b034b2cb9",
+    "compat/tests/torch/test_layout_pickle_identity.py": "bcff62fed946368641994d21c52d8f991ed447006a8088357936241627f18584"
   },
-  "publication": "uncommitted candidate; not the released framework pin"
+  "patch_files": [
+    {
+      "path": "compat/torch/checkpoint_metadata.py",
+      "before_sha256": null,
+      "sha256": "b9d8b9ccfd3b522a436d0870a0ce516ae08b212965a7314fccc72a893e22169c"
+    },
+    {
+      "path": "compat/torch/installers/distributed.py",
+      "before_sha256": "712ab1590a266a8f257f8e0d77a65bfef3899c287c5b82f04f754000bbf62547",
+      "sha256": "2f5e38778a99a7be82f5dd86186efa912cd1afe8565d87881e3c4d2718b4be8f"
+    },
+    {
+      "path": "compat/tests/torch/test_checkpoint_metadata_records.py",
+      "before_sha256": null,
+      "sha256": "94e4dcd0b03840e163bfa56a00b4f9d56a21c097c875fdb1ae75302bb302360c"
+    },
+    {
+      "path": "compat/torch/serialization/__init__.py",
+      "before_sha256": "8ff47b6882235f27a2f354b78d0f728ad240d9b1c55ccca62c6909383f010adc",
+      "sha256": "315987495584849ca3c235f47b28306252c22d05ac0342fb47435b1ef5ef96a1"
+    },
+    {
+      "path": "compat/torch/serialization/metadata.py",
+      "before_sha256": null,
+      "sha256": "345994b36105c59f7b45a1549f8b80967645a01243ba8777b5c0c6f546ad6e2a"
+    },
+    {
+      "path": "compat/torch/serialization/security.py",
+      "before_sha256": "4c4bc8581fda16c30c4e9f8ab146bb21a2862e50c873b36bb05fa9ab17c0096f",
+      "sha256": "c92665a8306e34ed273418c0be91aca5533bf11f5f879582bf55878fe6304beb"
+    },
+    {
+      "path": "compat/torch/serialization/portable.py",
+      "before_sha256": "ce3bd77d7a3cbb9095d8a0b0a307c094e63cc448bfca97a0ac91215fbc5280ef",
+      "sha256": "c13394ed78a28b6cb70eb9ae5e8473359ef4c6f1e8832f58c9ce2f002305baf9"
+    },
+    {
+      "path": "compat/torch/installers/tensor/__init__.py",
+      "before_sha256": "fe9b4ea5c2f354a3af54c966462f54cbca1f4ece7bfa9fcc60823525b0ea0e2f",
+      "sha256": "3aea78d03a8d9d5e2e8ce0e11da2d0f9b492b03f108354b87a85aa5b034b2cb9"
+    },
+    {
+      "path": "compat/tests/torch/test_layout_pickle_identity.py",
+      "before_sha256": null,
+      "sha256": "bcff62fed946368641994d21c52d8f991ed447006a8088357936241627f18584"
+    }
+  ],
+  "version": 3,
+  "uncommitted": true,
+  "parent_manifest": "${ASCEND_STATE}/fix-validation/current-recompute39-hashes.json",
+  "parent_manifest_sha256": "23efeefbfb688073ea8328eb27ba1a9bfded1e7fbb9b439d3f592a731fc603f0",
+  "scope": "Canonical metadata owners and registry, native metadata reading, layout restoration, default restricted loading and preserved Size; no native-compatible writer/sharded planner claim",
+  "raw_manifest_sha256": "478c18ac7f81492f6a50818f79f1d8378d26a5c658e90f9283c565bf80c5ae5e"
 }

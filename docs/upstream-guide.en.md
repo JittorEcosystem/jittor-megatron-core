@@ -1,11 +1,20 @@
-# Pinned official sources
+# Upstream guide
 
-Candidate CUDA8/19 and Ascend8/19 are retained with full source hashes. General framework fixes are uncommitted; the released framework pin has not earned these states.
+[中文](upstream-guide.md) · [English](upstream-guide.en.md) · [Documentation](index.en.md)
 
-[NVIDIA Megatron-LM a845aa7e12b3a117e24c2352b9e3e60bad2e3a17](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17)
+Use a complete checkout of [NVIDIA Megatron-LM](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17) at `a845aa7e12b3a117e24c2352b9e3e60bad2e3a17`. Set `MEGATRON_ROOT` to that directory and check its files from this repository.
 
-Keep the complete external checkout at this commit. Vendored snapshots are audit copies, not a replacement installed library.
+```bash
+python tools/upstream_inventory.py --source-root "$MEGATRON_ROOT"
+```
 
-[Support](support.en.md) · [Validation](validation.en.md)
+The vendored files in `upstream/` are audit snapshots. Select a task on the [support page](support.en.md) and prepare the model, tokenizer, data and parallel settings required by the NVIDIA script.
 
-The Core model recipes also use `compat/tests/torch/_ecosystem_runner.py` from the full pinned Jittor checkout. `--framework-root` must therefore point to a full source tree. Install this integration wheel before invoking `tools/run_upstream_tests.py`, and keep its output directory outside the checkout.
+Common entry points
+
+- [Unit tests](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests)
+- [GPT pretraining](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py)
+- [Basic training loop](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/run_simple_mcore_train_loop.py)
+- [Functional configurations](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/functional_tests/test_cases)
+
+[Source index](sources.en.md) · [Testing](testing.en.md)

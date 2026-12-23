@@ -1,52 +1,48 @@
 # Jittor Megatron Core
 
-[English](README.en.md) · [文档](docs/index.md)
+[中文](README.md) · [English](README.en.md) · [使用文档](docs/index.md)
 
-通过Jittor和jittor-compat接入固定版本Megatron Core，沿用官方API及训练入口。
+通过 Jittor 和 jittor-compat 使用 [NVIDIA Megatron-LM](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17) 的 Megatron Core API 和官方训练脚本。
 
 ## 版本与状态
 
-| Component | Version |
-| --- | --- |
-| Megatron Core |0.12.1 (`a845aa7e12b3a117e24c2352b9e3e60bad2e3a17`)|
-| Jittor / jittor-compat |2.0.2 (`b5e88da1d1f664c714e2feb7924cae15ad402ddb`)|
-| Integration |2.0.0.dev1|
+| 组件 | 配套版本 |
+|---|---|
+| Megatron Core | 0.12.1 ([a845aa7e](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17)) |
+| Jittor / jittor-compat | 2.0.2 ([b5e88da1](https://github.com/Jittor/jittor/tree/b5e88da1d1f664c714e2feb7924cae15ad402ddb)) |
+| jittor-megatron-core | 2.0.0.dev1 |
 
-候选版本CUDA8/19、Ascend8/19的完整验收记录已保留。通用框架修复尚未提交合入，固定框架版本没有自动继承这些状态。
-
-固定清单每端19项：1个官方单测套件、10个官方训练入口、8个独立Core模型契约。两端候选模型契约均为8/8；官方训练入口及完整单测套件仍待完成。
-
-[支持状态](docs/support.md) · [验证记录](docs/validation.md)
+固定版本的设备验收尚未完成。[支持页](docs/support.md)列出官方入口，[来源索引](docs/sources.md)可查单测文件、功能测试配置和示例。候选源码的结果见[逐文件记录](docs/validation.md#official-unit-modules)。
 
 ## 开始使用
 
-1. [安装与启用](docs/quickstart.md)
-2. [固定官方入口](docs/upstream-guide.md)
-3. [测速范围](docs/benchmarks.md)
+1. 按[安装与启用](docs/quickstart.md)安装依赖并检查模型配置。
+2. 按[官方入口指南](docs/upstream-guide.md)准备固定版本的源码和数据。
+3. 核对输出后，按[测速指南](docs/benchmarks.md)记录稳态性能。
 
 ## 文档
 
-| Task | Guide |
-| --- | --- |
-| Installation | [quickstart](docs/quickstart.md) |
-| Feature/hardware support | [support](docs/support.md) |
-| Tests | [testing](docs/testing.md) |
-| Evidence | [validation](docs/validation.md) |
-| Benchmarks | [benchmarks](docs/benchmarks.md) |
-| Development | [development](docs/development.md) |
+| 我要做什么 | 入口 |
+|---|---|
+| 安装并运行第一个示例 | [安装与启用](docs/quickstart.md) |
+| 查看各芯片支持情况 | [功能与芯片支持](docs/support.md) |
+| 了解验收标准与测试命令 | [测试与验收](docs/testing.md) |
+| 查看逐任务记录和候选证据 | [验证记录](docs/validation.md) |
+| 测量运行时间和吞吐量 | [测速指南](docs/benchmarks.md) |
+| 补充任务或修复适配 | [开发与维护](docs/development.md) |
 
 ## 仓库结构
 
 ```text
-jittor_megatron_core/  optional guard/entry point
-upstream/              original audit snapshots
-tests/                 host contracts
-examples/              minimal integration examples
-support/               tasks and reviewed evidence
-tools/                 checks and execution recipes
-docs/                  paired usage/validation pages
+jittor_megatron_core/   入口注册和版本检查
+upstream/               固定版本官方文件快照
+tests/                  集成包测试
+examples/               本仓配置检查示例
+support/                任务、来源和验证证据
+tools/                  核对、运行和生成文档的工具
+docs/                   中英文使用文档
 ```
 
-通用框架修复归Jittor主仓，本仓维护集成及证据。
+本仓维护 Megatron Core 集成与验证。通用计算和 Torch 公共接口修复提交到 [Jittor 主仓](https://github.com/Jittor/jittor)。
 
-[License](LICENSE.txt) · [NVIDIA Megatron-LM](https://github.com/NVIDIA/Megatron-LM)
+[许可证](LICENSE.txt) · [NVIDIA Megatron-LM](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17)

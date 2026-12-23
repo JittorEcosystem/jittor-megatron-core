@@ -1,34 +1,78 @@
 # 功能与芯片支持
 
-当前版本锁状态与候选模型证据分别列出，具体配置和源码范围见验证页。
+[中文](support.md) · [English](support.en.md)
 
-## 官方任务
+[验收标准](testing.md) · [验证记录](validation.md) · [官方来源](sources.md)
 
-| Task | CUDA | ROCm | Ascend |
-| --- | --- | --- | --- |
-| 官方单测套件 | [未验证](validation.md#task-U-ALL) | [未验证](validation.md#task-U-ALL) | [未验证](validation.md#task-U-ALL) |
-| BERT 官方预训练入口 | [未验证](validation.md#task-T001) | [未验证](validation.md#task-T001) | [未验证](validation.md#task-T001) |
-| GPT 官方预训练入口 | [未验证](validation.md#task-T002) | [未验证](validation.md#task-T002) | [未验证](validation.md#task-T002) |
-| ICT 检索双编码器官方训练入口 | [未验证](validation.md#task-T003) | [未验证](validation.md#task-T003) | [未验证](validation.md#task-T003) |
-| Mamba 官方预训练入口 | [未验证](validation.md#task-T004) | [未验证](validation.md#task-T004) | [未验证](validation.md#task-T004) |
-| RETRO 检索增强官方训练入口 | [未验证](validation.md#task-T005) | [未验证](validation.md#task-T005) | [未验证](validation.md#task-T005) |
-| T5 官方预训练入口 | [未验证](validation.md#task-T006) | [未验证](validation.md#task-T006) | [未验证](validation.md#task-T006) |
-| 视觉分类官方训练入口 | [未验证](validation.md#task-T007) | [未验证](validation.md#task-T007) | [未验证](validation.md#task-T007) |
-| DINO 官方训练入口 | [未验证](validation.md#task-T008) | [未验证](validation.md#task-T008) | [未验证](validation.md#task-T008) |
-| 视觉修复官方训练入口 | [未验证](validation.md#task-T009) | [未验证](validation.md#task-T009) | [未验证](validation.md#task-T009) |
-| 视觉语言官方预训练入口 | [未验证](validation.md#task-T010) | [未验证](validation.md#task-T010) | [未验证](validation.md#task-T010) |
+[Megatron Core 0.12.1](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17)。点击任务名查看 NVIDIA 原始代码，点击芯片状态查看验证范围。
 
-## Core API 模型契约——自建验收配方
+表中状态对应仓库锁定的框架版本。候选源码的单测记录单独列出。
 
-候选版本已完成 CUDA8/19、Ascend8/19。以下模型配方独立于官方训练入口验收。
+[109 个单测文件](sources.md)共定义 402 个测试函数和方法，含 8 个空占位。另有 [193 份功能测试配置](sources.md#functional-configs)，其中 144 份在公开测试计划中直接列名。
 
-| Task | CUDA | ROCm | Ascend |
-| --- | --- | --- | --- |
-| MLP 精确 GELU：单卡 FP32 训练与恢复 | [候选完整验证](validation.md#task-M001) | [未验证](validation.md#task-M001) | [候选完整验证](validation.md#task-M001) |
-| MLP tanh GELU：单卡 FP32 训练与恢复 | [候选完整验证](validation.md#task-M002) | [未验证](validation.md#task-M002) | [候选完整验证](validation.md#task-M002) |
-| GPT LayerNorm：单卡 FP32 训练与恢复 | [候选完整验证](validation.md#task-M003) | [未验证](validation.md#task-M003) | [候选完整验证](validation.md#task-M003) |
-| GPT LayerNorm：双卡 TP=2 训练与恢复 | [候选完整验证](validation.md#task-M004) | [未验证](validation.md#task-M004) | [候选完整验证](validation.md#task-M004) |
-| GPT 双卡：full/uniform 激活重计算 | [候选完整验证](validation.md#task-M005) | [未验证](validation.md#task-M005) | [候选完整验证](validation.md#task-M005) |
-| GPT 双卡：full/block 激活重计算 | [候选完整验证](validation.md#task-M006) | [未验证](validation.md#task-M006) | [候选完整验证](validation.md#task-M006) |
-| GPT 双卡：selective/core_attn 重计算 | [候选完整验证](validation.md#task-M007) | [未验证](validation.md#task-M007) | [候选完整验证](validation.md#task-M007) |
-| GPT 双卡：保存激活分片并重计算 | [候选完整验证](validation.md#task-M008) | [未验证](validation.md#task-M008) | [候选完整验证](validation.md#task-M008) |
+[查看参数展开后的用例数及计算方法](sources.md#expanded-items)
+
+## 单测与官方预训练入口
+
+原验收清单共 11 项，单测按一个套件统计，另有 10 个预训练入口。
+
+| 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|
+| [单测](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests) | [未验证](validation.md#task-U-ALL) | [未验证](validation.md#task-U-ALL) | [未验证](validation.md#task-U-ALL) |
+| [GPT 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py) | [未验证](validation.md#task-T002) | [未验证](validation.md#task-T002) | [未验证](validation.md#task-T002) |
+| [BERT 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_bert.py) | [未验证](validation.md#task-T001) | [未验证](validation.md#task-T001) | [未验证](validation.md#task-T001) |
+| [T5 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_t5.py) | [未验证](validation.md#task-T006) | [未验证](validation.md#task-T006) | [未验证](validation.md#task-T006) |
+| [Mamba 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_mamba.py) | [未验证](validation.md#task-T004) | [未验证](validation.md#task-T004) | [未验证](validation.md#task-T004) |
+| [RETRO 检索增强预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_retro.py) | [未验证](validation.md#task-T005) | [未验证](validation.md#task-T005) | [未验证](validation.md#task-T005) |
+| [ICT 检索双编码器训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_ict.py) | [未验证](validation.md#task-T003) | [未验证](validation.md#task-T003) | [未验证](validation.md#task-T003) |
+| [视觉语言模型预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vlm.py) | [未验证](validation.md#task-T010) | [未验证](validation.md#task-T010) | [未验证](validation.md#task-T010) |
+| [图像分类预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_classify.py) | [未验证](validation.md#task-T007) | [未验证](validation.md#task-T007) | [未验证](validation.md#task-T007) |
+| [DINO 自监督训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_dino.py) | [未验证](validation.md#task-T008) | [未验证](validation.md#task-T008) | [未验证](validation.md#task-T008) |
+| [图像修复预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_inpaint.py) | [未验证](validation.md#task-T009) | [未验证](validation.md#task-T009) | [未验证](validation.md#task-T009) |
+
+本分支已收录的[候选源码单测记录](validation.md#official-unit-modules)覆盖 CUDA 31/109 · Ascend 17/109。按完整文件计数。
+
+## 训练、推理与部署示例
+
+以下两表按用途归为 33 组。相同任务的模型和启动配置合并展示，这些分组单独跟踪，不改变原验收范围。
+
+| 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|
+| [Megatron Core 基础训练循环](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/run_simple_mcore_train_loop.py) | [未验证](validation.md#task-E01) | [未验证](validation.md#task-E01) | [未验证](validation.md#task-E01) |
+| [GPT 静态批处理推理](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/gpt/gpt_static_inference.py) | [未验证](validation.md#task-E02) | [未验证](validation.md#task-E02) | [未验证](validation.md#task-E02) |
+| [GPT 动态批处理推理](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/gpt/gpt_dynamic_inference.py) | [未验证](validation.md#task-E03) | [未验证](validation.md#task-E03) | [未验证](validation.md#task-E03) |
+| [文本生成服务](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/run_text_generation_server_345M.sh) | [未验证](validation.md#task-E04) | [未验证](validation.md#task-E04) | [未验证](validation.md#task-E04) |
+| [Llama 与 Mistral 文本生成](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/llama_mistral/run_text_generation_llama3.sh) | [未验证](validation.md#task-E05) | [未验证](validation.md#task-E05) | [未验证](validation.md#task-E05) |
+| [T5 批量推理](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/t5/simple_t5_batch_inference.py) | [未验证](validation.md#task-E06) | [未验证](validation.md#task-E06) | [未验证](validation.md#task-E06) |
+| [RETRO 数据预处理](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/retro/preprocess_data.sh) | [未验证](validation.md#task-E07) | [未验证](validation.md#task-E07) | [未验证](validation.md#task-E07) |
+| [多模态数据转换](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/convert_llava_pretrain_to_wds.py) | [未验证](validation.md#task-E08) | [未验证](validation.md#task-E08) | [未验证](validation.md#task-E08) |
+| [多模态检查点合并](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/combine_state_dicts.py) | [未验证](validation.md#task-E09) | [未验证](validation.md#task-E09) | [未验证](validation.md#task-E09) |
+| [视觉编码器转换与校验](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/model_converter/clip_converter.py) | [未验证](validation.md#task-E10) | [未验证](validation.md#task-E10) | [未验证](validation.md#task-E10) |
+| [多模态流水线检查点转换](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/nvlm/pp_checkpoint_converter.py) | [未验证](validation.md#task-E21) | [未验证](validation.md#task-E21) | [未验证](validation.md#task-E21) |
+| [多模态预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/train.py) | [未验证](validation.md#task-E11) | [未验证](validation.md#task-E11) | [未验证](validation.md#task-E11) |
+| [多模态监督微调](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/sft_mistral_clip.sh) | [未验证](validation.md#task-E12) | [未验证](validation.md#task-E12) | [未验证](validation.md#task-E12) |
+| [图像与视频文本生成](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/run_text_generation.py) | [未验证](validation.md#task-E13) | [未验证](validation.md#task-E13) | [未验证](validation.md#task-E13) |
+| [图像理解评测](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/evaluation/evaluate_vqav2.py) | [未验证](validation.md#task-E14) | [未验证](validation.md#task-E14) | [未验证](validation.md#task-E14) |
+| [视频理解评测](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/evaluation/evaluate_video_mvbench.py) | [未验证](validation.md#task-E15) | [未验证](validation.md#task-E15) | [未验证](validation.md#task-E15) |
+| [GPT 知识蒸馏](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/export/knowledge_distillation/pretrain_gpt_modelopt.py) | [未验证](validation.md#task-E16) | [未验证](validation.md#task-E16) | [未验证](validation.md#task-E16) |
+| [ModelOpt 模型转换](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/post_training/modelopt/convert_model.py) | [未验证](validation.md#task-E17) | [未验证](validation.md#task-E17) | [未验证](validation.md#task-E17) |
+| [ModelOpt 量化](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/post_training/modelopt/quantize.py) | [未验证](validation.md#task-E18) | [未验证](validation.md#task-E18) | [未验证](validation.md#task-E18) |
+| [ModelOpt 模型导出](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/post_training/modelopt/export.py) | [未验证](validation.md#task-E19) | [未验证](validation.md#task-E19) | [未验证](validation.md#task-E19) |
+| [TensorRT-LLM 模型导出](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/export/trtllm_export/distributed_export/gpt_distributed_gpu_export.py) | [未验证](validation.md#task-E20) | [未验证](validation.md#task-E20) | [未验证](validation.md#task-E20) |
+
+## 下游应用与论文实验
+
+| 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|
+| [零样本语言模型评测](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/zeroshot_gpt/evaluate.py) | [未验证](validation.md#task-D01) | [未验证](validation.md#task-D01) | [未验证](validation.md#task-D01) |
+| [GLUE 文本分类微调](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/glue/finetune.py) | [未验证](validation.md#task-D02) | [未验证](validation.md#task-D02) | [未验证](validation.md#task-D02) |
+| [RACE 阅读理解微调](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/race/finetune.py) | [未验证](validation.md#task-D03) | [未验证](validation.md#task-D03) | [未验证](validation.md#task-D03) |
+| [开放域问答检索评测](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/orqa/evaluate_orqa.py) | [未验证](validation.md#task-D04) | [未验证](validation.md#task-D04) | [未验证](validation.md#task-D04) |
+| [问答检索器监督微调](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/orqa/supervised/finetune.py) | [未验证](validation.md#task-D05) | [未验证](validation.md#task-D05) | [未验证](validation.md#task-D05) |
+| [视觉分类微调](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/vision/classification/classification.py) | [未验证](validation.md#task-D06) | [未验证](validation.md#task-D06) | [未验证](validation.md#task-D06) |
+| [语义分割微调](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/vision/segmentation/finetune_segformer.py) | [未验证](validation.md#task-D07) | [未验证](validation.md#task-D07) | [未验证](validation.md#task-D07) |
+| [GPT 量化校准](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/quantize/calibrate_gpt.py) | [未验证](validation.md#task-D08) | [未验证](validation.md#task-D08) | [未验证](validation.md#task-D08) |
+| [分类器集成评测](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/ensemble_classifier.py) | [未验证](validation.md#task-D12) | [未验证](validation.md#task-D12) | [未验证](validation.md#task-D12) |
+| [MSDP 提示生成与评测](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/msdp/main.py) | [未验证](validation.md#task-D09) | [未验证](validation.md#task-D09) | [未验证](validation.md#task-D09) |
+| [语言模型去毒训练与生成](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/academic_paper_scripts/detxoify_lm/finetune_gpt.py) | [未验证](validation.md#task-D10) | [未验证](validation.md#task-D10) | [未验证](validation.md#task-D10) |
+| [SC21 论文性能实验](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/academic_paper_scripts/sc21/run_figure_11.sh) | [未验证](validation.md#task-D11) | [未验证](validation.md#task-D11) | [未验证](validation.md#task-D11) |
