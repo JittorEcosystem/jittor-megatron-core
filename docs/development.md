@@ -1,7 +1,16 @@
 # 开发与维护
 
-仅统计官方任务：每端 11 项（1 个官方单测套件、10 个训练入口）。候选 CUDA 单测已完整通过 31/109 个模块，Ascend 17/109 个模块。主任务均待完成，未合入框架候选结果不授予固定发布版本支持。
+[中文](development.md) · [English](development.en.md) · [文档首页](index.md)
 
-通用计算和公共Torch语义修复提交到Jittor/jittor的2.0-refactor。本包只维护库守卫、来源锁和验证。主仓修复合入后同步两个依赖pin，复验受影响任务，再生成支持页。
+在仓库外创建独立的 `STATE` 目录，安装打包工具及仓库锁定的 jittor-compat。修改[任务与来源清单](../support/README.md)后，在本仓根目录生成双语文档并检查。
 
-[Support](support.md) · [Validation](validation.md)
+```bash
+python tools/upstream_inventory.py
+python tools/support_matrix.py --update
+python tools/support_matrix.py
+python tools/run_host_tests.py
+python -m build --outdir "${STATE:?}/artifacts"
+python tools/check_package.py "$STATE/artifacts"
+```
+
+发布前按[官方入口指南](upstream-guide.md)核对完整源码。上游快照和许可证保留原始字节。通用计算及兼容层修复在 [Jittor 主仓](https://github.com/Jittor/jittor)按任务单独提交，更新框架版本后复验受影响的功能。

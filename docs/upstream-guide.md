@@ -1,11 +1,20 @@
-# 固定版本官方入口
+# 官方入口指南
 
-仅统计官方任务：每端 11 项（1 个官方单测套件、10 个训练入口）。候选 CUDA 单测已完整通过 31/109 个模块，Ascend 17/109 个模块。主任务均待完成，未合入框架候选结果不授予固定发布版本支持。
+[中文](upstream-guide.md) · [English](upstream-guide.en.md) · [文档首页](index.md)
 
-[NVIDIA Megatron-LM a845aa7e12b3a117e24c2352b9e3e60bad2e3a17](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17)
+使用 [NVIDIA Megatron-LM](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17) 的完整源码，提交固定为 `a845aa7e12b3a117e24c2352b9e3e60bad2e3a17`。将源码目录设置为 `MEGATRON_ROOT`，在本仓根目录核对文件。
 
-执行使用该提交的独立完整源码树；upstream目录是来源审计快照，不替代实际安装库。
+```bash
+python tools/upstream_inventory.py --source-root "$MEGATRON_ROOT"
+```
 
-[Support](support.md) · [Validation](validation.md)
+本仓 `upstream/` 只保存审计快照。请在[支持页](support.md)点击任务名，按对应的 NVIDIA 脚本准备模型、分词器、数据和并行参数。
 
-先安装本仓 wheel，再以完整固定源码树执行 `tools/run_upstream_tests.py`。保持官方脚本原样，按官方配置准备数据和启动器；输出、缓存及日志目录位于仓库外。
+常用入口
+
+- [单测](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests)
+- [GPT 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py)
+- [基础训练循环](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/run_simple_mcore_train_loop.py)
+- [功能测试配置](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/functional_tests/test_cases)
+
+[官方来源索引](sources.md) · [测试与验收](testing.md)

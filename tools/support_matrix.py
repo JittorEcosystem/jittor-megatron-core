@@ -2,18 +2,33 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from tools.official_pages import render
+from tools.upstream_inventory import inspect_sources
+
 BACKENDS = ("cuda", "ascend")
 
 
 def read(path):
-    return json.loads((ROOT / path).read_text())
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
 def load():
-    tasks = read("support/tasks.json")
+    directory = read("support/tasks.json")
+    assert next(iter(directory)) == "unit-tests"
+    assert len({row["catalog_id"] for row in directory.values()}) == len(directory)
+    for key, row in directory.items():
+        assert key == ("unit-tests" if row["catalog_id"] == "U-ALL" else row["catalog_id"])
+        assert row["zh"].strip() and row["en"].strip()
+    # v3 acceptance covers the suite and pretraining. Discovery entries have
+    # separate source groups and never inherit the result of a related task.
+    tasks = {k: v for k, v in directory.items() if v["kind"] != "official_workflow"}
     scope = read("support/scope.json")
     data = read("support/results.json")
     catalog = read("support/catalog.json")
@@ -31,6 +46,15 @@ def load():
     assert data["candidate_catalog_id"] == catalog["catalog_id"] == scope["catalog_id"]
     assert catalog["counting"]["per_backend_total"] == 11
     assert catalog["counting"]["backend_task_pairs_total"] == 22
+    assert children == {s["id"]: s for s in catalog["subtasks"]}
+    frozen = {t["id"]: t for t in catalog["tasks"]}
+    assert catalog["catalog_id"] == provenance["catalog_id"]
+    assert data["upstream_commit"] == scope["upstream_commit"] == catalog["upstream"]["commit"]
+    for entry in scope["tasks"]:
+        task = frozen[entry["id"]]
+        assert entry["sources"] == task["source"]
+        assert entry["protocol"] == task.get("protocol", {})
+        assert set(entry["published_pin"]) == set(scope["display_devices"])
     metadata = read("compatibility.json")["candidate_validation"]
     for backend in BACKENDS:
         assert metadata[backend] == str(data["candidate_summary"][backend]["fully_verified_candidate"]) + "/11"
@@ -65,46 +89,8 @@ def load():
 
 
 def pages():
-    tasks, scope, data = load()
-    selections = {t["id"]: t for t in scope["tasks"]}
-    out = {}
-    counts = {b: data["unit_subtask_summary"][b]["fully_verified_candidate"] for b in BACKENDS}
-    for language in ("zh", "en"):
-        en = language == "en"
-        suffix = ".en" if en else ""
-        unverified = "Unverified" if en else "未验证"
-        support = ["# " + ("Feature and hardware support" if en else "功能与芯片支持"), "",
-                   ("Official-only catalog: 11 tasks per backend, one unit suite and ten training entries." if en else "只统计官方任务，每端 11 项：1 个官方单测套件、10 个官方训练入口。"), "",
-                   ("Parent acceptance: CUDA 0/11, Ascend 0/11. The pinned framework remains unverified." if en else "主任务完整验收：CUDA 0/11、Ascend 0/11；固定框架发布版本仍未验收。"), "",
-                   "| Task | CUDA | ROCm | Ascend |", "| --- | --- | --- | --- |"]
-        for task in tasks.values():
-            tid = task["catalog_id"]
-            support.append("| " + task[language] + " | " + " | ".join(f"[{unverified}](validation{suffix}.md#task-{tid})" for _ in range(3)) + " |")
-        support += ["", "## " + ("Official unit-module child progress" if en else "官方单测模块子进度"), "",
-                    (f"Candidate complete modules: CUDA {counts['cuda']}/109; Ascend {counts['ascend']}/109. These children do not add parent tasks or complete U-ALL. Candidate source hashes and full-module evidence are linked below." if en else f"候选源码完整通过模块：CUDA {counts['cuda']}/109、Ascend {counts['ascend']}/109。子进度不增加主任务数，也不代表 U-ALL 已完成；源码范围及完整文件证据见验证页。"), "",
-                    f"[{'Module evidence' if en else '模块验证明细'}](validation{suffix}.md#official-unit-modules)", ""]
-        validation = ["# " + ("Validation records" if en else "验证记录"), "",
-                      ("Only unchanged official entries and complete original test modules count. CLI help is diagnostic. Unmerged candidate source results do not grant released-pin support." if en else "只验收官方入口及原始官方文件的全部必测断言；CLI 帮助只作诊断。未合入候选源码的结果不授予固定发布版本支持。"), "",
-                      '<a id="official-unit-modules"></a>', "## " + ("Official unit modules" if en else "官方单测模块"), "",
-                      (f"CUDA {counts['cuda']}/109; Ascend {counts['ascend']}/109. Native PyTorch and Jittor ran the same full file and collected test IDs. World size is recorded; host-only assertions remain host-only. Fallback count is zero for every accepted Jittor module." if en else f"CUDA {counts['cuda']}/109、Ascend {counts['ascend']}/109。PyTorch 与 Jittor 执行相同完整文件及测试 ID；每条保留卡数，源码中仅使用 CPU 的断言仍按 CPU 范围记录。已验收模块的 Jittor 回退均为 0。"), "",
-                      ("A version-scoped availability guard handles genuinely absent optional Transformer Engine. It provides no replacement TE operators. See the source manifest and review hashes." if en else "使用版本限定的可用性守卫处理确实未安装的可选 Transformer Engine，未提供替代 TE 算子。具体源码与证据哈希见各条记录。"), "",
-                      "| Module | Backend | World | Cases | Source | Evidence |", "| --- | --- | ---: | ---: | --- | --- |"]
-        for row in data["unit_subtask_results"]:
-            if row["status"] != "fully_verified_candidate":
-                continue
-            source = f'../{row["source_manifest"]["path"]}'
-            evidence = f'../{row["evidence"][0]["path"]}'
-            validation.append(f'| {row["task_id"]} | {row["backend"]} | {row["world_size"]} | {row["collected_cases"]} | [manifest]({source}) | [review]({evidence}) |')
-        validation += ["", ("Remaining modules are unverified, failed, skipped or blocked and remain in the denominator. The JSON records retain all 109 modules for both backends." if en else "其余模块尚未验证、失败、跳过或阻塞，仍保留在分母。JSON 保留两端全部 109 个模块。"), ""]
-        for task in tasks.values():
-            tid = task["catalog_id"]
-            validation += [f'<a id="task-{tid}"></a>', "## " + tid + " · " + task[language], "",
-                           "### " + ("Selection" if en else "配置选择"), "", "```json", json.dumps(selections[tid], ensure_ascii=False, indent=2), "```", "",
-                           "### " + ("Pinned-version results" if en else "固定版本结果"), "", "| Device | Result |", "| --- | --- |",
-                           f"| CUDA | {unverified} |", f"| ROCm | {unverified} |", f"| Ascend | {unverified} |", ""]
-        out[f"docs/support{suffix}.md"] = "\n".join(support).rstrip() + "\n"
-        out[f"docs/validation{suffix}.md"] = "\n".join(validation).rstrip() + "\n"
-    return out
+    _, scope, data = load()
+    return render(read("support/tasks.json"), scope, data, inspect_sources(ROOT))
 
 
 def main():
@@ -116,8 +102,8 @@ def main():
         if args.update:
             path.write_text(text, encoding="utf8")
         else:
-            assert path.read_text() == text, name + " is stale"
-    print("support matrix: 11 official tasks per backend; 109 unit children; released pin unverified")
+            assert path.read_text(encoding="utf-8") == text, name + " is stale"
+    print("Official navigation entries:", len(read("support/tasks.json")), "· frozen acceptance tasks:", len(read("support/scope.json")["tasks"]))
 
 
 if __name__ == "__main__":
