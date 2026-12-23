@@ -12,7 +12,7 @@ Use the Megatron Core API and training scripts from [NVIDIA Megatron-LM](https:/
 | Jittor / jittor-compat | 2.0.2 ([b5e88da1](https://github.com/Jittor/jittor/tree/b5e88da1d1f664c714e2feb7924cae15ad402ddb)) |
 | jittor-megatron-core | 2.0.0.dev1 |
 
-Device acceptance for the pinned release is pending. Browse [official workflows](docs/support.en.md), [upstream tests and examples](docs/sources.en.md) and [candidate module records](docs/validation.en.md#official-unit-modules).
+Device acceptance for the pinned release is pending. Browse [official workflows](docs/support.en.md), [upstream tests and examples](docs/sources.en.md) [candidate progress](docs/support.en.md#candidate-progress), [unit evidence](docs/validation.en.md#official-unit-modules) and [short training runs](docs/validation.en.md#short-training).
 
 ## Get started
 

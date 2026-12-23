@@ -6,11 +6,19 @@
 
 [Megatron Core 0.12.1](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17)。点击任务名查看 NVIDIA 原始代码，点击芯片状态查看验证范围。
 
-表中状态对应仓库锁定的框架版本。候选源码的单测记录单独列出。
+芯片列的链接表示仓库固定版本的验收状态，链接下方列出候选源码的记录。
 
 [109 个单测文件](sources.md)共定义 402 个测试函数和方法，含 8 个空占位。另有 [193 份功能测试配置](sources.md#functional-configs)，其中 144 份在公开测试计划中直接列名。
 
 [查看参数展开后的用例数及计算方法](sources.md#expanded-items)
+
+<a id="candidate-progress"></a>
+## 候选源码验证进度
+
+- **CUDA** · 截至 2026-12-22，台账登记 84/109 个单测文件，[已核对 84 个](validation.md#official-unit-modules)，0 个待补证据。
+- **Ascend** · 截至 2026-12-21，台账登记 81/109 个单测文件，[已核对 23 个](validation.md#official-unit-modules)，58 个待补证据。
+
+两端各有 10 个预训练入口的[短程训练记录](validation.md#short-training)。这些试跑采用小模型，训练 2 步后从检查点续训 1 步。下表按固定版本的完整验收标准单独统计。
 
 ## 单测与官方预训练入口
 
@@ -18,19 +26,17 @@
 
 | 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|
-| [单测](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests) | [未验证](validation.md#task-U-ALL) | [未验证](validation.md#task-U-ALL) | [未验证](validation.md#task-U-ALL) |
-| [GPT 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py) | [未验证](validation.md#task-T002) | [未验证](validation.md#task-T002) | [未验证](validation.md#task-T002) |
-| [BERT 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_bert.py) | [未验证](validation.md#task-T001) | [未验证](validation.md#task-T001) | [未验证](validation.md#task-T001) |
-| [T5 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_t5.py) | [未验证](validation.md#task-T006) | [未验证](validation.md#task-T006) | [未验证](validation.md#task-T006) |
-| [Mamba 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_mamba.py) | [未验证](validation.md#task-T004) | [未验证](validation.md#task-T004) | [未验证](validation.md#task-T004) |
-| [RETRO 检索增强预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_retro.py) | [未验证](validation.md#task-T005) | [未验证](validation.md#task-T005) | [未验证](validation.md#task-T005) |
-| [ICT 检索双编码器训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_ict.py) | [未验证](validation.md#task-T003) | [未验证](validation.md#task-T003) | [未验证](validation.md#task-T003) |
-| [视觉语言模型预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vlm.py) | [未验证](validation.md#task-T010) | [未验证](validation.md#task-T010) | [未验证](validation.md#task-T010) |
-| [图像分类预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_classify.py) | [未验证](validation.md#task-T007) | [未验证](validation.md#task-T007) | [未验证](validation.md#task-T007) |
-| [DINO 自监督训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_dino.py) | [未验证](validation.md#task-T008) | [未验证](validation.md#task-T008) | [未验证](validation.md#task-T008) |
-| [图像修复预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_inpaint.py) | [未验证](validation.md#task-T009) | [未验证](validation.md#task-T009) | [未验证](validation.md#task-T009) |
-
-本分支已收录的[候选源码单测记录](validation.md#official-unit-modules)覆盖 CUDA 31/109 · Ascend 17/109。按完整文件计数。
+| [单测](https://github.com/NVIDIA/Megatron-LM/tree/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests) | [未验证](validation.md#task-U-ALL)<br>候选已核 84/109 | [未验证](validation.md#task-U-ALL) | [未验证](validation.md#task-U-ALL)<br>候选已核 23/109 |
+| [GPT 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py) | [未验证](validation.md#task-T002)<br>短程训练已记录 | [未验证](validation.md#task-T002) | [未验证](validation.md#task-T002)<br>短程汇总待复核 |
+| [BERT 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_bert.py) | [未验证](validation.md#task-T001)<br>短程训练已记录 | [未验证](validation.md#task-T001) | [未验证](validation.md#task-T001)<br>短程汇总待复核 |
+| [T5 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_t5.py) | [未验证](validation.md#task-T006)<br>短程训练已记录 | [未验证](validation.md#task-T006) | [未验证](validation.md#task-T006)<br>短程汇总待复核 |
+| [Mamba 预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_mamba.py) | [未验证](validation.md#task-T004)<br>短程训练已记录 | [未验证](validation.md#task-T004) | [未验证](validation.md#task-T004)<br>短程汇总待复核 |
+| [RETRO 检索增强预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_retro.py) | [未验证](validation.md#task-T005)<br>短程训练已记录 | [未验证](validation.md#task-T005) | [未验证](validation.md#task-T005)<br>短程汇总待复核 |
+| [ICT 检索双编码器训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_ict.py) | [未验证](validation.md#task-T003)<br>短程训练已记录 | [未验证](validation.md#task-T003) | [未验证](validation.md#task-T003)<br>短程汇总待复核 |
+| [视觉语言模型预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vlm.py) | [未验证](validation.md#task-T010)<br>短程训练已记录 | [未验证](validation.md#task-T010) | [未验证](validation.md#task-T010)<br>短程汇总待复核 |
+| [图像分类预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_classify.py) | [未验证](validation.md#task-T007)<br>短程训练已记录 | [未验证](validation.md#task-T007) | [未验证](validation.md#task-T007)<br>短程汇总待复核 |
+| [DINO 自监督训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_dino.py) | [未验证](validation.md#task-T008)<br>短程训练已记录 | [未验证](validation.md#task-T008) | [未验证](validation.md#task-T008)<br>短程汇总待复核 |
+| [图像修复预训练](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_inpaint.py) | [未验证](validation.md#task-T009)<br>短程训练已记录 | [未验证](validation.md#task-T009) | [未验证](validation.md#task-T009)<br>短程汇总待复核 |
 
 ## 训练、推理与部署示例
 
