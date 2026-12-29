@@ -10,6 +10,31 @@ See [acceptance criteria](testing.en.md), [original specifications](../support/s
 
 [Jump to candidate unit test records](#official-unit-modules)
 
+<a id="checkpoint-continuity"></a>
+## Small-model checkpoint continuity
+
+[Receipts and candidate source hashes by entry point](../support/evidence/official-followup-20261229.json)
+
+Each runtime compared 55 continuous steps with five more steps after restoring step 50. For all ten entries per trial, model and optimizer tensors matched exactly and the last five losses matched at log precision. Jittor recorded zero fallbacks. These small synthetic runs cover neither full-size acceptance nor every training state across runtimes.
+
+| Device | Jobs | Entries per runtime | Model tensors | Optimizer tensors |
+|---|---|---:|---:|---:|
+| NVIDIA / CUDA | 312100 | 10 | 471 | 1720 |
+| NVIDIA / CUDA | 312121 | 10 | 471 | 1720 |
+| Ascend | 23238, 23251 | 10 | 471 | 1720 |
+
+Ascend ICT uses both runtimes from retry 23251. Separate BERT and T5 restore checks matched on all eight ranks in each runtime. Jittor used deterministic HCCL for T5.
+
+Across two independent CUDA trials, Jittor Mamba logged a maximum loss difference of 0.000018 over the last five steps. In a separate RTX 4090 check, fixing one Triton backward kernel configuration for the tested shape in Jittor gave reproducible model, optimizer and logged losses within each runtime over three launches.
+
+<a id="ascend-numerics"></a>
+## Cross-runtime numerical comparisons on Ascend
+
+- [Four-expert GPT](#task-T002) ran for 50 steps on eight devices. PyTorch retained its default AdamW and norms. Adjusting the order of FP32 updates and norm reductions in the Jittor candidate reduced routing mismatches from 299,496 to zero across 19,660,800 rank-level decisions in each of two trials. Training and evaluation losses matched. The second trial compared 400 gradient and parameter digests each, sampling elements at steps 1, 2, 3, 5 and 50. Optimizer internals were not checked at every step.
+- [RACE](#task-D03) used adapted legacy interfaces and deterministic execution. Two trials ran three seeds for 8 steps each. Each trial matched 432 gradients, 432 updated parameters, 24 losses and option scores for 36 synthetic questions. Real-data accuracy was not measured.
+
+Both comparisons used synthetic inputs and candidate implementations with zero Jittor fallbacks. Separately, [U048](#unit-U048) failed on both runtimes due to an exact floating-point assertion and first-step end tokens.
+
 <a id="short-training"></a>
 ## Short candidate training runs
 
@@ -67,7 +92,9 @@ Acceptance requires all mandatory cases in 109 modules. [Candidate results by fi
 
 [pretrain_gpt.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
+
+[Eight-device Ascend comparison](#ascend-numerics)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -84,7 +111,7 @@ Related test configurations · [gpt](sources.en.md#config-gpt) · [mixtral](sour
 
 [pretrain_bert.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_bert.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -101,7 +128,7 @@ Related test configurations · [bert](sources.en.md#config-bert)
 
 [pretrain_t5.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_t5.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -118,7 +145,7 @@ Related test configurations · [t5](sources.en.md#config-t5)
 
 [pretrain_mamba.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_mamba.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -133,7 +160,7 @@ Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 s
 
 [pretrain_retro.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_retro.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -148,7 +175,7 @@ Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 s
 
 [pretrain_ict.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_ict.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -161,7 +188,7 @@ Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 s
 
 [pretrain_vlm.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vlm.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -176,7 +203,7 @@ Related test configurations · [multimodal-llava](sources.en.md#config-multimoda
 
 [pretrain_vision_classify.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_classify.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -189,7 +216,7 @@ Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 s
 
 [pretrain_vision_dino.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_dino.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -202,7 +229,7 @@ Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 s
 
 [pretrain_vision_inpaint.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_inpaint.py)
 
-[View short training runs](#short-training)
+[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)
 
 Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 steps in a new process. Compare loss, updates and restored state against native PyTorch.
 
@@ -215,7 +242,7 @@ Train for 50 steps, evaluate at least once, save a checkpoint and resume for 5 s
 
 [examples/run_simple_mcore_train_loop.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/run_simple_mcore_train_loop.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Small model and checkpoint (294159) / Ascend · Small model and checkpoint
 
 [Related upstream files](sources.en.md#source-E01)
 
@@ -228,7 +255,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/inference/gpt/gpt_static_inference.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/gpt/gpt_static_inference.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Small-model generation (299619) / Ascend · Small-model generation
 
 [Related upstream files](sources.en.md#source-E02)
 
@@ -254,7 +281,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/inference/run_text_generation_server_345M.sh](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/run_text_generation_server_345M.sh)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · In-process requests / Ascend · In-process requests (22832)
 
 [Related upstream files](sources.en.md#source-E04)
 
@@ -267,7 +294,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/inference/llama_mistral/run_text_generation_llama3.sh](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/llama_mistral/run_text_generation_llama3.sh)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Offline Llama reference (306738) / Ascend · Offline Llama reference (22844)
 
 [Related upstream files](sources.en.md#source-E05)
 
@@ -280,7 +307,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/inference/t5/simple_t5_batch_inference.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/t5/simple_t5_batch_inference.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Small-model generation (299619) / Ascend · Small-model generation
 
 [Related upstream files](sources.en.md#source-E06)
 
@@ -293,7 +320,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/retro/preprocess_data.sh](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/retro/preprocess_data.sh)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Small preprocessing run (306864) / Ascend · Small preprocessing run (22869)
 
 [Related upstream files](sources.en.md#source-E07)
 
@@ -306,7 +333,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/multimodal/convert_llava_pretrain_to_wds.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/convert_llava_pretrain_to_wds.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Host script (300174) / Ascend · Host script (22392)
 
 [Related upstream files](sources.en.md#source-E08)
 
@@ -319,7 +346,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/multimodal/combine_state_dicts.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/combine_state_dicts.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Host script (293741) / Ascend · Weight conversion
 
 [Related upstream files](sources.en.md#source-E09)
 
@@ -332,7 +359,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/multimodal/model_converter/clip_converter.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/model_converter/clip_converter.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Weight conversion (306747) / Ascend · Weight conversion (22870)
 
 [Related upstream files](sources.en.md#source-E10)
 
@@ -345,7 +372,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/multimodal/nvlm/pp_checkpoint_converter.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/nvlm/pp_checkpoint_converter.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Weight conversion (293841) / Ascend · Weight conversion
 
 [Related upstream files](sources.en.md#source-E21)
 
@@ -358,7 +385,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/multimodal/train.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/train.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Small model with synthetic inputs (306891) / Ascend · Small model with synthetic inputs (23022)
 
 [Related upstream files](sources.en.md#source-E11)
 
@@ -397,7 +424,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/multimodal/evaluation/evaluate_vqav2.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/evaluation/evaluate_vqav2.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Host scoring on fixtures / Ascend · Synthetic sample scoring (23141)
 
 [Related upstream files](sources.en.md#source-E14)
 
@@ -410,7 +437,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/multimodal/evaluation/evaluate_video_mvbench.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/evaluation/evaluate_video_mvbench.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Host scoring on fixtures / Ascend · Synthetic sample scoring (23141)
 
 [Related upstream files](sources.en.md#source-E15)
 
@@ -488,7 +515,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/zeroshot_gpt/evaluate.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/zeroshot_gpt/evaluate.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Small evaluation sample (294192) / Ascend · Small evaluation sample
 
 [Related upstream files](sources.en.md#source-D01)
 
@@ -501,7 +528,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/glue/finetune.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/glue/finetune.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Short fine-tuning run (294022) / Ascend · Short fine-tuning run
 
 [Related upstream files](sources.en.md#source-D02)
 
@@ -514,7 +541,9 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/race/finetune.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/race/finetune.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Short fine-tuning run (294027) / Ascend · Three-seed comparison (23461)
+
+[Three-seed Ascend comparison](#ascend-numerics)
 
 [Related upstream files](sources.en.md#source-D03)
 
@@ -527,7 +556,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/orqa/evaluate_orqa.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/orqa/evaluate_orqa.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Small retrieval sample (306705) / Ascend · Small retrieval sample (22860)
 
 [Related upstream files](sources.en.md#source-D04)
 
@@ -540,7 +569,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/orqa/supervised/finetune.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/orqa/supervised/finetune.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Short fine-tuning run (306704) / Ascend · Short fine-tuning run (22856)
 
 [Related upstream files](sources.en.md#source-D05)
 
@@ -553,7 +582,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/vision/classification/classification.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/vision/classification/classification.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Batch replay comparison (300174) / Ascend · Short fine-tuning run (22391)
 
 [Related upstream files](sources.en.md#source-D06)
 
@@ -566,7 +595,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/vision/segmentation/finetune_segformer.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/vision/segmentation/finetune_segformer.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Short fine-tuning run (306680) / Ascend · Short fine-tuning run (22849)
 
 [Related upstream files](sources.en.md#source-D07)
 
@@ -592,7 +621,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/ensemble_classifier.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/ensemble_classifier.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Host script (293741) / Ascend · Host script (22373)
 
 [Related upstream files](sources.en.md#source-D12)
 
@@ -605,7 +634,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [tasks/msdp/main.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/msdp/main.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Dialogue fixtures (300160) / Ascend · Dialogue fixtures (22392)
 
 [Related upstream files](sources.en.md#source-D09)
 
@@ -618,7 +647,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/academic_paper_scripts/detxoify_lm/finetune_gpt.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/academic_paper_scripts/detxoify_lm/finetune_gpt.py)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · Small offline GPT run (306753) / Ascend · Small offline GPT run (22875)
 
 [Related upstream files](sources.en.md#source-D10)
 
@@ -631,7 +660,7 @@ The official entry and related files are indexed. No device verification has bee
 
 [examples/academic_paper_scripts/sc21/run_figure_11.sh](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/academic_paper_scripts/sc21/run_figure_11.sh)
 
-The official entry and related files are indexed. No device verification has been recorded for this workflow.
+[Candidate records](../support/evidence/official-followup-20261229.json) · Ascend · Reduced eight-device resume (23066)
 
 [Related upstream files](sources.en.md#source-D11)
 
@@ -642,7 +671,7 @@ The official entry and related files are indexed. No device verification has bee
 <a id="official-unit-modules"></a>
 ## Candidate unit test records
 
-Reviewed candidate files total 84 on CUDA and 81 on Ascend. Pending files are listed in the [historical ledger](../support/evidence/official-snapshots-20261223.json) and excluded from reviewed counts. Host-only assertions retain host scope.
+Reviewed candidate files total 86 on CUDA and 81 on Ascend. Pending files are listed in the [historical ledger](../support/evidence/official-snapshots-20261223.json) and excluded from reviewed counts. Host-only assertions retain host scope.
 
 Ascend references include 43 files with matching cases and outcomes per rank on torch_npu, 36 with PyTorch CUDA cases and 2 with PyTorch CPU host assertions. See the [initial records](../support/evidence/official-ascend-modules-20261210.json) and [supplement](../support/evidence/official-modules-20261223.json).
 
@@ -659,7 +688,7 @@ Estimates use the [parameter expansion rules](sources.en.md#expanded-items). Two
 | <a id="unit-U005"></a>U005 | [data/test_preprocess_data.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/data/test_preprocess_data.py) | 2 | 2 | 2 cases, 1 rank · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 2 cases, 1 rank · Reference PyTorch CPU · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U006"></a>U006 | [data/test_preprocess_mmdata.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/data/test_preprocess_mmdata.py) | 1 | 1 | 1 case, 1 rank · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 1 case, 1 rank · Reference PyTorch CUDA · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U007"></a>U007 | [dist_checkpointing/models/test_bert_model.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_bert_model.py) | 4 | 17 | 17 cases, 8 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 17 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
-| <a id="unit-U008"></a>U008 | [dist_checkpointing/models/test_gpt_model.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_gpt_model.py) | 4 | 19 | Timed out | 19 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
+| <a id="unit-U008"></a>U008 | [dist_checkpointing/models/test_gpt_model.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_gpt_model.py) | 4 | 19 | 19 cases, 8 ranks · [Review](../support/evidence/official-followup-20261229.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 19 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U009"></a>U009 | [dist_checkpointing/models/test_mamba.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_mamba.py) | 1 | 11 | 11 cases, 8 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 11 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U010"></a>U010 | [dist_checkpointing/models/test_mlp_glu.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_mlp_glu.py) | 1 | 4 | 4 cases, 8 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 4 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U011"></a>U011 | [dist_checkpointing/models/test_moe_experts.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_moe_experts.py) | 4 | 58 | No record | No record |
@@ -672,9 +701,9 @@ Estimates use the [parameter expansion rules](sources.en.md#expanded-items). Two
 | <a id="unit-U018"></a>U018 | [dist_checkpointing/test_local.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_local.py) | 5 | 36 | 36 cases, 8 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 36 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U019"></a>U019 | [dist_checkpointing/test_mapping.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_mapping.py) | 7 | 7 | 7 cases, 1 rank · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 7 cases, 1 rank · Reference PyTorch CUDA · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U020"></a>U020 | [dist_checkpointing/test_nonpersistent.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_nonpersistent.py) | 2 | 2 | 2 cases, 8 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 2 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
-| <a id="unit-U021"></a>U021 | [dist_checkpointing/test_optimizer.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_optimizer.py) | 6 | 41 | Timed out | 41 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
+| <a id="unit-U021"></a>U021 | [dist_checkpointing/test_optimizer.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_optimizer.py) | 6 | 41 | [Groups of 13+12+16, whole file timed out](../support/evidence/official-followup-20261229.json) | 41 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U022"></a>U022 | [dist_checkpointing/test_replication.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_replication.py) | 2 | 18 | 18 cases, 8 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 18 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
-| <a id="unit-U023"></a>U023 | [dist_checkpointing/test_serialization.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_serialization.py) | 15 | 19 | Timed out | 19 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
+| <a id="unit-U023"></a>U023 | [dist_checkpointing/test_serialization.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_serialization.py) | 15 | 19 | 19 cases, 8 ranks · [Review](../support/evidence/official-followup-20261229.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 19 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U024"></a>U024 | [dist_checkpointing/test_torch_dist.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_torch_dist.py) | 2 | 2 | 2 cases, 8 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 2 cases, 8 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U025"></a>U025 | [distributed/test_finalize_model_grads.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/distributed/test_finalize_model_grads.py) | 1 | 2 | 2 cases, 2 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 2 cases, 2 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U026"></a>U026 | [distributed/test_grad_reduce_for_replicated_embedder.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/distributed/test_grad_reduce_for_replicated_embedder.py) | 1 | 1 | 1 case, 8 ranks · [Review](../support/evidence/official-cuda-modules-20261210.json) · [Manifest](../support/candidates/official-cuda-source-20261210.json) | 1 case, 8 ranks · Reference PyTorch CUDA · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
@@ -699,7 +728,7 @@ Estimates use the [parameter expansion rules](sources.en.md#expanded-items). Two
 | <a id="unit-U045"></a>U045 | [inference/test_inference_utils.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/test_inference_utils.py) | 1 | 1 | 1 case, 1 rank · [Review](../support/evidence/official-cuda-modules-20261210.json) · [Manifest](../support/candidates/official-cuda-source-20261210.json) | 1 case, 1 rank · Reference PyTorch CUDA · [Review](../support/evidence/official-ascend-modules-20261210.json) · [Manifest](../support/candidates/official-ascend-source-20261210.json) |
 | <a id="unit-U046"></a>U046 | [inference/test_scheduler.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/test_scheduler.py) | 1 | 1 | 1 case, 1 rank · [Review](../support/evidence/official-cuda-modules-20261210.json) · [Manifest](../support/candidates/official-cuda-source-20261210.json) | 1 case, 1 rank · Reference PyTorch CUDA · [Review](../support/evidence/official-ascend-modules-20261210.json) · [Manifest](../support/candidates/official-ascend-source-20261210.json) |
 | <a id="unit-U047"></a>U047 | [inference/text_generation_controllers/test_encoder_decoder_text_generation_controller.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/text_generation_controllers/test_encoder_decoder_text_generation_controller.py) | 1 | 1 | 1 case, 4 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 1 case, 4 ranks · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
-| <a id="unit-U048"></a>U048 | [inference/text_generation_controllers/test_simple_text_generation_controller.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/text_generation_controllers/test_simple_text_generation_controller.py) | 4 | 6 | 6 cases, 4 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | No record |
+| <a id="unit-U048"></a>U048 | [inference/text_generation_controllers/test_simple_text_generation_controller.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/text_generation_controllers/test_simple_text_generation_controller.py) | 4 | 6 | 6 cases, 4 ranks · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | [3/6 passed in each runtime](../support/evidence/official-followup-20261229.json) |
 | <a id="unit-U049"></a>U049 | [inference/text_generation_controllers/test_vlm_text_generation_controller.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/text_generation_controllers/test_vlm_text_generation_controller.py) | 1 | 1 | 1 case, 1 rank · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) | 1 case, 1 rank · Reference torch_npu · [Review](../support/evidence/official-modules-20261223.json) · [Manifest](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U050"></a>U050 | [models/test_base_embedding.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/models/test_base_embedding.py) | 4 | 4 | 4 cases, 1 rank · [Review](../support/evidence/official-cuda-modules-20261210.json) · [Manifest](../support/candidates/official-cuda-source-20261210.json) | No record |
 | <a id="unit-U051"></a>U051 | [models/test_bert_model.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/models/test_bert_model.py) | 10 | 10 | No record | No record |

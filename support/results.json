@@ -31,7 +31,7 @@
       "status": "unverified",
       "evidence": [],
       "child_modules_required": 109,
-      "child_modules_fully_verified": 84
+      "child_modules_fully_verified": 86
     },
     {
       "task_id": "T001",
@@ -445,9 +445,22 @@
     {
       "task_id": "U008",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "八卡作业中该文件超时，未计入完整验证。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-followup-20261229.json",
+          "raw_sha256": "e101971f0af49b31e4e4ff5f4e24572dd3769240eadfef2350c9b5de307c299c"
+        }
+      ],
+      "evidence_note": "在 CUDA 八卡上与原生 PyTorch 逐进程核对完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "0e6fbd4f537c4a47156942bb3008f033dca89e8fb8e695feb0a6cacf5298456e"
+      },
+      "source_sha256": "c231f525cec23ba0e2063faa11e3aa9e08bd26fe36241b0f6a2996b05049ed2a",
+      "collected_cases": 19,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U008",
@@ -886,7 +899,7 @@
       "backend": "cuda",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "八卡作业中该文件超时，未计入完整验证。"
+      "evidence_note": "八卡整文件超时。分三组运行 13、12、16 个用例，分组结果单列。"
     },
     {
       "task_id": "U021",
@@ -953,9 +966,22 @@
     {
       "task_id": "U023",
       "backend": "cuda",
-      "status": "unverified",
-      "evidence": [],
-      "evidence_note": "八卡作业中该文件超时，未计入完整验证。"
+      "status": "fully_verified_candidate",
+      "evidence": [
+        {
+          "path": "support/evidence/official-followup-20261229.json",
+          "raw_sha256": "25cf222831582b3266e11b961d2544605cd15d07b6ab9e3b707088f5f5664d8c"
+        }
+      ],
+      "evidence_note": "在 CUDA 八卡上与原生 PyTorch 逐进程核对完整文件，Jittor 回退为零。",
+      "source_manifest": {
+        "path": "support/candidates/official-sources-20261223.json",
+        "raw_sha256": "95d1b805b65858686ca08b3d2c02fd466d4f12669f553e90caa3a99c1b223c3e"
+      },
+      "source_sha256": "725ee221d209d18de6ee165c466780592f81a8bc83992a38dc9fdb8b46788d53",
+      "collected_cases": 19,
+      "world_size": 8,
+      "fallback_count": 0
     },
     {
       "task_id": "U023",
@@ -1879,7 +1905,7 @@
       "backend": "ascend",
       "status": "unverified",
       "evidence": [],
-      "evidence_note": "已做定向组件检查不等于完整官方模块，待补全官方必测子场景"
+      "evidence_note": "昇腾四卡上，PyTorch 与 Jittor 每个进程均有 3/6 个用例通过。"
     },
     {
       "task_id": "U049",
@@ -3911,8 +3937,8 @@
   "unit_subtask_summary": {
     "cuda": {
       "total": 109,
-      "fully_verified_candidate": 84,
-      "not_fully_verified": 25
+      "fully_verified_candidate": 86,
+      "not_fully_verified": 23
     },
     "ascend": {
       "total": 109,
@@ -3930,5 +3956,9 @@
   "candidate_history": {
     "path": "support/evidence/official-snapshots-20261223.json",
     "sha256": "3121a53cd82fca643011423011e1f5709f3c4888bb7be038cb7fb016d9ac4221"
+  },
+  "candidate_followup": {
+    "path": "support/evidence/official-followup-20261229.json",
+    "sha256": "c3847b52e0b6775a4788a45ed3e414787f97fd10c2e93c65dd186073f79bc500"
   }
 }

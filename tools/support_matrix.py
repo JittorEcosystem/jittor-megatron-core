@@ -26,7 +26,60 @@ def digest(value):
     return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
 
 
-def history(data, catalog_hash, children, frozen):
+def check_followup(data, catalog_hash, children, frozen):
+    ref = data["candidate_followup"]
+    assert hashlib.sha256((ROOT / ref["path"]).read_bytes()).hexdigest() == ref["sha256"]
+    batch = read(ref["path"])
+    assert batch["published_pin_accepted"] is False
+    assert batch["catalog_sha256"] == catalog_hash and digest(batch["ledger_sha256"])
+    for field in ("upstream_commit", "framework_commit"):
+        assert batch[field] == data[field]
+    assert batch["source_index_sha256"] == hashlib.sha256((ROOT / "support/source-index.json").read_bytes()).hexdigest()
+    sources = read("support/source-index.json")["groups"]
+    workflows = sources.keys() - frozen.keys()
+    run = batch["continuity"]
+    assert (run["uninterrupted"], run["checkpoint"], run["resumed"]) == (55, 50, 5)
+    assert run["comparison"] == "within_runtime" and run["loss_precision"] == "logged"
+    assert run["input"] == "reduced_synthetic" and run["fallback_count"] == 0
+    for backend in BACKENDS:
+        device = batch["devices"][backend]
+        assert digest(device["inventory_sha256"]) and device["workflows"].keys() <= workflows
+        for entry in device["workflows"].values():
+            assert entry["scope"] and digest(entry["audit_sha256"])
+        for check in device["repeat_checks"]:
+            assert check["task"] in frozen and digest(check["audit_sha256"])
+        assert run[backend]
+        for trial in run[backend]:
+            assert digest(trial["candidate_sha256"]) and digest(trial["audit_sha256"])
+            assert trial["tasks"].keys() == frozen.keys() - {"U-ALL"}
+            for task in trial["tasks"].values():
+                assert task["job_id"] in trial["jobs"] and min(task["model"], task["optimizer"]) > 0
+                assert digest(task["torch_sha256"]) and digest(task["jittor_sha256"])
+    group = batch["grouped"]
+    assert group["id"] == "U021" and group["backend"] == "cuda"
+    assert group["source_sha256"] == children[group["id"]]["source"][0]["sha256"]
+    assert group["groups"] == [13, 12, 16] and sum(group["groups"]) == group["collected_cases"]
+    assert group["world_size"] == 8 and group["reference"] == "torch"
+    assert group["rank_count"] == 2 * group["world_size"] * len(group["groups"])
+    assert digest(group["candidate_source_manifest_sha256"])
+    assert group["fallback_count"] == 0 and digest(group["rank_artifacts_sha256"])
+    assert digest(group["raw_artifact_sha256"]) and digest(group["case_ids_sha256"])
+    checks = batch["ascend_checks"]
+    assert all(digest(r["audit_sha256"]) for r in checks.values())
+    assert checks["U048"]["passed_per_rank"] < checks["U048"]["collected_cases"]
+    moe, race = checks["T002"], checks["D03"]
+    assert moe["second_run_grad_digests"] == moe["second_run_parameter_digests"] == moe["world_size"] * moe["steps"]
+    assert moe["fallback_count"] == moe["route_mismatches"] == 0
+    assert moe["elementwise_steps"] == [1, 2, 3, 5, 50]
+    assert digest(moe["comparison_sha256"]) and digest(moe["source_sha256"])
+    assert race["source_sha256"] in sources["D03"].values() and digest(race["launcher_sha256"])
+    assert race["max_abs"] == race["fallback_count"] == 0
+    assert race["loss_records"] == len(race["seeds"]) * race["steps_per_seed"]
+    assert race["audit_sha256"] == batch["devices"]["ascend"]["workflows"]["D03"]["audit_sha256"]
+    return batch
+
+
+def history(data, catalog_hash, children, frozen, batch):
     ref = data["candidate_history"]
     assert hashlib.sha256((ROOT / ref["path"]).read_bytes()).hexdigest() == ref["sha256"]
     snapshot = read(ref["path"])
@@ -39,7 +92,18 @@ def history(data, catalog_hash, children, frozen):
                     if row["backend"] == backend and row["status"] == "fully_verified_candidate"}
         pending = status["pending_evidence"]
         assert digest(status["ledger_sha256"]) and verified.isdisjoint(pending)
-        assert status["reported_ids"] == sorted(verified | pending.keys())
+        # The archived ledger predates successful retries. Keep its original
+        # timeout list intact and count only new whole-file receipts.
+        retries = batch["reviews"].get(backend, {})
+        assert retries.keys() <= verified and set(status["reported_ids"]).isdisjoint(retries)
+        assert sorted(status["reported_ids"] + list(retries)) == sorted(verified | pending.keys())
+        for tid in retries:
+            row = next(r for r in data["unit_subtask_results"] if r["backend"] == backend and r["task_id"] == tid)
+            assert row["evidence"] == [{"path": data["candidate_followup"]["path"],
+                                        "raw_sha256": retries[tid]["raw_artifact_sha256"]}]
+            assert row["world_size"] == 8 and retries[tid]["rank_count"] == 16
+        excluded = batch["grouped"]["id"] if backend == "cuda" else "U048"
+        assert excluded not in verified
         for tid, record in pending.items():
             assert record["source_sha256"] == children[tid]["source"][0]["sha256"]
             assert record["level"] in {"snapshot", "ledger", "manifest_pending"}
@@ -76,6 +140,7 @@ def history(data, catalog_hash, children, frozen):
                         assert run["master_updates"] == run["master_tensors"] == 12
     master = short["cuda"]["tasks"]["T004"]["fp32_master_updates"]
     assert master["torch"] == master["jittor"] == master["total_per_runtime"] == 12
+    assert batch["prior_snapshot_sha256"] == ref["sha256"]
     return snapshot
 
 
@@ -121,7 +186,8 @@ def load():
         assert metadata["official_unit_modules"][backend] == str(data["unit_subtask_summary"][backend]["fully_verified_candidate"]) + "/109"
     assert data["published_pin_status"] == "unverified"
     assert all(v == "unverified" for t in scope["tasks"] for v in t["published_pin"].values())
-    snapshot = history(data, provenance["catalog_sha256"], children, frozen)
+    batch = check_followup(data, provenance["catalog_sha256"], children, frozen)
+    snapshot = history(data, provenance["catalog_sha256"], children, frozen, batch)
     # Cache only within this check. Each artifact contains multiple module receipts.
     artifact = lru_cache(maxsize=None)(read)
     for backend in BACKENDS:
@@ -193,6 +259,7 @@ def pages():
     _, scope, data = load()
     index = inspect_sources(ROOT)
     index["history"] = read(data["candidate_history"]["path"])
+    index["followup"] = read(data["candidate_followup"]["path"])
     return render(read("support/tasks.json"), scope, data, index)
 
 

@@ -10,6 +10,31 @@
 
 [直接查看候选源码的单测明细](#official-unit-modules)
 
+<a id="checkpoint-continuity"></a>
+## 小模型检查点续训
+
+[查看各入口回执摘要及候选源码哈希](../support/evidence/official-followup-20261229.json)
+
+在每个框架内，分别比较连续训练 55 步与从第 50 步检查点恢复后再训练 5 步的结果。每轮 10 个入口的模型张量、优化器张量逐项相同，最后 5 步的损失在日志精度下一致。Jittor 回退为零。使用小模型和构造样本，未按原规模验收，也未逐项比较两个框架的全部训练状态。
+
+| 设备 | 作业 | 每个框架的入口数 | 模型张量 | 优化器张量 |
+|---|---|---:|---:|---:|
+| NVIDIA / CUDA | 312100 | 10 | 471 | 1720 |
+| NVIDIA / CUDA | 312121 | 10 | 471 | 1720 |
+| Ascend | 23238, 23251 | 10 | 471 | 1720 |
+
+昇腾 ICT 使用 23251 重跑的两端结果。另在八卡上检查 BERT 和 T5 的恢复状态，各框架 8 个进程全部一致。T5 的 Jittor 进程启用了 HCCL 确定性计算。
+
+CUDA 两轮独立启动之间，Jittor Mamba 的末五步损失最大差为 0.000018。另在 RTX 4090 上为该形状固定一个 Triton 反向内核配置，三个独立进程的模型、优化器和日志损失在各框架内均可复现。
+
+<a id="ascend-numerics"></a>
+## 昇腾跨框架数值对照
+
+- [GPT 四专家模型](#task-T002)在八卡上训练 50 步。保留 PyTorch 默认 AdamW 和范数计算，调整 Jittor 候选的 FP32 更新及范数归约顺序。两轮各有 19,660,800 条按进程统计的专家选择记录，差异由原先的 299,496 条降至零。训练和评估损失一致。第二轮逐步核对梯度、参数摘要各 400 份，并在第 1、2、3、5、50 步逐元素抽查。未逐步核对优化器内部状态。
+- [RACE](#task-D03) 适配旧接口并启用确定性计算。两轮各用三个种子，每个种子训练 8 步。每轮的 432 份梯度、432 份更新后参数、24 条损失和 36 道合成题的选项分数均一致。未测真实语料准确率。
+
+两项均使用构造输入和候选实现，Jittor 回退为零。另有 [U048](#unit-U048) 在两个框架上均未通过，涉及精确浮点断言和首步生成结束符。
+
 <a id="short-training"></a>
 ## 候选源码短程训练
 
@@ -67,7 +92,9 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_gpt.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_gpt.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
+
+[昇腾八卡数值对照](#ascend-numerics)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -84,7 +111,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_bert.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_bert.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -101,7 +128,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_t5.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_t5.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -118,7 +145,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_mamba.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_mamba.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -133,7 +160,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_retro.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_retro.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -148,7 +175,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_ict.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_ict.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -161,7 +188,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_vlm.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vlm.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -176,7 +203,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_vision_classify.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_classify.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -189,7 +216,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_vision_dino.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_dino.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -202,7 +229,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [pretrain_vision_inpaint.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/pretrain_vision_inpaint.py)
 
-[查看此入口的短程训练记录](#short-training)
+[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)
 
 按官方配置训练 50 步，至少评估一次，保存检查点后用新进程续训 5 步。与原生 PyTorch 对照损失、参数更新及恢复结果。
 
@@ -215,7 +242,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/run_simple_mcore_train_loop.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/run_simple_mcore_train_loop.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小模型训练与检查点 (294159) / Ascend · 小模型训练与检查点
 
 [相关官方文件](sources.md#source-E01)
 
@@ -228,7 +255,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/inference/gpt/gpt_static_inference.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/gpt/gpt_static_inference.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小模型生成 (299619) / Ascend · 小模型生成
 
 [相关官方文件](sources.md#source-E02)
 
@@ -254,7 +281,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/inference/run_text_generation_server_345M.sh](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/run_text_generation_server_345M.sh)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 进程内请求 / Ascend · 进程内请求 (22832)
 
 [相关官方文件](sources.md#source-E04)
 
@@ -267,7 +294,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/inference/llama_mistral/run_text_generation_llama3.sh](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/llama_mistral/run_text_generation_llama3.sh)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 离线 Llama 参考 (306738) / Ascend · 离线 Llama 参考 (22844)
 
 [相关官方文件](sources.md#source-E05)
 
@@ -280,7 +307,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/inference/t5/simple_t5_batch_inference.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/inference/t5/simple_t5_batch_inference.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小模型生成 (299619) / Ascend · 小模型生成
 
 [相关官方文件](sources.md#source-E06)
 
@@ -293,7 +320,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/retro/preprocess_data.sh](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/retro/preprocess_data.sh)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小规模预处理 (306864) / Ascend · 小规模预处理 (22869)
 
 [相关官方文件](sources.md#source-E07)
 
@@ -306,7 +333,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/multimodal/convert_llava_pretrain_to_wds.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/convert_llava_pretrain_to_wds.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 主机脚本 (300174) / Ascend · 主机脚本 (22392)
 
 [相关官方文件](sources.md#source-E08)
 
@@ -319,7 +346,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/multimodal/combine_state_dicts.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/combine_state_dicts.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 主机脚本 (293741) / Ascend · 权重转换
 
 [相关官方文件](sources.md#source-E09)
 
@@ -332,7 +359,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/multimodal/model_converter/clip_converter.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/model_converter/clip_converter.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 权重转换 (306747) / Ascend · 权重转换 (22870)
 
 [相关官方文件](sources.md#source-E10)
 
@@ -345,7 +372,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/multimodal/nvlm/pp_checkpoint_converter.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/nvlm/pp_checkpoint_converter.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 权重转换 (293841) / Ascend · 权重转换
 
 [相关官方文件](sources.md#source-E21)
 
@@ -358,7 +385,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/multimodal/train.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/train.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小模型合成输入 (306891) / Ascend · 小模型合成输入 (23022)
 
 [相关官方文件](sources.md#source-E11)
 
@@ -397,7 +424,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/multimodal/evaluation/evaluate_vqav2.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/evaluation/evaluate_vqav2.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 主机构造样本计分 / Ascend · 合成样本计分 (23141)
 
 [相关官方文件](sources.md#source-E14)
 
@@ -410,7 +437,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/multimodal/evaluation/evaluate_video_mvbench.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/multimodal/evaluation/evaluate_video_mvbench.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 主机构造样本计分 / Ascend · 合成样本计分 (23141)
 
 [相关官方文件](sources.md#source-E15)
 
@@ -488,7 +515,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/zeroshot_gpt/evaluate.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/zeroshot_gpt/evaluate.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小样本评估 (294192) / Ascend · 小样本评估
 
 [相关官方文件](sources.md#source-D01)
 
@@ -501,7 +528,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/glue/finetune.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/glue/finetune.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小模型短程微调 (294022) / Ascend · 小模型短程微调
 
 [相关官方文件](sources.md#source-D02)
 
@@ -514,7 +541,9 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/race/finetune.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/race/finetune.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小模型短程微调 (294027) / Ascend · 三组种子数值对照 (23461)
+
+[昇腾三组种子数值对照](#ascend-numerics)
 
 [相关官方文件](sources.md#source-D03)
 
@@ -527,7 +556,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/orqa/evaluate_orqa.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/orqa/evaluate_orqa.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小样本检索 (306705) / Ascend · 小样本检索 (22860)
 
 [相关官方文件](sources.md#source-D04)
 
@@ -540,7 +569,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/orqa/supervised/finetune.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/orqa/supervised/finetune.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小模型短程微调 (306704) / Ascend · 小模型短程微调 (22856)
 
 [相关官方文件](sources.md#source-D05)
 
@@ -553,7 +582,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/vision/classification/classification.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/vision/classification/classification.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 批次回放对照 (300174) / Ascend · 小模型短程微调 (22391)
 
 [相关官方文件](sources.md#source-D06)
 
@@ -566,7 +595,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/vision/segmentation/finetune_segformer.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/vision/segmentation/finetune_segformer.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 小模型短程微调 (306680) / Ascend · 小模型短程微调 (22849)
 
 [相关官方文件](sources.md#source-D07)
 
@@ -592,7 +621,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/ensemble_classifier.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/ensemble_classifier.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 主机脚本 (293741) / Ascend · 主机脚本 (22373)
 
 [相关官方文件](sources.md#source-D12)
 
@@ -605,7 +634,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [tasks/msdp/main.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tasks/msdp/main.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 构造对话样本 (300160) / Ascend · 构造对话样本 (22392)
 
 [相关官方文件](sources.md#source-D09)
 
@@ -618,7 +647,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/academic_paper_scripts/detxoify_lm/finetune_gpt.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/academic_paper_scripts/detxoify_lm/finetune_gpt.py)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · NVIDIA / CUDA · 离线小模型生成 (306753) / Ascend · 离线小模型生成 (22875)
 
 [相关官方文件](sources.md#source-D10)
 
@@ -631,7 +660,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 
 [examples/academic_paper_scripts/sc21/run_figure_11.sh](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/examples/academic_paper_scripts/sc21/run_figure_11.sh)
 
-目前仅收录官方入口及相关脚本，尚无独立设备验收记录。
+[候选记录](../support/evidence/official-followup-20261229.json) · Ascend · 八卡缩小配置续训 (23066)
 
 [相关官方文件](sources.md#source-D11)
 
@@ -642,7 +671,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 <a id="official-unit-modules"></a>
 ## 候选源码单测明细
 
-候选源码按官方文件统计。CUDA 已核对 84 个，昇腾已核对 81 个。标为待补或待核的文件仅来自[历史台账](../support/evidence/official-snapshots-20261223.json)，不计入已核对数。仅在主机执行的断言只覆盖主机行为。
+候选源码按官方文件统计。CUDA 已核对 86 个，昇腾已核对 81 个。标为待补或待核的文件仅来自[历史台账](../support/evidence/official-snapshots-20261223.json)，不计入已核对数。仅在主机执行的断言只覆盖主机行为。
 
 昇腾已核对文件中，43 个与同设备的 torch_npu 逐进程核对用例及结果，36 个参照 PyTorch CUDA 用例，2 个参照 PyTorch CPU 主机端断言。见[首批记录](../support/evidence/official-ascend-modules-20261210.json)和[补充记录](../support/evidence/official-modules-20261223.json)。
 
@@ -659,7 +688,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 | <a id="unit-U005"></a>U005 | [data/test_preprocess_data.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/data/test_preprocess_data.py) | 2 | 2 | 2 个用例，1 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 2 个用例，1 个进程 · 参照 PyTorch CPU · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U006"></a>U006 | [data/test_preprocess_mmdata.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/data/test_preprocess_mmdata.py) | 1 | 1 | 1 个用例，1 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 1 个用例，1 个进程 · 参照 PyTorch CUDA · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U007"></a>U007 | [dist_checkpointing/models/test_bert_model.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_bert_model.py) | 4 | 17 | 17 个用例，8 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 17 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
-| <a id="unit-U008"></a>U008 | [dist_checkpointing/models/test_gpt_model.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_gpt_model.py) | 4 | 19 | 运行超时 | 19 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
+| <a id="unit-U008"></a>U008 | [dist_checkpointing/models/test_gpt_model.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_gpt_model.py) | 4 | 19 | 19 个用例，8 个进程 · [记录](../support/evidence/official-followup-20261229.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 19 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U009"></a>U009 | [dist_checkpointing/models/test_mamba.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_mamba.py) | 1 | 11 | 11 个用例，8 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 11 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U010"></a>U010 | [dist_checkpointing/models/test_mlp_glu.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_mlp_glu.py) | 1 | 4 | 4 个用例，8 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 4 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U011"></a>U011 | [dist_checkpointing/models/test_moe_experts.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/models/test_moe_experts.py) | 4 | 58 | 未收录 | 未收录 |
@@ -672,9 +701,9 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 | <a id="unit-U018"></a>U018 | [dist_checkpointing/test_local.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_local.py) | 5 | 36 | 36 个用例，8 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 36 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U019"></a>U019 | [dist_checkpointing/test_mapping.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_mapping.py) | 7 | 7 | 7 个用例，1 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 7 个用例，1 个进程 · 参照 PyTorch CUDA · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U020"></a>U020 | [dist_checkpointing/test_nonpersistent.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_nonpersistent.py) | 2 | 2 | 2 个用例，8 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 2 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
-| <a id="unit-U021"></a>U021 | [dist_checkpointing/test_optimizer.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_optimizer.py) | 6 | 41 | 运行超时 | 41 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
+| <a id="unit-U021"></a>U021 | [dist_checkpointing/test_optimizer.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_optimizer.py) | 6 | 41 | [分组 13+12+16，整文件超时](../support/evidence/official-followup-20261229.json) | 41 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U022"></a>U022 | [dist_checkpointing/test_replication.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_replication.py) | 2 | 18 | 18 个用例，8 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 18 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
-| <a id="unit-U023"></a>U023 | [dist_checkpointing/test_serialization.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_serialization.py) | 15 | 19 | 运行超时 | 19 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
+| <a id="unit-U023"></a>U023 | [dist_checkpointing/test_serialization.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_serialization.py) | 15 | 19 | 19 个用例，8 个进程 · [记录](../support/evidence/official-followup-20261229.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 19 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U024"></a>U024 | [dist_checkpointing/test_torch_dist.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/dist_checkpointing/test_torch_dist.py) | 2 | 2 | 2 个用例，8 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 2 个用例，8 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U025"></a>U025 | [distributed/test_finalize_model_grads.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/distributed/test_finalize_model_grads.py) | 1 | 2 | 2 个用例，2 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 2 个用例，2 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U026"></a>U026 | [distributed/test_grad_reduce_for_replicated_embedder.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/distributed/test_grad_reduce_for_replicated_embedder.py) | 1 | 1 | 1 个用例，8 个进程 · [记录](../support/evidence/official-cuda-modules-20261210.json) · [源码清单](../support/candidates/official-cuda-source-20261210.json) | 1 个用例，8 个进程 · 参照 PyTorch CUDA · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
@@ -699,7 +728,7 @@ Mamba 行统计低精度模型参数的变化。另查优化器的 FP32 主参�
 | <a id="unit-U045"></a>U045 | [inference/test_inference_utils.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/test_inference_utils.py) | 1 | 1 | 1 个用例，1 个进程 · [记录](../support/evidence/official-cuda-modules-20261210.json) · [源码清单](../support/candidates/official-cuda-source-20261210.json) | 1 个用例，1 个进程 · 参照 PyTorch CUDA · [记录](../support/evidence/official-ascend-modules-20261210.json) · [源码清单](../support/candidates/official-ascend-source-20261210.json) |
 | <a id="unit-U046"></a>U046 | [inference/test_scheduler.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/test_scheduler.py) | 1 | 1 | 1 个用例，1 个进程 · [记录](../support/evidence/official-cuda-modules-20261210.json) · [源码清单](../support/candidates/official-cuda-source-20261210.json) | 1 个用例，1 个进程 · 参照 PyTorch CUDA · [记录](../support/evidence/official-ascend-modules-20261210.json) · [源码清单](../support/candidates/official-ascend-source-20261210.json) |
 | <a id="unit-U047"></a>U047 | [inference/text_generation_controllers/test_encoder_decoder_text_generation_controller.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/text_generation_controllers/test_encoder_decoder_text_generation_controller.py) | 1 | 1 | 1 个用例，4 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 1 个用例，4 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
-| <a id="unit-U048"></a>U048 | [inference/text_generation_controllers/test_simple_text_generation_controller.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/text_generation_controllers/test_simple_text_generation_controller.py) | 4 | 6 | 6 个用例，4 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 未收录 |
+| <a id="unit-U048"></a>U048 | [inference/text_generation_controllers/test_simple_text_generation_controller.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/text_generation_controllers/test_simple_text_generation_controller.py) | 4 | 6 | 6 个用例，4 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | [两框架各 3/6 通过](../support/evidence/official-followup-20261229.json) |
 | <a id="unit-U049"></a>U049 | [inference/text_generation_controllers/test_vlm_text_generation_controller.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/inference/text_generation_controllers/test_vlm_text_generation_controller.py) | 1 | 1 | 1 个用例，1 个进程 · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) | 1 个用例，1 个进程 · 参照 torch_npu · [记录](../support/evidence/official-modules-20261223.json) · [源码清单](../support/candidates/official-sources-20261223.json) |
 | <a id="unit-U050"></a>U050 | [models/test_base_embedding.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/models/test_base_embedding.py) | 4 | 4 | 4 个用例，1 个进程 · [记录](../support/evidence/official-cuda-modules-20261210.json) · [源码清单](../support/candidates/official-cuda-source-20261210.json) | 未收录 |
 | <a id="unit-U051"></a>U051 | [models/test_bert_model.py](https://github.com/NVIDIA/Megatron-LM/blob/a845aa7e12b3a117e24c2352b9e3e60bad2e3a17/tests/unit_tests/models/test_bert_model.py) | 10 | 10 | 未收录 | 未收录 |
