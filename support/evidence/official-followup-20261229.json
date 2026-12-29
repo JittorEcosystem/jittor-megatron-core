@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-29",
+  "upstream_commit": "a845aa7e12b3a117e24c2352b9e3e60bad2e3a17",
+  "framework_commit": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+  "catalog_sha256": "623720fb29b4d204c5cf687aacb09daf82fb13eb00c8721648d34c6c19b5c460",
+  "published_pin_accepted": false,
+  "reviews": {
+    "cuda": {
+      "U008": {
+        "id": "U008",
+        "backend": "cuda",
+        "source": "tests/unit_tests/dist_checkpointing/models/test_gpt_model.py",
+        "source_sha256": "c231f525cec23ba0e2063faa11e3aa9e08bd26fe36241b0f6a2996b05049ed2a",
+        "world_size": 8,
+        "collected_cases": 19,
+        "fallback_count": 0,
+        "candidate_source_manifest_sha256": "0e6fbd4f537c4a47156942bb3008f033dca89e8fb8e695feb0a6cacf5298456e",
+        "raw_artifact_sha256": "e101971f0af49b31e4e4ff5f4e24572dd3769240eadfef2350c9b5de307c299c",
+        "rank_count": 16,
+        "rank_artifacts_sha256": "94f3cff8136bc32524055082aa2c54d7d1e2fe31cd288e675ffd8fa74d30fa08",
+        "case_ids_sha256": "e757e87c2c2fa4f05fd09aa19b9ab74247a796f976aacce4d2e608a11b83ae0c",
+        "adaptation_sha256": [
+          "b0b02c6ca1e87fed554769227420b88dafc767ce8afca360aa0b528732486289"
+        ],
+        "reference": "torch",
+        "audit": "2026-12-25",
+        "job_id": 299577
+      },
+      "U023": {
+        "id": "U023",
+        "backend": "cuda",
+        "source": "tests/unit_tests/dist_checkpointing/test_serialization.py",
+        "source_sha256": "725ee221d209d18de6ee165c466780592f81a8bc83992a38dc9fdb8b46788d53",
+        "world_size": 8,
+        "collected_cases": 19,
+        "fallback_count": 0,
+        "candidate_source_manifest_sha256": "95d1b805b65858686ca08b3d2c02fd466d4f12669f553e90caa3a99c1b223c3e",
+        "raw_artifact_sha256": "25cf222831582b3266e11b961d2544605cd15d07b6ab9e3b707088f5f5664d8c",
+        "rank_count": 16,
+        "rank_artifacts_sha256": "f4bf61c257a3e037a2462db1813f59f527013fb5c5337416abaf7b2c4a0923cb",
+        "case_ids_sha256": "634e06739315e9b748ec6ef6710bf6cc7adcef427fb7a4b5cb1318bb0e7cde6c",
+        "adaptation_sha256": [
+          "4346945f4f5356b723530adf6bbff4505b5160222eef434b905bca1676e634ca"
+        ],
+        "reference": "torch",
+        "audit": "2026-12-26",
+        "job_id": 304238
+      }
+    }
+  },
+  "grouped": {
+    "id": "U021",
+    "backend": "cuda",
+    "source": "tests/unit_tests/dist_checkpointing/test_optimizer.py",
+    "source_sha256": "6e55c80821b7f27768f96653996ca0b40cd70e7d392ad7a50d62c8c3bc83c022",
+    "world_size": 8,
+    "collected_cases": 41,
+    "fallback_count": 0,
+    "candidate_source_manifest_sha256": "95d1b805b65858686ca08b3d2c02fd466d4f12669f553e90caa3a99c1b223c3e",
+    "raw_artifact_sha256": "7c4014e26bff1ddc7f87c06c658e481a6e312bb5c01e288c08972521515124ae",
+    "rank_count": 48,
+    "rank_artifacts_sha256": "01000b018734c0cd5ba4efc44813ce097cc168f1e59a8df7291858315a0d7a94",
+    "case_ids_sha256": "f7ac1f74080813714f8014b4a18ad4a2270aea83295b1832847dde7a945264ef",
+    "adaptation_sha256": [
+      "474dfd560d85461797fa51f7108b334b236ae663b3b47b45610d213a2da22a1b"
+    ],
+    "reference": "torch",
+    "audit": "2026-12-26",
+    "job_id": 304193,
+    "groups": [
+      13,
+      12,
+      16
+    ]
+  },
+  "ledger_sha256": "fc2c65c8a8fe7c4c0e5400c51bf1c3d8a1b40ed0fc9a82f694187fdb4be14645",
+  "continuity": {
+    "uninterrupted": 55,
+    "checkpoint": 50,
+    "resumed": 5,
+    "comparison": "within_runtime",
+    "input": "reduced_synthetic",
+    "loss_precision": "logged",
+    "fallback_count": 0,
+    "cuda": [
+      {
+        "jobs": [
+          312100
+        ],
+        "audit_sha256": "3116dc2886ed28de3150795652f4838665723273ccacb7426f56ddc18938f54f",
+        "candidate_sha256": "d9bc84c4f42fd276089ba3a9a6afc600f04db6cec0dcfa5fdba6eeee9660364d",
+        "tasks": {
+          "T001": {
+            "job_id": 312100,
+            "model": 38,
+            "optimizer": 152,
+            "torch_sha256": "e73e77b82b35ac71dac87d2958a0158264ee137b13a07531e3e1c485cd00fc05",
+            "jittor_sha256": "35172fb0a16d6f394b9fbf4dc3b07a9a570bf6b1371f1116d9512b75359803f4"
+          },
+          "T002": {
+            "job_id": 312100,
+            "model": 28,
+            "optimizer": 112,
+            "torch_sha256": "e0bcab9ce6c89ebb90616205728833ccd974e1fbc484503e7e949d1d1b998371",
+            "jittor_sha256": "62834c26f578939d0d080f93e0e6c25f2d6a9fcb32d4409968ea417162509ed8"
+          },
+          "T003": {
+            "job_id": 312100,
+            "model": 58,
+            "optimizer": 232,
+            "torch_sha256": "43c116cb9506819a1dd99a708507ddf027c5d2989c280c6292d4000790c54589",
+            "jittor_sha256": "28c5705881bc86efdc9b035d7f4153d2b04a7989559ea355a9d9942f5b019183"
+          },
+          "T004": {
+            "job_id": 312100,
+            "model": 12,
+            "optimizer": 48,
+            "torch_sha256": "feb491096cfdee8896f259a55f28c71b5c940e6c98e923b18596be680bf1dccc",
+            "jittor_sha256": "28af6e0e530a108a08b7acef094c839de23145269ca9c44faa9dbbd7b1db8a2a"
+          },
+          "T005": {
+            "job_id": 312100,
+            "model": 114,
+            "optimizer": 456,
+            "torch_sha256": "36b58e66b462b7affa711f9ec33bad55240f2d298b210a9ba6cf88b9f7bf9ccd",
+            "jittor_sha256": "2ee4b8057fb1ad42b19a932204a55553068ecdbd495e24f5334b50b780151e85"
+          },
+          "T006": {
+            "job_id": 312100,
+            "model": 41,
+            "optimizer": 156,
+            "torch_sha256": "fc532a43a509376d35be68d56bb69d180c9f78c3f909e99388cbccca8cbdc665",
+            "jittor_sha256": "ead09727a2a20a3a6d7623ee1a24d20e238c1e0840b82ed34aa4916900bbfc35"
+          },
+          "T007": {
+            "job_id": 312100,
+            "model": 34,
+            "optimizer": 136,
+            "torch_sha256": "f9cc3d694c87b041ac59ddab80212ae4338cbb8c61591c90c6e18cfd06bfebe1",
+            "jittor_sha256": "f8241de40aebd20dfdd77d3dfc210a238ef1184b04792d57a88332153921292f"
+          },
+          "T008": {
+            "job_id": 312100,
+            "model": 77,
+            "optimizer": 152,
+            "torch_sha256": "2d6fbf4a561d2399e7d0bf7d85d3d29b345d4bf1a11a0aec398683ed47b33eb3",
+            "jittor_sha256": "a52eb350920bb480fdcbc8a045f885103a738b77396cea2f2335b7be5db20a48"
+          },
+          "T009": {
+            "job_id": 312100,
+            "model": 31,
+            "optimizer": 124,
+            "torch_sha256": "7dcf8721abfffbbcee8b030fcc4d8629b0d7c726770358a8bab1c80c97562b40",
+            "jittor_sha256": "422bc881839e2fe1ed902e2ce8d787dd79d473ffdb65ad84285c33236189cde2"
+          },
+          "T010": {
+            "job_id": 312100,
+            "model": 38,
+            "optimizer": 152,
+            "torch_sha256": "cd6c0b28329f5cb2125968521b5b6357dac2b3f7e5727e0b1b796740e46aa383",
+            "jittor_sha256": "3bb82409858912239c0db455f3d04f3e580372aab77a49bca323f9f8b43ad75c"
+          }
+        }
+      },
+      {
+        "jobs": [
+          312121
+        ],
+        "audit_sha256": "d031ddbe73717f036bae0f5c4d3f0961e2b26c44c59513ad21d4cacabbd8a2cb",
+        "candidate_sha256": "d9bc84c4f42fd276089ba3a9a6afc600f04db6cec0dcfa5fdba6eeee9660364d",
+        "tasks": {
+          "T001": {
+            "job_id": 312121,
+            "model": 38,
+            "optimizer": 152,
+            "torch_sha256": "634ed3cab4bc688fd428a79fb67654ec986f16df6b1dff400859825ebd8c8c9f",
+            "jittor_sha256": "b1b5c89134135d37ee17c4cfe9d21a064706e67e37663e61418b65cf215717d2"
+          },
+          "T002": {
+            "job_id": 312121,
+            "model": 28,
+            "optimizer": 112,
+            "torch_sha256": "02e5555a91fc7e93282c821b4db3c526f6bcca340109e9d17a4cf5424e580de0",
+            "jittor_sha256": "08dc21d789480c94cdadd237bbd45bee8ec91907336173eb2c590d431636848d"
+          },
+          "T003": {
+            "job_id": 312121,
+            "model": 58,
+            "optimizer": 232,
+            "torch_sha256": "1818613817ae8f8978305c1f6130153df62230829377ccf947288a29ab468e88",
+            "jittor_sha256": "a4c39c6ee740c1a681b72871366740c2945a4000a6f3d7dc1408b17ab70399c2"
+          },
+          "T004": {
+            "job_id": 312121,
+            "model": 12,
+            "optimizer": 48,
+            "torch_sha256": "cbd604cf907bf08a95f61dbe9aa7e6be53492065a74a0230f12cc652dc4d8580",
+            "jittor_sha256": "1eb63733c1609349abc6559124f5821b58db7a686b125c77864aeac28c6d30c3"
+          },
+          "T005": {
+            "job_id": 312121,
+            "model": 114,
+            "optimizer": 456,
+            "torch_sha256": "aa5ff79f3e51cbe86e0e8ceb776982585329ef347f87da2f32a5182712380898",
+            "jittor_sha256": "9912725302b5eea0e7498ca42bef79f86d8dc7f9a5961fc96bf38008562e54ed"
+          },
+          "T006": {
+            "job_id": 312121,
+            "model": 41,
+            "optimizer": 156,
+            "torch_sha256": "0e4a54f14065655b8eecc18dc552fa4abefcaa4401b8f3f5143a06a32df40480",
+            "jittor_sha256": "ac050fd22a7fd3224f24cde410389685cc432cd914796be18d38c198d2e39d27"
+          },
+          "T007": {
+            "job_id": 312121,
+            "model": 34,
+            "optimizer": 136,
+            "torch_sha256": "9cc5bba155f5c85553a48bbbab14d9ecbcfdd859e8bdd9f914266116b787f895",
+            "jittor_sha256": "dfbc77b47633049fe2be56ff8b15123d12d012db55df84544e9c26452453a49a"
+          },
+          "T008": {
+            "job_id": 312121,
+            "model": 77,
+            "optimizer": 152,
+            "torch_sha256": "367209c9f23c89b868acabdcff2133d6a119f8bb2129a14a06c91159bd4ffaa0",
+            "jittor_sha256": "6e42a41bb64a804b2d92aa2ff5157cc62da6f071cb99712516ca91ea8750fadc"
+          },
+          "T009": {
+            "job_id": 312121,
+            "model": 31,
+            "optimizer": 124,
+            "torch_sha256": "67b683f5fe8483a473343395045e2b49edea683bb5337211fe0a08415e8cb65d",
+            "jittor_sha256": "d55009b0eab6a75811820290ee2effbc62552b0c0d2d35ea7ff07c7cfc982d01"
+          },
+          "T010": {
+            "job_id": 312121,
+            "model": 38,
+            "optimizer": 152,
+            "torch_sha256": "1eb03bb4c214c229516eb6bfd9c54f7b9bb1879cf9584737c7871e2005124119",
+            "jittor_sha256": "b12c236d36721fab1295e950c84f5cfa375326142358a00bdacafb7d5b14f282"
+          }
+        }
+      }
+    ],
+    "ascend": [
+      {
+        "jobs": [
+          23238,
+          23251
+        ],
+        "audit_sha256": "245884314e1e5171d185c7e86bcb5e4a50be1f520eef99c7abc4afdbcbbd1d4e",
+        "candidate_sha256": "ab5cad1115971922a0e5fda56b69311182c53a8b7b0c0456ce317ecf1b81dd54",
+        "tasks": {
+          "T001": {
+            "job_id": 23238,
+            "model": 38,
+            "optimizer": 152,
+            "torch_sha256": "06744ce5b97e66982dd5faccbc08846b3a46d1579762bc8283845393c2a80b65",
+            "jittor_sha256": "ceb38ff6d5b47707581371f4107787aeb1b0c25ed973a5c41572fb3462051682"
+          },
+          "T002": {
+            "job_id": 23238,
+            "model": 28,
+            "optimizer": 112,
+            "torch_sha256": "c8e24d40dddd5b2c674ae44d1b1eced9ef90a9236c2d812d52678cf4f613cd10",
+            "jittor_sha256": "51d21988938f2f867c8d8fa065a0c431559c2153420876f36e96d1071e7e7356"
+          },
+          "T003": {
+            "job_id": 23251,
+            "model": 58,
+            "optimizer": 232,
+            "torch_sha256": "c272daaa577c88e5618283793989c38693ff29fccf0d420555f24523e6658455",
+            "jittor_sha256": "9a021577bc7c047b14cd6589d220143963b011d3302fa01ac9d1484d56c7f43e"
+          },
+          "T004": {
+            "job_id": 23238,
+            "model": 12,
+            "optimizer": 48,
+            "torch_sha256": "7b09a97bc22f4bbbfd0d2150b1e3c9ea44b06c7ec555028ca0c09a0117e6c4c9",
+            "jittor_sha256": "9b1e3fb51db47175aa34dbc4f0660dbca68409bc3d48ba3ce1eb31e6a03ce68c"
+          },
+          "T005": {
+            "job_id": 23238,
+            "model": 114,
+            "optimizer": 456,
+            "torch_sha256": "009c502ec1141a3c84538ff7605b16183d6a8c8f126cd9f90ef05f67382fd8c4",
+            "jittor_sha256": "9959fe6cc2c0ca9878b4bfaf625ecfd6b85c0f64f7df1513577ca87ab04a0810"
+          },
+          "T006": {
+            "job_id": 23238,
+            "model": 41,
+            "optimizer": 156,
+            "torch_sha256": "c32a6530392c61102192bc6dd717ab6fc311ccf947907f3dbde6a3d763dc0cc3",
+            "jittor_sha256": "93731dc3eddaa998143d0d7fc47d4b37ce81d50b4b078ba012bf685428fd18df"
+          },
+          "T007": {
+            "job_id": 23238,
+            "model": 34,
+            "optimizer": 136,
+            "torch_sha256": "7718cd9fc9f3bcc0fd879419ac25ed32a2e0d8e608400ad427e751ae41b7ddee",
+            "jittor_sha256": "25bed558d337a9780d01023dde1aa1b3e68eb73c66dcf2a598cbf45e0e8a6fea"
+          },
+          "T008": {
+            "job_id": 23238,
+            "model": 77,
+            "optimizer": 152,
+            "torch_sha256": "1d1a08f0452b8823401c19f69f0dd5fff8208e16c4a26f5bb71a9e587fff1aa1",
+            "jittor_sha256": "9173e67432d50984348988670cd89937525a8298bd6eda4983db87a13672d926"
+          },
+          "T009": {
+            "job_id": 23238,
+            "model": 31,
+            "optimizer": 124,
+            "torch_sha256": "0e68cafade4588b48c2548d5a4b93873418cf45a9f52c13870c52b5f1b8c9339",
+            "jittor_sha256": "7e106e66497c3908d52380182772237d10488ae0f1dd686381507c691bd69643"
+          },
+          "T010": {
+            "job_id": 23238,
+            "model": 38,
+            "optimizer": 152,
+            "torch_sha256": "e25b3841f252ba30011420fd79b4dc43178c7371634cb113020fb98d4d2b3005",
+            "jittor_sha256": "349a2657e0591684af0286656a8b9636c2163986419a080335b58da1c8de7ee0"
+          }
+        }
+      }
+    ]
+  },
+  "ascend_checks": {
+    "T002": {
+      "jobs": [
+        23439,
+        23440
+      ],
+      "baseline_job": 23355,
+      "baseline_route_mismatches": 299496,
+      "steps": 50,
+      "world_size": 8,
+      "rank_route_entries": 19660800,
+      "route_mismatches": 0,
+      "train_loss_records": 200,
+      "eval_loss_records": 16,
+      "second_run_grad_digests": 400,
+      "second_run_parameter_digests": 400,
+      "elementwise_steps": [
+        1,
+        2,
+        3,
+        5,
+        50
+      ],
+      "fallback_count": 0,
+      "source_sha256": "86e002a58628fd73782ad46f7853bad1ad6c8338688c2668a2e2853e3583269c",
+      "audit_sha256": "a0c0745d5f6a0ca79dba8e1e0a709cda0ee65fe2ac07b51422db8419fa4641f7",
+      "comparison_sha256": "5ebd65f4dd238da36e3e6951de2c9039c85e0b5521e416fad2a8356cc87ec9c1"
+    },
+    "D03": {
+      "jobs": [
+        23460,
+        23461
+      ],
+      "seeds": [
+        4321,
+        4322,
+        4323
+      ],
+      "steps_per_seed": 8,
+      "gradients": 432,
+      "parameters": 432,
+      "loss_records": 24,
+      "question_scores": 36,
+      "max_abs": 0,
+      "fallback_count": 0,
+      "source_sha256": "ccc7930aef79171605edf7479f91f5c2b07e75bd50a498749d50bebc6452959b",
+      "launcher_sha256": "553c51a762464c925f904f0c8be78d41a1109e9cce341d559494b289d3d98991",
+      "audit_sha256": "b87762537a086c38da9f55e9d808c082ed872762563d634dec6b33559fb4ed5d"
+    },
+    "U048": {
+      "job_id": 23436,
+      "world_size": 4,
+      "passed_per_rank": 3,
+      "collected_cases": 6,
+      "audit_sha256": "1313b7747378cc6a4d3a0ed9201a09db979282b6b63cbe24e54e6db5edceb788"
+    }
+  },
+  "devices": {
+    "cuda": {
+      "inventory_sha256": "1142988d27a3a6b56e6db1ac2fc4083d18470ba9f29b5791f0eee3fa5ea1d79e",
+      "workflows": {
+        "D01": {
+          "scope": "evaluation",
+          "audit_sha256": "9f97169e2e3cbac085cd376420abbb53c6bcea45104bb04bcdd301f655ed3294",
+          "job_id": 294192
+        },
+        "D02": {
+          "scope": "short_tuning",
+          "audit_sha256": "9f97169e2e3cbac085cd376420abbb53c6bcea45104bb04bcdd301f655ed3294",
+          "job_id": 294022
+        },
+        "D03": {
+          "scope": "short_tuning",
+          "audit_sha256": "9f97169e2e3cbac085cd376420abbb53c6bcea45104bb04bcdd301f655ed3294",
+          "job_id": 294027
+        },
+        "D04": {
+          "scope": "retrieval",
+          "audit_sha256": "124b789996fae97c5cbd8cb2d0322df824f2b37efefaa002c50019afedc88c15",
+          "job_id": 306705
+        },
+        "D05": {
+          "scope": "short_tuning",
+          "audit_sha256": "c1eba1bb45b6330709e5b914c0dc4ca7362d1c9f6da4160ee21c2bde7c76d359",
+          "job_id": 306704
+        },
+        "D06": {
+          "scope": "replay",
+          "audit_sha256": "ddb0c4aba0e51a882d880175b04c28cc88472a173e5c8afc3fe2b53fc0a0b977",
+          "job_id": 300174
+        },
+        "D07": {
+          "scope": "short_tuning",
+          "audit_sha256": "ce3e0a2a525a718d08e13bc14651dad663b2e7363651ac1b0b47a2d64be4fe50",
+          "job_id": 306680
+        },
+        "D09": {
+          "scope": "dialogue",
+          "audit_sha256": "ddb0c4aba0e51a882d880175b04c28cc88472a173e5c8afc3fe2b53fc0a0b977",
+          "job_id": 300160
+        },
+        "D10": {
+          "scope": "offline_gpt",
+          "audit_sha256": "1d35bb0805c8b01994706dd0ef59a724512e5457945d2103541f42d75bf415ec",
+          "job_id": 306753
+        },
+        "D12": {
+          "scope": "host",
+          "audit_sha256": "9f97169e2e3cbac085cd376420abbb53c6bcea45104bb04bcdd301f655ed3294",
+          "job_id": 293741
+        },
+        "E01": {
+          "scope": "checkpoint",
+          "audit_sha256": "9f97169e2e3cbac085cd376420abbb53c6bcea45104bb04bcdd301f655ed3294",
+          "job_id": 294159
+        },
+        "E02": {
+          "scope": "generation",
+          "audit_sha256": "ddb0c4aba0e51a882d880175b04c28cc88472a173e5c8afc3fe2b53fc0a0b977",
+          "job_id": 299619
+        },
+        "E04": {
+          "scope": "requests",
+          "audit_sha256": "9045d5d20e8abb81b55a344c31b9be4297c18cc20a566c61c2ad03198df19746"
+        },
+        "E05": {
+          "scope": "offline_llama",
+          "audit_sha256": "1c6348fbefe5ca8d7ccbfdd24fabf7d7e6158338aa06a7a261059a02835d5870",
+          "job_id": 306738
+        },
+        "E06": {
+          "scope": "generation",
+          "audit_sha256": "ddb0c4aba0e51a882d880175b04c28cc88472a173e5c8afc3fe2b53fc0a0b977",
+          "job_id": 299619
+        },
+        "E07": {
+          "scope": "preprocessing",
+          "audit_sha256": "5271ab97620b91b88994cc64bb5ef51969e481942d2534c9abec6c1a4fe62f5a",
+          "job_id": 306864
+        },
+        "E08": {
+          "scope": "host",
+          "audit_sha256": "ddb0c4aba0e51a882d880175b04c28cc88472a173e5c8afc3fe2b53fc0a0b977",
+          "job_id": 300174
+        },
+        "E09": {
+          "scope": "host",
+          "audit_sha256": "9f97169e2e3cbac085cd376420abbb53c6bcea45104bb04bcdd301f655ed3294",
+          "job_id": 293741
+        },
+        "E10": {
+          "scope": "conversion",
+          "audit_sha256": "9c4158e1085b880837592c7c1b299eefe137778b6a7624bbf37824397960924a",
+          "job_id": 306747
+        },
+        "E11": {
+          "scope": "compact_vlm",
+          "audit_sha256": "f3d8c6c57b244df9da28d5ecf9b510d2d52dd984798911b0a25ee5d83dcb2ca7",
+          "job_id": 306891
+        },
+        "E14": {
+          "scope": "host_scores",
+          "audit_sha256": "487bd0b07da86d283ea3ce0ad9d5d35024e3a54843756525d00b982d6b9bd0c4"
+        },
+        "E15": {
+          "scope": "host_scores",
+          "audit_sha256": "487bd0b07da86d283ea3ce0ad9d5d35024e3a54843756525d00b982d6b9bd0c4"
+        },
+        "E21": {
+          "scope": "conversion",
+          "audit_sha256": "9f97169e2e3cbac085cd376420abbb53c6bcea45104bb04bcdd301f655ed3294",
+          "job_id": 293841
+        }
+      },
+      "repeat_checks": [
+        {
+          "task": "T004",
+          "job_id": 312959,
+          "world_size": 1,
+          "repeats": 3,
+          "audit_sha256": "b430f283cbe070b0769c2514eb2fa07471cc57123b20b41c5ad42dc6511552f8"
+        }
+      ]
+    },
+    "ascend": {
+      "inventory_sha256": "18612aca2c351ffd171ce39d489865fd8595a0b43448ec83317b6e6d4a08842d",
+      "workflows": {
+        "D01": {
+          "scope": "evaluation",
+          "audit_sha256": "c74eb61a9bcb995bf54a265577938a9240bd5456025d3a3729c9f76a625e7c8a"
+        },
+        "D02": {
+          "scope": "short_tuning",
+          "audit_sha256": "c74eb61a9bcb995bf54a265577938a9240bd5456025d3a3729c9f76a625e7c8a"
+        },
+        "D03": {
+          "scope": "race",
+          "audit_sha256": "b87762537a086c38da9f55e9d808c082ed872762563d634dec6b33559fb4ed5d",
+          "job_id": 23461
+        },
+        "D04": {
+          "scope": "retrieval",
+          "audit_sha256": "0f88e29a0a2e3e4daaeac513dd0d856f5a7797c399050dcc156819e21f31cb93",
+          "job_id": 22860
+        },
+        "D05": {
+          "scope": "short_tuning",
+          "audit_sha256": "c9d382bf2da037892bfb52b7c94de158b6760dacbbe8945b038facbce20486d0",
+          "job_id": 22856
+        },
+        "D06": {
+          "scope": "short_tuning",
+          "audit_sha256": "e09ebb9736f4bde4cffa6f945df0760151222edf6f20db52eb50f78f0752b0ab",
+          "job_id": 22391
+        },
+        "D07": {
+          "scope": "short_tuning",
+          "audit_sha256": "18d82c6651b4760e4b6258e6071a069f8c39c11bd3032119d44e51e57f91c367",
+          "job_id": 22849
+        },
+        "D09": {
+          "scope": "dialogue",
+          "audit_sha256": "315f07fb49567d9399a7caef8e0f41cbaaabd860ea6f4aec6c2bb379cf340fd8",
+          "job_id": 22392
+        },
+        "D10": {
+          "scope": "offline_gpt",
+          "audit_sha256": "b82df7f24598ee3f1629e93e82da7405b839768e4ed0f0ccb3042d19f5bd4cf8",
+          "job_id": 22875
+        },
+        "D11": {
+          "scope": "compact_gpt",
+          "audit_sha256": "c441c70aad69ab4c76b8080155f0cc955fe07e10f8c335815ef32c9a76f663e5",
+          "job_id": 23066
+        },
+        "D12": {
+          "scope": "host",
+          "audit_sha256": "c74eb61a9bcb995bf54a265577938a9240bd5456025d3a3729c9f76a625e7c8a",
+          "job_id": 22373
+        },
+        "E01": {
+          "scope": "checkpoint",
+          "audit_sha256": "c74eb61a9bcb995bf54a265577938a9240bd5456025d3a3729c9f76a625e7c8a"
+        },
+        "E02": {
+          "scope": "generation",
+          "audit_sha256": "c74eb61a9bcb995bf54a265577938a9240bd5456025d3a3729c9f76a625e7c8a"
+        },
+        "E04": {
+          "scope": "requests",
+          "audit_sha256": "18d82c6651b4760e4b6258e6071a069f8c39c11bd3032119d44e51e57f91c367",
+          "job_id": 22832
+        },
+        "E05": {
+          "scope": "offline_llama",
+          "audit_sha256": "18d82c6651b4760e4b6258e6071a069f8c39c11bd3032119d44e51e57f91c367",
+          "job_id": 22844
+        },
+        "E06": {
+          "scope": "generation",
+          "audit_sha256": "c74eb61a9bcb995bf54a265577938a9240bd5456025d3a3729c9f76a625e7c8a"
+        },
+        "E07": {
+          "scope": "preprocessing",
+          "audit_sha256": "cceb0e10907c100122f736b6e9effee9fbeaca8ddbadb99c0882f64bdbe8b625",
+          "job_id": 22869
+        },
+        "E08": {
+          "scope": "host",
+          "audit_sha256": "58b838981f933f8d6c77741d971f39c96aae4f1cb37393521798a68032f5967f",
+          "job_id": 22392
+        },
+        "E09": {
+          "scope": "conversion",
+          "audit_sha256": "c74eb61a9bcb995bf54a265577938a9240bd5456025d3a3729c9f76a625e7c8a"
+        },
+        "E10": {
+          "scope": "conversion",
+          "audit_sha256": "3ff2bcbb0057f02f6c57d513ee0bd1fd0d7bb192e58e1002b1100f451c5e69cd",
+          "job_id": 22870
+        },
+        "E11": {
+          "scope": "compact_vlm",
+          "audit_sha256": "fe671c0c0881b4b468674251a6d85e653e4c8802595cdb536debf1ad168a3e11",
+          "job_id": 23022
+        },
+        "E14": {
+          "scope": "synthetic_scores",
+          "audit_sha256": "d03bf3820a9ad482346b10a237f1e5948246c0d7e990ebbc03f660d71f5df87d",
+          "job_id": 23141
+        },
+        "E15": {
+          "scope": "synthetic_scores",
+          "audit_sha256": "d03bf3820a9ad482346b10a237f1e5948246c0d7e990ebbc03f660d71f5df87d",
+          "job_id": 23141
+        },
+        "E21": {
+          "scope": "conversion",
+          "audit_sha256": "c74eb61a9bcb995bf54a265577938a9240bd5456025d3a3729c9f76a625e7c8a"
+        }
+      },
+      "repeat_checks": [
+        {
+          "task": "T001",
+          "job_id": 23338,
+          "world_size": 8,
+          "audit_sha256": "f843e0b14cf68c2b05673002acd3154cb21bbc09b7e26d4360b5b452596f3226"
+        },
+        {
+          "task": "T006",
+          "job_id": 23339,
+          "world_size": 8,
+          "audit_sha256": "47609abbe36f02437f2694fc838649319178a9f196c273579a5746cfb31a824f"
+        },
+        {
+          "task": "T006",
+          "job_id": 23341,
+          "world_size": 8,
+          "audit_sha256": "eb57b53dc28badba979316deca917b6d9944ea69853082ad7d250a3aaee0043b"
+        }
+      ]
+    }
+  },
+  "source_index_sha256": "ba8cec8ba6234be0ea866927ecc38367230a98e0f34faea73ce9e3409d0cc807",
+  "prior_snapshot_sha256": "3121a53cd82fca643011423011e1f5709f3c4888bb7be038cb7fb016d9ac4221"
+}

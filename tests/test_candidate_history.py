@@ -13,10 +13,11 @@ class CandidateHistory(unittest.TestCase):
     def setUp(self):
         self.data = matrix.read("support/results.json")
         self.history = matrix.read(self.data["candidate_history"]["path"])
+        self.batch = matrix.read(self.data["candidate_followup"]["path"])
 
     def test_counts_distinguish_reports_from_reviewed_modules(self):
         _, _, data = matrix.load()
-        for backend, totals in (("cuda", (84, 84, 0)), ("ascend", (81, 81, 0))):
+        for backend, totals in (("cuda", (84, 86, 0)), ("ascend", (81, 81, 0))):
             device = self.history["devices"][backend]
             count = data["unit_subtask_summary"][backend]["fully_verified_candidate"]
             self.assertEqual((len(device["reported_ids"]), count, len(device["pending_evidence"])), totals)
@@ -53,6 +54,64 @@ class CandidateHistory(unittest.TestCase):
         short = self.history["short_training"]["ascend"]
         self.assertEqual(len(short["tasks"]), 10)
         self.assertEqual(sum(v["file_count"] for v in short["tasks"].values()), 1008)
+
+    def test_whole_files_and_grouped_runs_are_separate(self):
+        retries = self.batch["reviews"]["cuda"]
+        self.assertEqual(set(retries), {"U008", "U023"})
+        self.assertEqual(sum(r["collected_cases"] for r in retries.values()), 38)
+        modules = {(r["backend"], r["task_id"]): r for r in self.data["unit_subtask_results"]}
+        for tid in retries:
+            self.assertEqual(modules["cuda", tid]["status"], "fully_verified_candidate")
+        self.assertEqual(modules["cuda", "U021"]["status"], "unverified")
+        self.assertEqual(modules["ascend", "U048"]["status"], "unverified")
+        self.assertEqual(self.batch["grouped"]["groups"], [13, 12, 16])
+
+    def test_resume_receipts_and_workflow_scope(self):
+        for backend, runs, records in (("cuda", 2, 23), ("ascend", 1, 24)):
+            trials = self.batch["continuity"][backend]
+            self.assertEqual(len(trials), runs)
+            for trial in trials:
+                tasks = trial["tasks"].values()
+                self.assertEqual(sum(t["model"] for t in tasks), 471)
+                self.assertEqual(sum(t["optimizer"] for t in tasks), 1720)
+            examples = self.batch["devices"][backend]["workflows"]
+            self.assertEqual(len(examples), records)
+            self.assertEqual(examples["D12"]["scope"], "host")
+        self.assertEqual(self.batch["continuity"]["ascend"][0]["tasks"]["T003"]["job_id"], 23251)
+
+    def test_reject_incomplete_followup(self):
+        original = matrix.read
+        path = self.data["candidate_followup"]["path"]
+        for field in ("missing_task", "fallback", "group", "missing_rank", "comparison", "promote"):
+            batch = original(path)
+            if field == "missing_task":
+                del batch["continuity"]["cuda"][0]["tasks"]["T003"]
+            elif field == "fallback":
+                batch["continuity"]["fallback_count"] = 1
+            elif field == "group":
+                batch["grouped"]["groups"].pop()
+            elif field == "missing_rank":
+                batch["reviews"]["cuda"]["U023"]["rank_count"] -= 1
+            elif field == "comparison":
+                batch["continuity"]["comparison"] = "cross_runtime"
+            else:
+                batch["published_pin_accepted"] = True
+            with tempfile.TemporaryDirectory() as folder:
+                receipt = Path(folder) / "batch.json"
+                receipt.write_text(json.dumps(batch), encoding="utf-8")
+                record = original("support/results.json")
+                record["candidate_followup"] = dict(path=str(receipt), sha256=hashlib.sha256(receipt.read_bytes()).hexdigest())
+                for row in record["unit_subtask_results"]:
+                    for ref in row["evidence"]:
+                        if ref["path"] == path:
+                            ref["path"] = str(receipt)
+
+                def edited(name):
+                    return record if name == "support/results.json" else original(name)
+
+                with self.subTest(field=field), patch.object(matrix, "read", edited):
+                    with self.assertRaises(AssertionError):
+                        matrix.load()
 
     def test_rejected_changes(self):
         original = matrix.read
@@ -108,4 +167,10 @@ class CandidateHistory(unittest.TestCase):
             self.assertIn(short, page)
             self.assertIn("#short-training", pages["docs/support" + ext])
             self.assertIn("81/109", pages["docs/support" + ext])
-            self.assertIn("84/109", pages["docs/support" + ext])
+            self.assertIn("86/109", pages["docs/support" + ext])
+            self.assertIn("13+12+16", page)
+            self.assertIn("#checkpoint-continuity", pages["docs/support" + ext])
+            self.assertIn("#ascend-numerics", pages["docs/support" + ext])
+            self.assertIn("19,660,800", page)
+            self.assertIn("23461", page)
+            self.assertIn("3/6", page)

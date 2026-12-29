@@ -29,7 +29,7 @@
     "cuda": "0/11",
     "ascend": "0/11",
     "official_unit_modules": {
-      "cuda": "84/109",
+      "cuda": "86/109",
       "ascend": "81/109"
     },
     "published_pin_accepted": false

@@ -22,6 +22,29 @@ TYPES = {
 }
 
 
+# Scopes describe the part of a workflow exercised by a candidate.
+WORKFLOW_SCOPES = {
+    "checkpoint": ("小模型训练与检查点", "Small model and checkpoint"),
+    "generation": ("小模型生成", "Small-model generation"),
+    "requests": ("进程内请求", "In-process requests"),
+    "offline_llama": ("离线 Llama 参考", "Offline Llama reference"),
+    "preprocessing": ("小规模预处理", "Small preprocessing run"),
+    "host": ("主机脚本", "Host script"),
+    "conversion": ("权重转换", "Weight conversion"),
+    "compact_vlm": ("小模型合成输入", "Small model with synthetic inputs"),
+    "host_scores": ("主机构造样本计分", "Host scoring on fixtures"),
+    "synthetic_scores": ("合成样本计分", "Synthetic sample scoring"),
+    "evaluation": ("小样本评估", "Small evaluation sample"),
+    "short_tuning": ("小模型短程微调", "Short fine-tuning run"),
+    "race": ("三组种子数值对照", "Three-seed comparison"),
+    "retrieval": ("小样本检索", "Small retrieval sample"),
+    "replay": ("批次回放对照", "Batch replay comparison"),
+    "dialogue": ("构造对话样本", "Dialogue fixtures"),
+    "offline_gpt": ("离线小模型生成", "Small offline GPT run"),
+    "compact_gpt": ("八卡缩小配置续训", "Reduced eight-device resume"),
+}
+
+
 def anchor(name):
     return f'<a id="{name}"></a>'
 
@@ -47,6 +70,9 @@ class Pages:
         self.index = index
         self.history = index["history"]
         self.snapshot = data["candidate_history"]["path"]
+        self.batch = index["followup"]
+        self.receipts = data["candidate_followup"]["path"]
+        self.workflows = {b: d["workflows"] for b, d in self.batch["devices"].items()}
         self.groups = index["groups"]
         self.n = index["counts"]
         self.base = index["lock"]["repository"]
@@ -113,16 +139,16 @@ class Pages:
         validation = self.file("validation")
         out += [anchor("candidate-progress"), "## " + self.tr("候选源码验证进度", "Candidate validation progress"), ""]
         for backend, device in (("cuda", "CUDA"), ("ascend", "Ascend")):
-            state = self.history["devices"][backend]
-            count = len(state["reported_ids"])
             reviewed = self.counts[backend]
-            pending = len(state["pending_evidence"])
             out.append(self.tr(
-                f"- **{device}** · 截至 {state['as_of']}，台账登记 {count}/{modules} 个单测文件，[已核对 {reviewed} 个]({validation}#official-unit-modules)，{pending} 个待补证据。",
-                f"- **{device}** · As of {state['as_of']}, the ledger lists {count}/{modules} unit files. [Reviewed files]({validation}#official-unit-modules) total {reviewed}, with {pending} awaiting evidence."))
+                f"- **{device}** · 截至 {self.batch['as_of']}，[单测整文件已核对 {reviewed}/{modules}]({validation}#official-unit-modules)，剩余 {modules-reviewed} 个。另有 {len(self.workflows[backend])} 组示例记录。",
+                f"- **{device}** · As of {self.batch['as_of']}, [reviewed {reviewed}/{modules} whole unit files]({validation}#official-unit-modules), with {modules-reviewed} outstanding. {len(self.workflows[backend])} workflows have separate records."))
         out += ["", self.tr(
-            f"两端各有 10 个预训练入口的[短程训练记录]({validation}#short-training)。这些试跑采用小模型，训练 2 步后从检查点续训 1 步。下表按固定版本的完整验收标准单独统计。",
-            f"Both devices have [short training records]({validation}#short-training) for ten pretraining scripts. These small runs trained for two steps and resumed for one. The tables below use the full pinned acceptance protocol."), ""]
+            f"CUDA [U021]({validation}#unit-U021) 分三组跑完 41 个用例，未计入整文件数。示例记录包含主机脚本和缩小配置，具体范围见各任务行。",
+            f"CUDA [U021]({validation}#unit-U021) ran 41 cases in three groups and is excluded from whole-file counts. Workflow records include host scripts and reduced configurations. See the scope for each row."), "",
+            self.tr(
+            f"两端各 10 个预训练入口均完成[小模型续训对照]({validation}#checkpoint-continuity)。另见[昇腾 GPT 与 RACE 数值对照]({validation}#ascend-numerics)和[早期短程记录]({validation}#short-training)。",
+            f"Ten pretraining scripts on each platform completed [small-model resume checks]({validation}#checkpoint-continuity). See [Ascend GPT and RACE comparisons]({validation}#ascend-numerics) and [earlier short runs]({validation}#short-training)."), ""]
         blocks = [
             ("单测与官方预训练入口", "Unit tests and pretraining entry points", list(self.baseline)),
             ("训练、推理与部署示例", "Training, inference and deployment examples",
@@ -153,8 +179,10 @@ class Pages:
                             count = self.counts[chip]
                             cell += "<br>" + self.tr(f"候选已核 {count}/{modules}", f"Candidate reviewed {count}/{modules}")
                         elif tid in self.baseline:
-                            label = ("短程训练已记录", "Short run recorded")
-                            cell += "<br>" + self.tr(*label)
+                            cell += "<br>" + self.tr("小模型续训 50+5 步", "Small model, 50+5 steps")
+                        elif tid in self.workflows[chip]:
+                            scope = self.workflows[chip][tid]["scope"]
+                            cell += "<br>" + self.tr(*WORKFLOW_SCOPES[scope])
                     cells.append(cell)
                 out.append("| " + " | ".join([link, *cells]) + " |")
             out.append("")
@@ -171,6 +199,12 @@ class Pages:
                     "manifest_pending": ("待核源码清单", "Manifest pending"),
                 }[pending["level"]]
                 return f"[{self.tr(*label)}](../{self.snapshot})"
+            if backend == "cuda" and tid == self.batch["grouped"]["id"]:
+                return self.tr(f"[分组 13+12+16，整文件超时](../{self.receipts})",
+                               f"[Groups of 13+12+16, whole file timed out](../{self.receipts})")
+            if backend == "ascend" and tid == "U048":
+                return self.tr(f"[两框架各 3/6 通过](../{self.receipts})",
+                               f"[3/6 passed in each runtime](../{self.receipts})")
             if backend == "cuda" and tid in self.history["cuda_followup"]["timeouts"]:
                 return self.tr("运行超时", "Timed out")
             return self.tr("未收录", "No record")
@@ -219,6 +253,41 @@ class Pages:
                             f"[Short run data and receipt digests](../{self.snapshot})"), ""]
         return out
 
+    def followup_summary(self):
+        trial = self.batch["continuity"]
+        out = [anchor("checkpoint-continuity"), "## " + self.tr("小模型检查点续训", "Small-model checkpoint continuity"), "",
+               self.tr(f"[查看各入口回执摘要及候选源码哈希](../{self.receipts})",
+                       f"[Receipts and candidate source hashes by entry point](../{self.receipts})"), "",
+               self.tr("在每个框架内，分别比较连续训练 55 步与从第 50 步检查点恢复后再训练 5 步的结果。每轮 10 个入口的模型张量、优化器张量逐项相同，最后 5 步的损失在日志精度下一致。Jittor 回退为零。使用小模型和构造样本，未按原规模验收，也未逐项比较两个框架的全部训练状态。",
+                       "Each runtime compared 55 continuous steps with five more steps after restoring step 50. For all ten entries per trial, model and optimizer tensors matched exactly and the last five losses matched at log precision. Jittor recorded zero fallbacks. These small synthetic runs cover neither full-size acceptance nor every training state across runtimes."), "",
+               self.tr("| 设备 | 作业 | 每个框架的入口数 | 模型张量 | 优化器张量 |",
+                       "| Device | Jobs | Entries per runtime | Model tensors | Optimizer tensors |"),
+               "|---|---|---:|---:|---:|"]
+        for backend in self.workflows:
+            for run in trial[backend]:
+                jobs = ", ".join(map(str, run["jobs"]))
+                tasks = run["tasks"].values()
+                model = sum(t["model"] for t in tasks)
+                optimizer = sum(t["optimizer"] for t in tasks)
+                out.append(f"| {DEVICES[backend]} | {jobs} | {len(tasks)} | {model} | {optimizer} |")
+        out += ["", self.tr(
+            "昇腾 ICT 使用 23251 重跑的两端结果。另在八卡上检查 BERT 和 T5 的恢复状态，各框架 8 个进程全部一致。T5 的 Jittor 进程启用了 HCCL 确定性计算。",
+            "Ascend ICT uses both runtimes from retry 23251. Separate BERT and T5 restore checks matched on all eight ranks in each runtime. Jittor used deterministic HCCL for T5."), "",
+            self.tr("CUDA 两轮独立启动之间，Jittor Mamba 的末五步损失最大差为 0.000018。另在 RTX 4090 上为该形状固定一个 Triton 反向内核配置，三个独立进程的模型、优化器和日志损失在各框架内均可复现。",
+                    "Across two independent CUDA trials, Jittor Mamba logged a maximum loss difference of 0.000018 over the last five steps. In a separate RTX 4090 check, fixing one Triton backward kernel configuration for the tested shape in Jittor gave reproducible model, optimizer and logged losses within each runtime over three launches."), "",
+            anchor("ascend-numerics"), "## " + self.tr("昇腾跨框架数值对照", "Cross-runtime numerical comparisons on Ascend"), ""]
+        moe = self.batch["ascend_checks"]["T002"]
+        race = self.batch["ascend_checks"]["D03"]
+        out += [self.tr(
+            f"- [GPT 四专家模型](#task-T002)在八卡上训练 {moe['steps']} 步。保留 PyTorch 默认 AdamW 和范数计算，调整 Jittor 候选的 FP32 更新及范数归约顺序。两轮各有 {moe['rank_route_entries']:,} 条按进程统计的专家选择记录，差异由原先的 {moe['baseline_route_mismatches']:,} 条降至零。训练和评估损失一致。第二轮逐步核对梯度、参数摘要各 {moe['second_run_grad_digests']} 份，并在第 1、2、3、5、50 步逐元素抽查。未逐步核对优化器内部状态。",
+            f"- [Four-expert GPT](#task-T002) ran for {moe['steps']} steps on eight devices. PyTorch retained its default AdamW and norms. Adjusting the order of FP32 updates and norm reductions in the Jittor candidate reduced routing mismatches from {moe['baseline_route_mismatches']:,} to zero across {moe['rank_route_entries']:,} rank-level decisions in each of two trials. Training and evaluation losses matched. The second trial compared {moe['second_run_grad_digests']} gradient and parameter digests each, sampling elements at steps 1, 2, 3, 5 and 50. Optimizer internals were not checked at every step."),
+            self.tr(
+            f"- [RACE](#task-D03) 适配旧接口并启用确定性计算。两轮各用三个种子，每个种子训练 {race['steps_per_seed']} 步。每轮的 {race['gradients']} 份梯度、{race['parameters']} 份更新后参数、{race['loss_records']} 条损失和 {race['question_scores']} 道合成题的选项分数均一致。未测真实语料准确率。",
+            f"- [RACE](#task-D03) used adapted legacy interfaces and deterministic execution. Two trials ran three seeds for {race['steps_per_seed']} steps each. Each trial matched {race['gradients']} gradients, {race['parameters']} updated parameters, {race['loss_records']} losses and option scores for {race['question_scores']} synthetic questions. Real-data accuracy was not measured."), "",
+            self.tr("两项均使用构造输入和候选实现，Jittor 回退为零。另有 [U048](#unit-U048) 在两个框架上均未通过，涉及精确浮点断言和首步生成结束符。",
+                    "Both comparisons used synthetic inputs and candidate implementations with zero Jittor fallbacks. Separately, [U048](#unit-U048) failed on both runtimes due to an exact floating-point assertion and first-step end tokens."), ""]
+        return out
+
     def validation(self):
         out = self.head("validation", "验证记录", "Validation records")
         out += [self.tr("设备表只展示固定版本的验收结果。候选源码与正式版本分开记录。",
@@ -229,6 +298,7 @@ class Pages:
         out += [self.tr(
             "[直接查看候选源码的单测明细](#official-unit-modules)",
             "[Jump to candidate unit test records](#official-unit-modules)"), ""]
+        out += self.followup_summary()
         out += self.training_summary()
         for tid, task in self.tasks.items():
             path = self.official(tid)
@@ -238,15 +308,32 @@ class Pages:
                 out += [self.tr(f"全部 {self.n['modules']} 个模块的必测用例通过后，才计为套件通过。[查看候选源码逐文件结果](#official-unit-modules)。",
                                 f"Acceptance requires all mandatory cases in {self.n['modules']} modules. [Candidate results by file](#official-unit-modules)."), ""]
             elif tid in self.baseline:
-                out += [self.tr("[查看此入口的短程训练记录](#short-training)",
-                                "[View short training runs](#short-training)"), ""]
+                out += [self.tr("[小模型续训对照](#checkpoint-continuity) · [早期短程训练](#short-training)",
+                                "[Small-model resume checks](#checkpoint-continuity) · [Earlier short runs](#short-training)"), ""]
+                if tid == "T002":
+                    out += [self.tr("[昇腾八卡数值对照](#ascend-numerics)",
+                                    "[Eight-device Ascend comparison](#ascend-numerics)"), ""]
                 p = self.baseline[tid]["protocol"]
                 steps, resume = p["training_steps"], p["continuation_steps"]
                 out += [self.tr(f"按官方配置训练 {steps} 步，至少评估一次，保存检查点后用新进程续训 {resume} 步。与原生 PyTorch 对照损失、参数更新及恢复结果。",
                                 f"Train for {steps} steps, evaluate at least once, save a checkpoint and resume for {resume} steps in a new process. Compare loss, updates and restored state against native PyTorch."), ""]
             else:
-                out += [self.tr("目前仅收录官方入口及相关脚本，尚无独立设备验收记录。",
-                                "The official entry and related files are indexed. No device verification has been recorded for this workflow."), ""]
+                scopes = []
+                for chip, entries in self.workflows.items():
+                    if tid in entries:
+                        entry = entries[tid]
+                        label = self.tr(*WORKFLOW_SCOPES[entry["scope"]])
+                        job = f" ({entry['job_id']})" if "job_id" in entry else ""
+                        scopes.append(f"{DEVICES[chip]} · {label}{job}")
+                if scopes:
+                    out += [self.tr(f"[候选记录](../{self.receipts})", f"[Candidate records](../{self.receipts})")
+                            + " · " + " / ".join(scopes), ""]
+                    if tid == "D03":
+                        out += [self.tr("[昇腾三组种子数值对照](#ascend-numerics)",
+                                        "[Three-seed Ascend comparison](#ascend-numerics)"), ""]
+                else:
+                    out += [self.tr("目前仅收录官方入口及相关脚本，尚无独立设备验收记录。",
+                                    "The official entry and related files are indexed. No device verification has been recorded for this workflow."), ""]
             if tid in self.groups:
                 out += [f"[{self.tr('相关官方文件','Related upstream files')}]({self.file('sources')}#source-{tid})", ""]
             variants = [f"[{k}]({self.file('sources')}#config-{k})" for k, rows in self.families.items()
