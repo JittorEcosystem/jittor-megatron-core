@@ -106,6 +106,39 @@ class Navigation(unittest.TestCase):
             for name, (path, number) in self.info["named"].items():
                 self.assertIn(f"{path}#L{number})", sources, name)
 
+    def test_device_links_show_the_same_result_as_the_detail_page(self):
+        for suffix, ok, small, partial, host, failed, pending in (
+            (".md", "已验证", "小模型", "部分验证", "仅主机验证", "未通过", "未验证"),
+            (".en.md", "Verified", "Small model", "Partially verified", "Host only", "Failed", "Unverified"),
+        ):
+            support = self.pages[ROOT / "docs" / ("support" + suffix)]
+            validation = self.pages[ROOT / "docs" / ("validation" + suffix)]
+            rows = [line for line in support.splitlines() if line.startswith("| [")]
+            cells = {}
+            for task, line in zip(self.tasks.values(), rows):
+                tid = task["catalog_id"]
+                values = LINK.sub(r"\1", line).split(" | ")[1:]
+                values[-1] = values[-1].removesuffix(" |")
+                cells[tid] = values
+                self.assertEqual(values[1], pending)
+                section = validation.split(f'id="task-{tid}"')[1].split('<a id=')[0]
+                self.assertIn("| " + " | ".join(values) + " |", section, tid)
+            for chip, count in ((0, 86), (2, 81)):
+                self.assertIn(f"{partial}<br>{count}/109", cells["U-ALL"][chip])
+                for tid in [k for k in cells if k.startswith("T")] + ["E12", "E13"]:
+                    self.assertIn(f"{ok}<br>{small}", cells[tid][chip])
+                self.assertTrue(cells["E08"][chip].startswith(host))
+                self.assertTrue(cells["E05"][chip].startswith(partial))
+                self.assertEqual(cells["E20"][chip], pending)
+            self.assertTrue(cells["E03"][0].startswith(failed))
+            self.assertTrue(cells["E03"][2].startswith(ok))
+            self.assertIn("official-workflows-20261230.json", validation)
+            self.assertIn("320033", validation)
+            self.assertIn("23897", validation)
+            self.assertIn('id="release-acceptance"', validation)
+            unit = next(line for line in validation.splitlines() if 'id="unit-U064"' in line)
+            self.assertIn(host, unit)
+
     def test_unit_links_and_reference_scope(self):
         expected = {t["id"] for t in support_matrix.read("support/scope.json")["unit_subtasks"]}
         for suffix in (".md", ".en.md"):

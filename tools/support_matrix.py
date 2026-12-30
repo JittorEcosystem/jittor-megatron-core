@@ -79,6 +79,51 @@ def check_followup(data, catalog_hash, children, frozen):
     return batch
 
 
+def check_workflows(data, previous):
+    """Verify paired, reduced runs independently of the release acceptance list."""
+    ref = data["candidate_workflows"]
+    assert hashlib.sha256((ROOT / ref["path"]).read_bytes()).hexdigest() == ref["sha256"]
+    batch = read(ref["path"])
+    assert batch["published_pin_accepted"] is False
+    for field in ("upstream_commit", "framework_commit"):
+        assert batch[field] == data[field]
+    sources = read("support/source-index.json")["groups"]
+    assert set(batch["devices"]) == set(BACKENDS)
+    for backend, device in batch["devices"].items():
+        assert digest(device["audit_sha256"])
+        passed, failed = device["workflows"], device["failures"]
+        assert passed.keys().isdisjoint(failed)
+        assert (passed.keys() | failed.keys()).isdisjoint(previous["devices"][backend]["workflows"])
+        for tid, entry in {**passed, **failed}.items():
+            # E12 and E11 share the upstream multimodal training driver.
+            group = sources["E11" if tid == "E12" else tid]
+            runs = entry["runs"] if tid in passed else [entry]
+            assert runs
+            for r in runs:
+                assert digest(r["sha256"]) and group[r["source"]] == r["sha256"]
+                assert r["job"] > 0 and all(digest(r[k]) for k in ("driver_sha256", "torch_sha256", "jittor_sha256"))
+                if tid in failed:
+                    assert r["reason"] and "runs" not in r
+                    continue
+                assert r["fallbacks"] == 0 and all(digest(v) for v in r["patches"].values())
+                if tid == "E12":
+                    assert entry["scope"] == "sft" and digest(r["initial_sha256"])
+                    assert (r["projector_steps"], r["sft_steps"], r["changed_per_step"], r["tensors"]) == (2, 6, 12, 29)
+                    assert r["reloaded_loss_error"] == 0
+                    assert all(0 <= r[k] <= 1e-6 for k in ("sft_max_loss_error", "sft_max_grad_error", "sft_max_weight_error"))
+                elif tid == "E13":
+                    assert entry["scope"] == "vlm_generation" and digest(r["initial_sha256"])
+                    assert r["variant"] in ("mcore", "legacy") and r["adapters"]
+                    assert r["samples"] == 4 and r["matched_tokens"] == 16 and 0 <= r["max_logits_error"] <= 1e-6
+                elif tid == "E03":
+                    assert entry["scope"] == "dynamic" and digest(r["checkpoint"])
+                    assert r["orders"] == ["normal", "reverse", "repeat"] and r["matched_tokens"] == 24
+                    assert r["scores_per_run"] == 402432 and 0 <= r["max_logits_error"] <= 1e-3
+                else:
+                    raise AssertionError(f"Unknown workflow {tid}")
+    return batch
+
+
 def history(data, catalog_hash, children, frozen, batch):
     ref = data["candidate_history"]
     assert hashlib.sha256((ROOT / ref["path"]).read_bytes()).hexdigest() == ref["sha256"]
@@ -260,6 +305,7 @@ def pages():
     index = inspect_sources(ROOT)
     index["history"] = read(data["candidate_history"]["path"])
     index["followup"] = read(data["candidate_followup"]["path"])
+    index["workflows"] = check_workflows(data, index["followup"])
     return render(read("support/tasks.json"), scope, data, index)
 
 
@@ -270,7 +316,7 @@ def main():
     for name, text in pages().items():
         path = ROOT / name
         if args.update:
-            path.write_text(text, encoding="utf8")
+            path.write_text(text, encoding="utf8", newline="\n")
         else:
             assert path.read_text(encoding="utf-8") == text, name + " is stale"
     print("Official navigation entries:", len(read("support/tasks.json")), "· frozen acceptance tasks:", len(read("support/scope.json")["tasks"]))
