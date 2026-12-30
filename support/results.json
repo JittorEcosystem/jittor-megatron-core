@@ -3960,5 +3960,9 @@
   "candidate_followup": {
     "path": "support/evidence/official-followup-20261229.json",
     "sha256": "c3847b52e0b6775a4788a45ed3e414787f97fd10c2e93c65dd186073f79bc500"
+  },
+  "candidate_workflows": {
+    "path": "support/evidence/official-workflows-20261230.json",
+    "sha256": "2d236f460cc80a6de00cab2635308acdef7abac6977976c241bff1e80c337e2a"
   }
 }

@@ -79,6 +79,22 @@ class CandidateHistory(unittest.TestCase):
             self.assertEqual(examples["D12"]["scope"], "host")
         self.assertEqual(self.batch["continuity"]["ascend"][0]["tasks"]["T003"]["job_id"], 23251)
 
+    def test_workflow_receipts_do_not_promote_failed_or_incomplete_runs(self):
+        verified = matrix.check_workflows(self.data, self.batch)["devices"]
+        self.assertEqual(set(verified["cuda"]["workflows"]), {"E12", "E13"})
+        self.assertEqual(set(verified["cuda"]["failures"]), {"E03"})
+        self.assertEqual(set(verified["ascend"]["workflows"]), {"E03", "E12", "E13"})
+        runs = verified["ascend"]["workflows"]["E13"]["runs"]
+        self.assertEqual([r["variant"] for r in runs], ["mcore", "legacy"])
+        path = self.data["candidate_workflows"]["path"]
+        for key, value in (("fallbacks", 1), ("matched_tokens", 23), ("torch_sha256", ""), ("sha256", "0" * 64)):
+            batch = matrix.read(path)
+            batch["devices"]["ascend"]["workflows"]["E03"]["runs"][0][key] = value
+            original = matrix.read
+            with self.subTest(key=key), patch.object(matrix, "read", lambda p: batch if p == path else original(p)):
+                with self.assertRaises(AssertionError):
+                    matrix.check_workflows(self.data, self.batch)
+
     def test_reject_incomplete_followup(self):
         original = matrix.read
         path = self.data["candidate_followup"]["path"]

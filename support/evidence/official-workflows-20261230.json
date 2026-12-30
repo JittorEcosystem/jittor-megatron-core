@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-30",
+  "upstream_commit": "a845aa7e12b3a117e24c2352b9e3e60bad2e3a17",
+  "framework_commit": "b5e88da1d1f664c714e2feb7924cae15ad402ddb",
+  "published_pin_accepted": false,
+  "scope": "Independent verification on scaled or adapted configurations only. Official unit suite unchanged. No production configuration or accuracy claims.",
+  "devices": {
+    "cuda": {
+      "audit_sha256": "cef6c57956076466447a1e8414df1a5ff815241e2ad14205142df1f75a2e8797",
+      "workflows": {
+        "E12": {
+          "scope": "sft",
+          "runs": [
+            {
+              "job": 319972,
+              "source": "examples/multimodal/train.py",
+              "sha256": "ff279fb065b845ea118df4e4070677e4c0a0af34fde9eb1031689d357cf334c4",
+              "description": "E12 reduced Mistral/CLIP, 2 projection warmup SGD steps then reload, 6 supervised AdamW steps, reload and held-out forward. Synthetic inputs, single card, local transformer and adapted train.py, not 7B/TE or Energon.",
+              "fallbacks": 0,
+              "sft_steps": 6,
+              "projector_steps": 2,
+              "changed_per_step": 12,
+              "tensors": 29,
+              "sft_max_loss_error": 0,
+              "sft_max_grad_error": 5.960464477539063e-08,
+              "sft_max_weight_error": 1.862645149230957e-09,
+              "reloaded_loss_error": 0,
+              "torch_sha256": "7483915b70ecb5968f1c6fe9596d462194d49a241f3661f72e21dfc9ca6ff319",
+              "jittor_sha256": "f420795d6770c5f6fb03188163fd044d53baddfdd71d90634a301618cb706bce",
+              "driver_sha256": "c88e4a33b72fbed248595da80c66614208cdec0bb97e08a68ba938f12ad6f35c",
+              "initial_sha256": "4edc9e5df029a99a8560931e992b44d17656062a88c13bedd77878c5ca137d3e",
+              "patches": {
+                "layer_specs.py": "40db2e031a3f929906ee28e3855e74bb0b66ae9687ea6c8c7866be4797239005",
+                "train.py": "cf256c586eeb7b6eed5e7e22581e186aa75b69ba58e99f63824287d0089f73c2"
+              }
+            }
+          ]
+        },
+        "E13": {
+          "scope": "vlm_generation",
+          "runs": [
+            {
+              "job": 319972,
+              "source": "examples/multimodal/run_text_generation.py",
+              "sha256": "6b1d5e93d8b38519fd6271eff863ee0f048b6dfe1a26036ed8836df1d28563de",
+              "description": "E13 generate_and_write_samples unmodified official module, MCore inference, synthetic 1/2-frame input and token IDs, reduced random Mistral CLIP and local layer specs; no pretrained weights or dataset accuracy.",
+              "fallbacks": 0,
+              "samples": 4,
+              "matched_tokens": 16,
+              "max_logits_error": 4.470348358154297e-08,
+              "adapters": "Before inference, format list of messages as prompt string from the corresponding prompt token IDs. Generated tokens and output file are unchanged.",
+              "torch_sha256": "ae7d0a6c9d10a9b383787a0646a4c89f84ebc24a6a16329daf3d3941789b40bb",
+              "jittor_sha256": "f3bdfc23a177bec028d90e34f6d2886a3b2dcbac2ac247c2c48b875fcb442f26",
+              "driver_sha256": "8ca20c0f2109c533908e331d6c0f9e6172979b30e6083d80f05e76d056d20f9a",
+              "initial_sha256": "4edc9e5df029a99a8560931e992b44d17656062a88c13bedd77878c5ca137d3e",
+              "patches": {
+                "layer_specs.py": "40db2e031a3f929906ee28e3855e74bb0b66ae9687ea6c8c7866be4797239005"
+              },
+              "variant": "mcore"
+            }
+          ]
+        }
+      },
+      "failures": {
+        "E03": {
+          "torch_sha256": "a37e4dc76d421a860dcd0f932384fb025cceed2c82e62a0d036166572b99243f",
+          "jittor_sha256": "0dd2ffe1f1e5904a1f19a45a87431db68f464b774f599af0f930af43e8f0679e",
+          "driver_sha256": "8ccea64207778fa393600c3056096a1203cec4b0aec713164b1e3b85e073a47f",
+          "sha256": "97062682feda447c85d09a2ed2309f2727d009b4eb76ba0db545ca0b527aaf77",
+          "job": 320033,
+          "source": "examples/inference/gpt/gpt_dynamic_inference.py",
+          "reason": "The normal order matched. In reverse order Jittor indexed position 2 on axis 1 of size 2."
+        }
+      }
+    },
+    "ascend": {
+      "audit_sha256": "60180f18ab1ea7024d6321a839aba8935bd484ac1f162f202cc8167df2ccea65",
+      "workflows": {
+        "E12": {
+          "scope": "sft",
+          "runs": [
+            {
+              "job": 23886,
+              "source": "examples/multimodal/train.py",
+              "sha256": "ff279fb065b845ea118df4e4070677e4c0a0af34fde9eb1031689d357cf334c4",
+              "description": "E12 reduced Mistral/CLIP, 2 projection warmup SGD steps then reload, 6 supervised AdamW steps, reload and held-out forward. Synthetic inputs, single card, local transformer and adapted train.py, not 7B/TE or Energon.",
+              "fallbacks": 0,
+              "sft_steps": 6,
+              "projector_steps": 2,
+              "changed_per_step": 12,
+              "tensors": 29,
+              "sft_max_loss_error": 9.5367431640625e-07,
+              "sft_max_grad_error": 6.798654794692993e-07,
+              "sft_max_weight_error": 1.30385160446167e-08,
+              "reloaded_loss_error": 0,
+              "torch_sha256": "8d20a86b88445df10c772a7361d63d65b60c535f25af28f8fc3808f967f45cb0",
+              "jittor_sha256": "e7484293809180eda8ae64d6a946350056693e5885fb29a4b55697318c4e5973",
+              "driver_sha256": "da6ca9aa8359cab2dd1c7fbf788dd786d1a67efaa8c1934aa14111066c49967c",
+              "initial_sha256": "64af7e3cea2bce3953143e0685060d0b79e508387dc1061400acd046e9a5a237",
+              "patches": {
+                "layer_specs.py": "40db2e031a3f929906ee28e3855e74bb0b66ae9687ea6c8c7866be4797239005",
+                "train.py": "cf256c586eeb7b6eed5e7e22581e186aa75b69ba58e99f63824287d0089f73c2"
+              }
+            }
+          ]
+        },
+        "E13": {
+          "scope": "vlm_generation",
+          "runs": [
+            {
+              "job": 23888,
+              "source": "examples/multimodal/run_text_generation.py",
+              "sha256": "6b1d5e93d8b38519fd6271eff863ee0f048b6dfe1a26036ed8836df1d28563de",
+              "description": "E13 generate_and_write_samples unmodified official module, MCore inference, synthetic 1/2-frame input and token IDs, reduced random Mistral CLIP and local layer specs; no pretrained weights or dataset accuracy.",
+              "fallbacks": 0,
+              "samples": 4,
+              "matched_tokens": 16,
+              "max_logits_error": 4.172325134277344e-07,
+              "adapters": "Before inference, format list of messages as prompt string from the corresponding prompt token IDs. Generated tokens and output file are unchanged.",
+              "torch_sha256": "92e77c71aaf767fbe243329cd9b84740bf9e497c28895381d3d6c37f7137feaa",
+              "jittor_sha256": "fc8f27479b56cd41ff436037122f907a30c783438902c950d7f8e25ef2e8f95e",
+              "driver_sha256": "83c9b8d23c8f3d8dc10065773dc270120784dca9d60e452f6a5ab1b43802d8d5",
+              "initial_sha256": "64af7e3cea2bce3953143e0685060d0b79e508387dc1061400acd046e9a5a237",
+              "patches": {
+                "layer_specs.py": "40db2e031a3f929906ee28e3855e74bb0b66ae9687ea6c8c7866be4797239005"
+              },
+              "variant": "mcore"
+            },
+            {
+              "job": 23891,
+              "source": "examples/multimodal/run_text_generation.py",
+              "sha256": "6b1d5e93d8b38519fd6271eff863ee0f048b6dfe1a26036ed8836df1d28563de",
+              "description": "E13 generate_and_write_samples unmodified official module, legacy inference, synthetic 1/2-frame input and token IDs, reduced random Mistral CLIP and local layer specs; no pretrained weights or dataset accuracy.",
+              "fallbacks": 0,
+              "samples": 4,
+              "matched_tokens": 16,
+              "max_logits_error": 4.172325134277344e-07,
+              "adapters": [
+                "Require FP32 NPU logits",
+                "Use boolean condition for 0/1 uint8 completion masks"
+              ],
+              "torch_sha256": "89bd78360042f241b7813b6c3c0b001851e351ad99a41a9cb258fe288d49f9b3",
+              "jittor_sha256": "1f572331e7c5fb7b87b416033e4588f742d3730b9180aa9aaaa8c945e37b4a8b",
+              "driver_sha256": "e1c23e59d7cf4cd578e5869673aad64d36336c6c5ac66fbfdc72956d55ffa170",
+              "initial_sha256": "64af7e3cea2bce3953143e0685060d0b79e508387dc1061400acd046e9a5a237",
+              "patches": {
+                "layer_specs.py": "40db2e031a3f929906ee28e3855e74bb0b66ae9687ea6c8c7866be4797239005",
+                "sample": "8b0b67aa615a878306e21b06787540980441031855d486fa79ec67fca9da9fbb",
+                "generate_tokens_probs_and_return_on_first_stage": "35e4b7531812f8877a4d586ca6d809a00f4f8104087173357ed50a4b28ad2dbf"
+              },
+              "variant": "legacy"
+            }
+          ]
+        },
+        "E03": {
+          "scope": "dynamic",
+          "runs": [
+            {
+              "job": 23897,
+              "source": "examples/inference/gpt/gpt_dynamic_inference.py",
+              "sha256": "97062682feda447c85d09a2ed2309f2727d009b4eb76ba0db545ca0b527aaf77",
+              "description": "E03 reduced GPT. Original scheduler, chunked KV allocation and model. NPU attention replacement in both frameworks using explicit per-request matmul and softmax, no proprietary CUDA kernel.",
+              "fallbacks": 0,
+              "matched_tokens": 24,
+              "orders": [
+                "normal",
+                "reverse",
+                "repeat"
+              ],
+              "scores_per_run": 402432,
+              "max_logits_error": 0.0009765625,
+              "checkpoint": "14e3dad344c6305e2290d6e54f18f5409d143dfd7a59b3a7a35a044bdf98a26b",
+              "torch_sha256": "70167ae946adb81d4a5b6aecad914d7059504d9b76c274b0b14fd968c19e73d5",
+              "jittor_sha256": "521cbadb57ef7a34e0bc1c2a06eaa190a01ec8f595a05b8362377388a8a4705c",
+              "driver_sha256": "d44f1a15f4dda56029f441329b962e5df0852a10ac3d090792ba2dbe9c0d7cd7",
+              "patches": {
+                "generate_output_tokens_dynamic_batch": "9f115ca70a493747abba6d1d7c9eedfd3b2c7f0b7e017d7e812ddda1c128509e"
+              }
+            }
+          ]
+        }
+      },
+      "failures": {}
+    }
+  }
+}
